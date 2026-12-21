@@ -676,7 +676,48 @@ function App({init}){
   </div>`;
 }
 
-const start=d=>ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} init=${d||{}}/>`);
+/* ── 비밀번호 잠금 화면 ──
+   LOCK_HASH가 비어 있으면 잠금 없이 열림. 지원이 '잠금 설정'에서 정한 비밀번호의 SHA-256 문자열을 여기 넣으면 잠김.
+   비밀번호 자체는 어디에도 저장하지 않음. 한 번 풀면 그 브라우저에선 계속 열림. */
+const LOCK_HASH='';
+const LOCK_KEY='jiwon-archive:unlock';
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('jiwon-archive|'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function Gate({children}){
+  const setupMode=/[?&]setup\b/.test(location.search);
+  const [ok,setOk]=useState(()=>!LOCK_HASH||store.get(LOCK_KEY,'')===LOCK_HASH);
+  const [v,setV]=useState(''), [v2,setV2]=useState(''), [msg,setMsg]=useState(''), [hash,setHash]=useState(''), [copied,setCopied]=useState(false);
+  const inp='k w-full h-12 px-4 rounded-xl bg-transparent border border-ink/25 focus:border-ink outline-none text-[16px]';
+  if(setupMode){
+    const make=async e=>{e.preventDefault(); if(v.length<8){setMsg('8자 이상으로 정해줘. 길수록 안전해.');return} if(v!==v2){setMsg('두 번 입력한 게 달라.');return} setHash(await sha(v)); setV(''); setV2(''); setMsg('');};
+    return html`<div className="min-h-screen grid place-items-center px-5 bg-bg text-ink"><div className="w-full max-w-[420px]">
+      <p className="num text-[12px] opacity-60 tracking-[0.08em]">JIWON ARCHIVE · 잠금 설정</p>
+      <h1 className="k text-[26px] font-semibold tracking-[-0.02em] mt-3">비밀번호 정하기</h1>
+      ${!hash?html`<form onSubmit=${make} className="mt-6 flex flex-col gap-3">
+        <input type="password" autoComplete="new-password" value=${v} onChange=${e=>setV(e.target.value)} placeholder="비밀번호 (8자 이상)" className=${inp}/>
+        <input type="password" autoComplete="new-password" value=${v2} onChange=${e=>setV2(e.target.value)} placeholder="한 번 더" className=${inp}/>
+        ${msg&&html`<p className="k text-[14px] text-[#EE1C0E]">${msg}</p>`}
+        <button type="submit" className="h-12 rounded-xl bg-ink text-bg k text-[15px] font-medium">암호 문자열 만들기</button>
+        <p className="k text-[13px] opacity-70 leading-relaxed">비밀번호는 이 브라우저 밖으로 안 나가. 아래에 나오는 암호 문자열만 Claude한테 보내주면 잠금이 켜져. 비밀번호 자체는 보내지 마.</p>
+      </form>`:html`<div className="mt-6 flex flex-col gap-3">
+        <p className="k text-[15px]">이 문자열을 복사해서 Claude한테 보내줘.</p>
+        <code className="num text-[13px] break-all p-4 rounded-xl border border-ink/25">${hash}</code>
+        <button type="button" onClick=${()=>{navigator.clipboard?.writeText(hash).then(()=>setCopied(true))}} className="h-12 rounded-xl bg-ink text-bg k text-[15px] font-medium">${copied?'복사했어':'문자열 복사'}</button>
+        <p className="k text-[13px] opacity-70">비밀번호는 꼭 기억해둬. 잊으면 이 화면에서 새로 정하면 돼.</p>
+      </div>`}
+    </div></div>`;
+  }
+  if(ok)return children;
+  const unlock=async e=>{e.preventDefault(); const h=await sha(v); if(h===LOCK_HASH){store.set(LOCK_KEY,h);setOk(true)} else {setMsg('비밀번호가 달라.');setV('')}};
+  return html`<div className="min-h-screen grid place-items-center px-5 bg-bg text-ink"><form onSubmit=${unlock} className="w-full max-w-[360px] flex flex-col gap-3">
+    <p className="num text-[12px] opacity-60 tracking-[0.08em]">JIWON ARCHIVE</p>
+    <h1 className="k text-[26px] font-semibold tracking-[-0.02em] mb-3">잠겨 있어</h1>
+    <input type="password" autoComplete="current-password" autoFocus value=${v} onChange=${e=>{setV(e.target.value);setMsg('')}} placeholder="비밀번호" className=${inp}/>
+    ${msg&&html`<p className="k text-[14px] text-[#EE1C0E]">${msg}</p>`}
+    <button type="submit" className="h-12 rounded-xl bg-ink text-bg k text-[15px] font-medium">열기</button>
+  </form></div>`;
+}
+
+const start=d=>ReactDOM.createRoot(document.getElementById('root')).render(html`<${Gate}><${App} init=${d||{}}/><//>`);
 const h=window.claude?.hot;
 h?.ready?h.ready(start):start(h?.data??{});
 }
