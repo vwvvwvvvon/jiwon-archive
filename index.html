@@ -116,14 +116,14 @@ let ytP=null,vmP=null;
 const ytReady=()=>ytP||(ytP=new Promise(res=>{if(window.YT&&window.YT.Player)return res(true);const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res(true)};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>res(false);document.head.appendChild(s);setTimeout(()=>res(!!(window.YT&&window.YT.Player)),12000)}));
 const vmReady=()=>vmP||(vmP=window.Vimeo&&window.Vimeo.Player?Promise.resolve(true):addScript('https://player.vimeo.com/api/player.js',()=>!!(window.Vimeo&&window.Vimeo.Player)));
 const vmThumbs={};
-function Thumb({u,tone='#18181B',big,className=''}){
+function Thumb({u,tone='#18181B',big,className='',th}){
   const s=srcOf(u);
-  const first=s&&s.k==='yt'?`https://i.ytimg.com/vi/${s.id}/${big?'maxresdefault':'mqdefault'}.jpg`:(vmThumbs[u]||null);
+  const first=s&&s.k==='yt'?`https://i.ytimg.com/vi/${s.id}/${big?'maxresdefault':'mqdefault'}.jpg`:(vmThumbs[u]||(/^https:\/\//.test(th||'')?th:null));
   const [img,setImg]=useState(first);
   const [bad,setBad]=useState(false);
   const hq=s&&s.k==='yt'?`https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`:null;
   useEffect(()=>{
-    if(!s||s.k!=='vm'||vmThumbs[u])return;
+    if(!s||s.k!=='vm'||vmThumbs[u]||first)return;
     let on=true;
     fetch('https://vimeo.com/api/oembed.json?width=1280&url='+encodeURIComponent(u)).then(r=>r.json()).then(j=>{if(j&&j.thumbnail_url){vmThumbs[u]=j.thumbnail_url;on&&setImg(j.thumbnail_url)}}).catch(()=>{});
     return()=>{on=false};
@@ -162,7 +162,7 @@ async function fetchFeed(f){
   if(!r.ok)throw new Error('http '+r.status);
   const j=await r.json(); if(j.status!=='ok')throw new Error(j.message||'feed');
   const ch=f.name||(j.feed&&j.feed.title)||'채널';
-  return {name:ch,items:(j.items||[]).map(it=>({t:String(it.title||''),a:String(it.author||ch),ch,u:String(it.link||''),at:toDate(it.pubDate).getTime(),tag:/vimeo/.test(f.url)?'Short film':'Video',d:String(it.author||ch),y:new Date(toDate(it.pubDate)).getFullYear()})).filter(x=>srcOf(x.u))};
+  return {name:ch,items:(j.items||[]).map(it=>({t:String(it.title||''),a:String(it.author||ch),ch,u:String(it.link||''),at:toDate(it.pubDate).getTime(),th:String(it.thumbnail||(it.enclosure&&it.enclosure.thumbnail)||''),tag:/vimeo/.test(f.url)?'Short film':'Video',d:String(it.author||ch),y:new Date(toDate(it.pubDate)).getFullYear()})).filter(x=>srcOf(x.u))};
 }
 function useFeeds(){
   const [feeds,setFeeds]=useState(()=>store.get(FEED_KEY,DEFAULT_FEEDS));
@@ -214,7 +214,7 @@ function Screen({v,play,auto,onPlay,onEnd,next}){
   return html`<div className="relative aspect-video rounded-[10px] overflow-hidden bg-black border line">
     <div ref=${box} className=${play&&!err?'absolute inset-0':'hidden'}></div>
     ${!play&&html`<button type="button" onClick=${onPlay} aria-label=${v.t+' 재생'} className="group absolute inset-0 text-left">
-      <${Thumb} key=${v.u} u=${v.u} big className="absolute inset-0 w-full h-full"/>
+      <${Thumb} key=${v.u} u=${v.u} th=${v.th} big className="absolute inset-0 w-full h-full"/>
       <span className="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors"></span>
       <span className="absolute left-3 top-3 sm:left-4 sm:top-4 h-7 px-2.5 inline-flex items-center rounded-full bg-black/55 backdrop-blur text-[13px] text-white/85">${v.tag}</span>
       <span className="num absolute right-3 top-3 sm:right-4 sm:top-4 h-7 px-2 inline-flex items-center rounded-md bg-black/55 backdrop-blur text-[13px] text-white/85">${v.len||''}</span>
@@ -274,7 +274,7 @@ const Card=({id,span,children,className=''})=>html`<section id=${id} className=$
 const Head=({icon,title,meta,right})=>html`
   <header className="flex items-center gap-2.5 px-5 h-[52px] border-b line shrink-0">
     <span className="text-sub"><${I} n=${icon}/></span>
-    <h2 className="k text-[14px] font-medium tracking-[-0.01em]">${title}</h2>
+    <h2 className="k text-[14px] font-medium tracking-[-0.01em] whitespace-nowrap">${title}</h2>
     ${meta&&html`<span className="num text-[13px] text-mute truncate hidden sm:inline">${meta}</span>`}
     <div className="ml-auto flex items-center gap-1 shrink-0 whitespace-nowrap">${right}</div>
   </header>`;
@@ -341,7 +341,7 @@ function Releases({st,set,fd,openSettings}){
   const shown=(recent.length>=4?recent:fd.items).slice(0,12);
   const {loading,error,failed}=fd.state;
   return html`<${Card} id="today" span="md:col-span-6 lg:col-span-4" className="lg:max-h-[calc(100%)]">
-  <${Head} icon="radio" title="Today's releases" meta=${recent.length?'최근 7일 '+recent.length+'편':''}
+  <${Head} icon="radio" title="Today's releases" meta=${recent.length?recent.length+'편':''}
     right=${html`<button type="button" onClick=${()=>fd.load()} aria-label="새로고침" title="새로고침" className="h-9 w-9 grid place-items-center rounded-lg text-sub hover:text-ink hov"><span className=${loading?'animate-spin':''}><${I} n="refresh"/></span></button>
       <${IconBtn} n="sliders" label="구독 채널 관리" on=${openSettings}/>`}/>
   <div className="relative flex-1 min-h-[280px]">
@@ -357,7 +357,7 @@ function Releases({st,set,fd,openSettings}){
     ${shown.map(r=>html`<li key=${r.u}><button type="button" onClick=${()=>play(set,r.u)}
       className=${'w-full text-left flex items-center gap-3 p-2.5 rounded-[10px] hov'+(st.cur===r.u?' bg-white/[0.05]':'')}>
       <span className="relative w-[96px] aspect-video rounded-md shrink-0 border line overflow-hidden">
-        <${Thumb} u=${r.u} className="absolute inset-0 w-full h-full"/>
+        <${Thumb} u=${r.u} th=${r.th} className="absolute inset-0 w-full h-full"/>
         <span className="absolute right-1 bottom-1 h-5 w-5 rounded bg-black/60 grid place-items-center text-white/85"><${I} n=${st.cur===r.u&&st.play?'pause':'play'} s=${11}/></span>
       </span>
       <span className="min-w-0 flex-1">
