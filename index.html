@@ -283,9 +283,9 @@ const IconBtn=({n,label,on,solid})=>html`<button type="button" aria-label=${labe
   className=${'h-9 w-9 grid place-items-center rounded-lg transition-colors '+(solid?'bg-ink text-bg hover:bg-white':'text-sub hover:text-ink hov')}><${I} n=${n}/></button>`;
 
 /* ── 셔플 플레이어 ── */
-function Shuffle({st,set,extra=[]}){
-  const list=useMemo(()=>st.tag==='All'?VIDEOS:VIDEOS.filter(v=>v.tag===st.tag),[st.tag]);
-  const cur=[...ALL,...extra].find(v=>v.u===st.cur)||list[0]||VIDEOS[0];
+function Shuffle({st,set,extra=[],pool=VIDEOS}){
+  const list=useMemo(()=>st.tag==='All'?pool:pool.filter(v=>v.tag===st.tag),[st.tag,pool]);
+  const cur=[...pool,...ALL,...extra].find(v=>v.u===st.cur)||list[0]||pool[0];
   const idx=list.indexOf(cur);
   const queue=[1,2,3].map(k=>list[(Math.max(idx,-1)+k+list.length)%list.length]).filter((v,i,a)=>v&&v!==cur&&a.indexOf(v)===i);
   const rnd=()=>{ if(!list.length)return cur; if(list.length<2)return list[0]; let n; do{n=list[Math.floor(Math.random()*list.length)]}while(n===cur); return n; };
@@ -309,6 +309,7 @@ function Shuffle({st,set,extra=[]}){
               <p className="text-[13px] text-sub truncate">${cur.a}</p>
               <h3 className="text-[22px] sm:text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] mt-1 truncate">${cur.t}</h3>
               <p className="num text-[13px] text-mute mt-2 truncate">${cur.at?cur.ch+' · '+ago(new Date(cur.at)):cur.d+' · '+cur.y}</p>
+              ${cur.why&&html`<p className="k text-[14px] text-sub mt-3 leading-relaxed">${cur.why}</p>`}
             </div>
             <a href=${cur.u} target="_blank" rel="noopener" title="원본 열기" aria-label="원본 열기" className="h-9 w-9 grid place-items-center rounded-lg text-sub hover:text-ink hov shrink-0"><${I} n="out"/></a>
           </div>
@@ -326,7 +327,7 @@ function Shuffle({st,set,extra=[]}){
       <div className="flex items-center gap-1 border-t line pt-4 -mb-1">
         <${IconBtn} n="prev" label="이전" on=${()=>step(-1)}/>
         <${IconBtn} n="next" label="다음" on=${()=>step(1)}/>
-        <span className="num text-[13px] text-mute ml-2 hidden sm:inline">${list.length}편</span>
+        <span className="k text-[13px] text-mute ml-2 hidden sm:inline">Claude 추천 ${list.length}편</span>
         <button type="button" onClick=${shuffle} className="ml-auto h-10 px-4 rounded-lg bg-ink text-bg text-[14px] font-medium inline-flex items-center gap-2 hover:bg-white transition-colors">
           <${I} n="shuffle"/>Shuffle</button>
       </div>
@@ -506,6 +507,8 @@ function App({init}){
   const ref=useRef(st); ref.current=st;
   useEffect(()=>{window.claude?.hot?.snapshot?.(()=>ref.current)},[]);
   const fd=useFeeds();
+  const [picks,setPicks]=useState(VIDEOS);
+  useEffect(()=>{ const d=new Date(); fetch('picks.json?d='+d.getFullYear()+(d.getMonth()+1)+d.getDate()).then(r=>r.ok?r.json():null).then(j=>{ const it=j&&Array.isArray(j.items)?j.items.filter(x=>x&&srcOf(x.u)):[]; if(it.length){ setPicks(it); setSt(s=>s.cur?s:{...s,cur:it[Math.floor(Math.random()*it.length)].u}); } }).catch(()=>{}); },[]);
   const [showSet,setShowSet]=useState(false);
   const nowD=new Date(), dateStr=(nowD.getMonth()+1)+'월 '+nowD.getDate()+'일 '+'일월화수목금토'[nowD.getDay()]+'요일';
   return html`<div id="top" className="min-h-screen">
@@ -530,10 +533,10 @@ function App({init}){
     <main className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-28 lg:pb-16">
       <div className="mb-6 sm:mb-8 flex flex-wrap items-end gap-x-6 gap-y-2">
         <h1 className="k text-[32px] sm:text-[40px] leading-[1.05] font-semibold tracking-[-0.03em]">지원의 아카이브</h1>
-        <p className="k text-[14px] text-sub pb-1">${dateStr} · 셔플 ${VIDEOS.length}편 · 릴리즈 ${fd.items.filter(x=>Date.now()-x.at<7*864e5).length}편<span className="hidden sm:inline"> · 남은 할 일 ${st.todos.filter(t=>!t.d).length}개</span></p>
+        <p className="k text-[14px] text-sub pb-1">${dateStr} · 셔플 ${picks.length}편 · 릴리즈 ${fd.items.filter(x=>Date.now()-x.at<7*864e5).length}편<span className="hidden sm:inline"> · 남은 할 일 ${st.todos.filter(t=>!t.d).length}개</span></p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-3">
-        <${Shuffle} st=${st} set=${set} extra=${fd.items}/>
+        <${Shuffle} st=${st} set=${set} extra=${fd.items} pool=${picks}/>
         <${Releases} st=${st} set=${set} fd=${fd} openSettings=${()=>setShowSet(true)}/>
         <${Calendar} st=${st} set=${set}/>
         <${Todo} st=${st} set=${set}/>
