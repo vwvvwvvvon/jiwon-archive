@@ -122,6 +122,7 @@ function Thumb({u,tone='#18181B',big,className='',th}){
   const [img,setImg]=useState(first);
   const [bad,setBad]=useState(false);
   const hq=s&&s.k==='yt'?`https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`:null;
+  useEffect(()=>{ if(!img&&/^https:\/\//.test(th||''))setImg(th) },[th]);
   useEffect(()=>{
     if(!s||s.k!=='vm'||vmThumbs[u]||first)return;
     let on=true;
