@@ -602,7 +602,7 @@ const go=(id,set)=>{set({tab:id}); const el=document.getElementById(id); if(id==
 function Clock(){
   const [n,setN]=useState(new Date());
   useEffect(()=>{const t=setInterval(()=>setN(new Date()),30000);return()=>clearInterval(t)},[]);
-  return html`<span className="num text-[12px]">${pad(n.getHours())}:${pad(n.getMinutes())} KST</span>`;
+  return html`<span className="num text-[12px]">${pad(n.getHours())}:${pad(n.getMinutes())}</span>`;
 }
 
 function App({init}){
