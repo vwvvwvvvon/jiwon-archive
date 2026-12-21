@@ -78,6 +78,9 @@ const P={
   refresh:'<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
   sliders:'<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
   trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  bookmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+  folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+  eye:'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
   alert:'<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>'
 };
 const I=({n,s=16,c=''})=>html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className=${'shrink-0 '+c} aria-hidden="true" dangerouslySetInnerHTML=${{__html:P[n]}}></svg>`;
@@ -283,8 +286,11 @@ const IconBtn=({n,label,on,solid})=>html`<button type="button" aria-label=${labe
   className=${'h-9 w-9 grid place-items-center rounded-lg transition-colors '+(solid?'bg-ink text-bg hover:bg-white':'text-sub hover:text-ink hov')}><${I} n=${n}/></button>`;
 
 /* ── 셔플 플레이어 ── */
-function Shuffle({st,set,extra=[],pool=VIDEOS}){
-  const list=useMemo(()=>st.tag==='All'?pool:pool.filter(v=>v.tag===st.tag),[st.tag,pool]);
+function Shuffle({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
+  const base=useMemo(()=>st.tag==='All'?pool:pool.filter(v=>v.tag===st.tag),[st.tag,pool]);
+  const fresh=base.filter(v=>!seen.includes(v.u));
+  const allSeen=st.unseen&&base.length>0&&!fresh.length;
+  const list=st.unseen&&fresh.length?fresh:base;
   const cur=[...pool,...ALL,...extra].find(v=>v.u===st.cur)||list[0]||pool[0];
   const idx=list.indexOf(cur);
   const queue=[1,2,3].map(k=>list[(Math.max(idx,-1)+k+list.length)%list.length]).filter((v,i,a)=>v&&v!==cur&&a.indexOf(v)===i);
@@ -293,14 +299,18 @@ function Shuffle({st,set,extra=[],pool=VIDEOS}){
   const step=d=>{const n=list[((idx<0?0:idx)+d+list.length)%list.length]; set({cur:n.u});};
   const ended=()=>st.auto?set({cur:rnd().u,play:true}):set({play:false});
   return html`<${Card} id="refs" span="md:col-span-6 lg:col-span-8">
-    <${Head} icon="shuffle" title="Shuffle" meta=${idx>=0?pad(idx+1)+' / '+pad(list.length):'릴리즈'}
+    <${Head} icon="shuffle" title="Shuffle" meta=${idx>=0?pad(idx+1)+' / '+pad(list.length):pad(list.length)+'편'}
       right=${html`<button type="button" onClick=${()=>set({auto:!st.auto})} aria-pressed=${st.auto} title="끝나면 다음 영상을 무작위로 이어서 재생"
         className="chip h-8 px-3 text-[13px] k text-sub hover:text-ink transition-colors">연속 재생 ${st.auto?'켬':'끔'}</button>`}/>
     <div className="p-4 sm:p-5 flex flex-col gap-4 flex-1">
       <div className="scroll flex gap-1.5 -mx-1 px-1">
         ${TAGS.map(t=>html`<button key=${t} type="button" aria-pressed=${st.tag===t} onClick=${()=>set({tag:t,cur:null,play:false})}
           className="chip shrink-0 h-8 px-3 text-[13px] whitespace-nowrap text-sub hover:text-ink transition-colors">${t}</button>`)}
+        <span className="w-px h-5 bg-white/10 self-center mx-1 shrink-0"></span>
+        <button type="button" aria-pressed=${st.unseen} onClick=${()=>set({unseen:!st.unseen})} title="봤어 표시한 영상은 셔플에서 빼기"
+          className="chip shrink-0 h-8 px-3 text-[13px] k whitespace-nowrap text-sub hover:text-ink transition-colors">안 본 것만</button>
       </div>
+      ${allSeen&&html`<p className="k text-[13px] text-sub -mt-1">이 태그는 다 봤어. 새 추천이 들어올 때까지 본 영상도 같이 보여줄게.</p>`}
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_240px] flex-1">
         <div className="flex flex-col gap-4">
           <${Screen} v=${cur} play=${st.play} auto=${st.auto} onPlay=${()=>set({play:true})} onEnd=${ended} next=${shuffle}/>
@@ -311,7 +321,13 @@ function Shuffle({st,set,extra=[],pool=VIDEOS}){
               <p className="num text-[13px] text-mute mt-2 truncate">${cur.at?cur.ch+' · '+ago(new Date(cur.at)):cur.d+' · '+cur.y}</p>
               ${cur.why&&html`<p className="k text-[14px] text-sub mt-3 leading-relaxed">${cur.why}</p>`}
             </div>
-            <a href=${cur.u} target="_blank" rel="noopener" title="원본 열기" aria-label="원본 열기" className="h-9 w-9 grid place-items-center rounded-lg text-sub hover:text-ink hov shrink-0"><${I} n="out"/></a>
+          </div>
+          <div className="flex items-center gap-2 -mt-1">
+            <button type="button" aria-pressed=${seen.includes(cur.u)} onClick=${()=>toggleSeen(cur.u)}
+              className="chip h-9 px-3.5 inline-flex items-center gap-1.5 text-[13px] k text-sub hover:text-ink transition-colors"><${I} n=${seen.includes(cur.u)?'check':'eye'} s=${15}/>${seen.includes(cur.u)?'봤어':'봤어 표시'}</button>
+            <button type="button" aria-pressed=${saved(cur.u)} onClick=${()=>openSave(cur)}
+              className="chip h-9 px-3.5 inline-flex items-center gap-1.5 text-[13px] k text-sub hover:text-ink transition-colors"><${I} n="bookmark" s=${15}/>${saved(cur.u)?'저장됨':'폴더에 저장'}</button>
+            <a href=${cur.u} target="_blank" rel="noopener" title="원본 열기" aria-label="원본 열기" className="ml-auto h-9 w-9 grid place-items-center rounded-lg text-sub hover:text-ink hov shrink-0"><${I} n="out"/></a>
           </div>
         </div>
         <div className="flex flex-col">
@@ -319,7 +335,7 @@ function Shuffle({st,set,extra=[],pool=VIDEOS}){
           <ul className="flex flex-col -mx-2">
             ${queue.map(v=>html`<li key=${v.u}><button type="button" onClick=${()=>set({cur:v.u,play:true})} className="w-full text-left p-2 rounded-lg hov flex items-center gap-3">
               <${Thumb} u=${v.u} className="w-[88px] aspect-video rounded-md shrink-0 border line"/>
-              <span className="min-w-0"><span className="block text-[14px] truncate">${v.t}</span><span className="block text-[13px] text-sub truncate">${v.a}</span></span>
+              <span className="min-w-0"><span className="block text-[14px] truncate">${v.t}</span><span className="block text-[13px] text-sub truncate">${v.a}${seen.includes(v.u)?' · 봤어':''}</span></span>
             </button></li>`)}
           </ul>
         </div>
@@ -327,7 +343,7 @@ function Shuffle({st,set,extra=[],pool=VIDEOS}){
       <div className="flex items-center gap-1 border-t line pt-4 -mb-1">
         <${IconBtn} n="prev" label="이전" on=${()=>step(-1)}/>
         <${IconBtn} n="next" label="다음" on=${()=>step(1)}/>
-        <span className="k text-[13px] text-mute ml-2 hidden sm:inline">Claude 추천 ${list.length}편</span>
+        <span className="k text-[13px] text-mute ml-2 hidden sm:inline">Claude 추천 ${pool.length}편 · 본 영상 ${pool.filter(v=>seen.includes(v.u)).length}편</span>
         <button type="button" onClick=${shuffle} className="ml-auto h-10 px-4 rounded-lg bg-ink text-bg text-[14px] font-medium inline-flex items-center gap-2 hover:bg-white transition-colors">
           <${I} n="shuffle"/>Shuffle</button>
       </div>
@@ -410,6 +426,69 @@ function FeedSettings({fd,onClose}){
       </footer>
     </div>
   </div>`;
+}
+
+/* ── 레퍼런스 폴더 ── */
+const LIB_KEY='jiwon-archive:folders', SEEN_KEY='jiwon-archive:seen';
+const slim=v=>({t:v.t,a:v.a,d:v.d,y:v.y,tag:v.tag,u:v.u,why:v.why||'',ch:v.ch,at:v.at,th:v.th});
+function SaveSheet({v,lib,saveLib,onClose}){
+  const [name,setName]=useState('');
+  useEffect(()=>{const k=e=>e.key==='Escape'&&onClose();addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
+  const has=f=>f.items.some(x=>x.u===v.u);
+  const toggle=f=>saveLib(lib.map(x=>x.id!==f.id?x:{...x,items:has(x)?x.items.filter(i=>i.u!==v.u):[slim(v),...x.items]}));
+  const create=e=>{e.preventDefault(); const n=name.trim(); if(!n)return; saveLib([...lib,{id:'f'+Date.now(),name:n,items:[slim(v)]}]); setName('');};
+  return html`<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm sm:p-6" onClick=${e=>e.target===e.currentTarget&&onClose()}>
+    <div role="dialog" aria-modal="true" aria-label="폴더에 저장" className="card w-full sm:max-w-[420px] max-h-[85vh] flex flex-col rounded-b-none sm:rounded-[14px] safe-b">
+      <header className="flex items-center gap-3 h-[60px] px-5 border-b line shrink-0">
+        <${Thumb} u=${v.u} th=${v.th} className="w-[64px] aspect-video rounded shrink-0"/>
+        <div className="min-w-0"><p className="text-[14px] font-medium truncate">${v.t}</p><p className="text-[13px] text-sub truncate">${v.a}</p></div>
+        <button type="button" onClick=${onClose} aria-label="닫기" className="ml-auto h-9 w-9 grid place-items-center rounded-lg text-sub hover:text-ink hov shrink-0"><${I} n="x"/></button>
+      </header>
+      <ul className="p-2 overflow-y-auto flex-1">
+        ${lib.map(f=>html`<li key=${f.id}><button type="button" onClick=${()=>toggle(f)} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hov text-left">
+          <span className=${'h-[18px] w-[18px] rounded-[5px] grid place-items-center shrink-0 border '+(has(f)?'bg-ink border-ink text-bg':'border-white/25 text-transparent')}><${I} n="check" s=${12}/></span>
+          <span className="k text-[14px] flex-1 truncate">${f.name}</span><span className="num text-[13px] text-mute">${f.items.length}</span>
+        </button></li>`)}
+      </ul>
+      <form onSubmit=${create} className="p-4 border-t line flex gap-2">
+        <input id="folder-new" value=${name} onChange=${e=>setName(e.target.value)} placeholder="새 폴더 이름 (예: 컬러 무드, 원테이크)" className="k flex-1 h-10 px-3 rounded-lg bg-transparent border line focus:border-white/30 outline-none text-[14px] placeholder:text-mute"/>
+        <button type="submit" className="h-10 px-4 rounded-lg bg-ink text-bg text-[13px] font-medium shrink-0">만들고 저장</button>
+      </form>
+    </div>
+  </div>`;
+}
+function Folders({lib,saveLib,set}){
+  const [active,setActive]=useState(lib[0]?.id), [adding,setAdding]=useState(false), [name,setName]=useState(''), [del,setDel]=useState(false);
+  const f=lib.find(x=>x.id===active)||lib[0];
+  const total=lib.reduce((n,x)=>n+x.items.length,0);
+  const add=e=>{e.preventDefault(); const n=name.trim(); if(!n)return; const id='f'+Date.now(); saveLib([...lib,{id,name:n,items:[]}]); setActive(id); setName(''); setAdding(false);};
+  const remove=()=>{ if(!del){setDel(true);setTimeout(()=>setDel(false),3000);return} const rest=lib.filter(x=>x.id!==f.id); saveLib(rest.length?rest:[{id:'f1',name:'좋았던 영상',items:[]}]); setActive(rest[0]?.id); setDel(false); };
+  return html`<${Card} id="folders" span="md:col-span-6 lg:col-span-12">
+    <${Head} icon="folder" title="레퍼런스 폴더" meta=${total?total+'편':''} right=${html`<${IconBtn} n="plus" label="새 폴더" on=${()=>setAdding(!adding)}/>`}/>
+    <div className="p-4 sm:p-5 flex flex-col gap-4">
+      <div className="scroll flex items-center gap-1.5 -mx-1 px-1">
+        ${lib.map(x=>html`<button key=${x.id} type="button" aria-pressed=${f&&x.id===f.id} onClick=${()=>{setActive(x.id);setDel(false)}}
+          className="chip shrink-0 h-8 px-3 text-[13px] k whitespace-nowrap text-sub hover:text-ink transition-colors">${x.name} <span className="num opacity-60 ml-1">${x.items.length}</span></button>`)}
+        ${adding&&html`<form onSubmit=${add} className="shrink-0 flex gap-1.5"><input id="folder-add" autoFocus value=${name} onChange=${e=>setName(e.target.value)} placeholder="폴더 이름" className="k w-[140px] h-8 px-3 rounded-full bg-transparent border line focus:border-white/30 outline-none text-[13px] placeholder:text-mute"/><button type="submit" className="h-8 px-3 rounded-full bg-ink text-bg text-[13px] font-medium">추가</button></form>`}
+        ${f&&html`<button type="button" onClick=${remove} className=${'ml-auto shrink-0 h-8 px-3 rounded-lg inline-flex items-center gap-1.5 text-[13px] k transition-colors '+(del?'text-ink bg-white/10':'text-mute hover:text-ink')}><${I} n="trash" s=${14}/>${del?'한 번 더 누르면 삭제':'폴더 삭제'}</button>`}
+      </div>
+      ${f&&f.items.length?html`<ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        ${f.items.map(v=>html`<li key=${v.u} className="group relative">
+          <button type="button" onClick=${()=>play(set,v.u)} className="w-full text-left">
+            <${Thumb} u=${v.u} th=${v.th} className="w-full aspect-video rounded-lg border line"/>
+            <span className="block text-[14px] font-medium truncate mt-2">${v.t}</span>
+            <span className="block text-[13px] text-sub truncate">${v.a}</span>
+          </button>
+          <button type="button" onClick=${()=>saveLib(lib.map(x=>x.id!==f.id?x:{...x,items:x.items.filter(i=>i.u!==v.u)}))} aria-label=${v.t+' 폴더에서 빼기'}
+            className="absolute right-1.5 top-1.5 h-7 w-7 grid place-items-center rounded-md bg-black/60 text-white/80 hover:text-white lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="x" s=${14}/></button>
+        </li>`)}
+      </ul>`:html`<div className="rounded-[10px] border border-dashed border-white/15 p-6 text-center">
+        <p className="k text-[14px]">아직 저장한 영상이 없어</p>
+        <p className="k text-[13px] text-sub mt-1">플레이어 아래 '폴더에 저장'을 누르면 여기로 모여.</p>
+      </div>`}
+      <p className="k text-[13px] text-mute">폴더와 봤어 표시는 지금 쓰는 브라우저에만 저장돼.</p>
+    </div>
+  <//>`;
 }
 
 /* ── 캘린더 ── */
@@ -502,12 +581,18 @@ function Clock(){
 }
 
 function App({init}){
-  const [st,setSt]=useState(()=>({tag:'All',cur:null,play:false,auto:true,day:new Date().getDate(),todos:TODOS,tab:'top',...init}));
+  const [st,setSt]=useState(()=>({tag:'All',cur:null,play:false,auto:true,unseen:true,day:new Date().getDate(),todos:TODOS,tab:'top',...init}));
   const set=p=>setSt(s=>({...s,...p}));
   const ref=useRef(st); ref.current=st;
   useEffect(()=>{window.claude?.hot?.snapshot?.(()=>ref.current)},[]);
   const fd=useFeeds();
   const [picks,setPicks]=useState(VIDEOS);
+  const [seen,setSeen]=useState(()=>store.get(SEEN_KEY,[]));
+  const toggleSeen=u=>setSeen(s=>{const n=s.includes(u)?s.filter(x=>x!==u):[...s,u];store.set(SEEN_KEY,n);return n});
+  const [lib,setLib]=useState(()=>store.get(LIB_KEY,[{id:'f1',name:'좋았던 영상',items:[]}]));
+  const saveLib=n=>{setLib(n);store.set(LIB_KEY,n)};
+  const [saveFor,setSaveFor]=useState(null);
+  const libItems=lib.flatMap(f=>f.items);
   useEffect(()=>{ const d=new Date(); fetch('picks.json?d='+d.getFullYear()+(d.getMonth()+1)+d.getDate()).then(r=>r.ok?r.json():null).then(j=>{ const it=j&&Array.isArray(j.items)?j.items.filter(x=>x&&srcOf(x.u)):[]; if(it.length){ setPicks(it); setSt(s=>s.cur?s:{...s,cur:it[Math.floor(Math.random()*it.length)].u}); } }).catch(()=>{}); },[]);
   const [showSet,setShowSet]=useState(false);
   const nowD=new Date(), dateStr=(nowD.getMonth()+1)+'월 '+nowD.getDate()+'일 '+'일월화수목금토'[nowD.getDay()]+'요일';
@@ -536,17 +621,19 @@ function App({init}){
         <p className="k text-[14px] text-sub pb-1">${dateStr} · 셔플 ${picks.length}편 · 릴리즈 ${fd.items.filter(x=>Date.now()-x.at<7*864e5).length}편<span className="hidden sm:inline"> · 남은 할 일 ${st.todos.filter(t=>!t.d).length}개</span></p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-3">
-        <${Shuffle} st=${st} set=${set} extra=${fd.items} pool=${picks}/>
+        <${Shuffle} st=${st} set=${set} extra=${[...fd.items,...libItems]} pool=${picks} seen=${seen} toggleSeen=${toggleSeen} openSave=${v=>setSaveFor(v)} saved=${u=>libItems.some(x=>x.u===u)}/>
         <${Releases} st=${st} set=${set} fd=${fd} openSettings=${()=>setShowSet(true)}/>
         <${Calendar} st=${st} set=${set}/>
         <${Todo} st=${st} set=${set}/>
         <${Links}/>
+        <${Folders} lib=${lib} saveLib=${saveLib} set=${set}/>
         <${Mood}/>
       </div>
       <p className="k text-[13px] text-mute mt-6">1단계 레이아웃 시안 · 모든 카드는 샘플 데이터야</p>
     </main>
 
     ${showSet&&html`<${FeedSettings} fd=${fd} onClose=${()=>setShowSet(false)}/>`}
+    ${saveFor&&html`<${SaveSheet} v=${saveFor} lib=${lib} saveLib=${saveLib} onClose=${()=>setSaveFor(null)}/>`}
     <nav className="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-bg/90 backdrop-blur-md border-t line safe-b" aria-label="탭">
       <div className="grid grid-cols-5 max-w-[560px] mx-auto">
         ${NAV.map(x=>html`<button key=${x.id} type="button" onClick=${()=>go(x.id,set)}
