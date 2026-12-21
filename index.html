@@ -307,10 +307,10 @@ function Shuffle({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}
         ${TAGS.map(t=>html`<button key=${t} type="button" aria-pressed=${st.tag===t} onClick=${()=>set({tag:t,cur:null,play:false})}
           className="chip shrink-0 h-8 px-3 text-[13px] whitespace-nowrap text-sub hover:text-ink transition-colors">${t}</button>`)}
         <span className="w-px h-5 bg-white/10 self-center mx-1 shrink-0"></span>
-        <button type="button" aria-pressed=${st.unseen} onClick=${()=>set({unseen:!st.unseen})} title="봤어 표시한 영상은 셔플에서 빼기"
-          className="chip shrink-0 h-8 px-3 text-[13px] k whitespace-nowrap text-sub hover:text-ink transition-colors">안 본 것만</button>
+        <button type="button" aria-pressed=${st.unseen} onClick=${()=>set({unseen:!st.unseen})} title="SUCK 표시한 영상은 셔플에서 빼기"
+          className="chip shrink-0 h-8 px-3 text-[13px] k whitespace-nowrap text-sub hover:text-ink transition-colors">SUCK 빼기</button>
       </div>
-      ${allSeen&&html`<p className="k text-[13px] text-sub -mt-1">이 태그는 다 봤어. 새 추천이 들어올 때까지 본 영상도 같이 보여줄게.</p>`}
+      ${allSeen&&html`<p className="k text-[13px] text-sub -mt-1">이 태그는 전부 SUCK이야. 새 추천이 들어올 때까지 다 같이 보여줄게.</p>`}
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_240px] flex-1">
         <div className="flex flex-col gap-4">
           <${Screen} v=${cur} play=${st.play} auto=${st.auto} onPlay=${()=>set({play:true})} onEnd=${ended} next=${shuffle}/>
@@ -324,7 +324,7 @@ function Shuffle({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}
           </div>
           <div className="flex items-center gap-2 -mt-1">
             <button type="button" aria-pressed=${seen.includes(cur.u)} onClick=${()=>toggleSeen(cur.u)}
-              className="chip h-9 px-3.5 inline-flex items-center gap-1.5 text-[13px] k text-sub hover:text-ink transition-colors"><${I} n=${seen.includes(cur.u)?'check':'eye'} s=${15}/>${seen.includes(cur.u)?'봤어':'봤어 표시'}</button>
+              className="chip h-9 px-3.5 inline-flex items-center gap-1.5 text-[13px] k text-sub hover:text-ink transition-colors"><${I} n=${seen.includes(cur.u)?'check':'eye'} s=${15}/>SUCK</button>
             <button type="button" aria-pressed=${saved(cur.u)} onClick=${()=>openSave(cur)}
               className="chip h-9 px-3.5 inline-flex items-center gap-1.5 text-[13px] k text-sub hover:text-ink transition-colors"><${I} n="bookmark" s=${15}/>${saved(cur.u)?'저장됨':'폴더에 저장'}</button>
             <a href=${cur.u} target="_blank" rel="noopener" title="원본 열기" aria-label="원본 열기" className="ml-auto h-9 w-9 grid place-items-center rounded-lg text-sub hover:text-ink hov shrink-0"><${I} n="out"/></a>
@@ -335,7 +335,7 @@ function Shuffle({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}
           <ul className="flex flex-col -mx-2">
             ${queue.map(v=>html`<li key=${v.u}><button type="button" onClick=${()=>set({cur:v.u,play:true})} className="w-full text-left p-2 rounded-lg hov flex items-center gap-3">
               <${Thumb} u=${v.u} className="w-[88px] aspect-video rounded-md shrink-0 border line"/>
-              <span className="min-w-0"><span className="block text-[14px] truncate">${v.t}</span><span className="block text-[13px] text-sub truncate">${v.a}${seen.includes(v.u)?' · 봤어':''}</span></span>
+              <span className="min-w-0"><span className="block text-[14px] truncate">${v.t}</span><span className="block text-[13px] text-sub truncate">${v.a}${seen.includes(v.u)?' · SUCK':''}</span></span>
             </button></li>`)}
           </ul>
         </div>
@@ -343,7 +343,7 @@ function Shuffle({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}
       <div className="flex items-center gap-1 border-t line pt-4 -mb-1">
         <${IconBtn} n="prev" label="이전" on=${()=>step(-1)}/>
         <${IconBtn} n="next" label="다음" on=${()=>step(1)}/>
-        <span className="k text-[13px] text-mute ml-2 hidden sm:inline">Claude 추천 ${pool.length}편 · 본 영상 ${pool.filter(v=>seen.includes(v.u)).length}편</span>
+        <span className="k text-[13px] text-mute ml-2 hidden sm:inline">Claude 추천 ${pool.length}편 · SUCK ${pool.filter(v=>seen.includes(v.u)).length}편</span>
         <button type="button" onClick=${shuffle} className="ml-auto h-10 px-4 rounded-lg bg-ink text-bg text-[14px] font-medium inline-flex items-center gap-2 hover:bg-white transition-colors">
           <${I} n="shuffle"/>Shuffle</button>
       </div>
@@ -486,7 +486,7 @@ function Folders({lib,saveLib,set}){
         <p className="k text-[14px]">아직 저장한 영상이 없어</p>
         <p className="k text-[13px] text-sub mt-1">플레이어 아래 '폴더에 저장'을 누르면 여기로 모여.</p>
       </div>`}
-      <p className="k text-[13px] text-mute">폴더와 봤어 표시는 지금 쓰는 브라우저에만 저장돼.</p>
+      <p className="k text-[13px] text-mute">폴더와 SUCK 표시는 지금 쓰는 브라우저에만 저장돼.</p>
     </div>
   <//>`;
 }
