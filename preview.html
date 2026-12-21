@@ -318,14 +318,14 @@ function SaveSheet({v,lib,saveLib,onClose}){
 /* ═══ 에디토리얼 시안: 컴포넌트 ═══ */
 const MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const Sec=({id,title,sup,right,children,className=''})=>html`<section id=${id} className=${'scroll-mt-16 '+className}>
-  <div className="flex items-end gap-4 border-b border-ink pb-3 mb-6">
+  <div className="flex flex-wrap items-end gap-x-4 gap-y-3 border-b border-ink pb-3 mb-6">
     <h2 className="disp text-[44px] sm:text-[72px] lg:text-[96px]">${title}${sup!=null&&sup!==''&&html`<sup className="num text-red text-[14px] sm:text-[16px] align-top ml-1.5 tracking-normal">${sup}</sup>`}</h2>
     <div className="ml-auto pb-2 flex items-center gap-1 flex-wrap justify-end">${right}</div>
   </div>
   ${children}
 </section>`;
 const Pill=({on,children,red,pressed,label,className=''})=>html`<button type="button" onClick=${on} aria-pressed=${pressed} aria-label=${label}
-  className=${'h-10 px-4 rounded-full inline-flex items-center gap-2 text-[13px] k transition-colors whitespace-nowrap '+(red?'bg-red text-white hover:bg-ink':'border border-ink/80 text-ink hover:bg-ink hover:text-bg aria-pressed:bg-ink aria-pressed:text-bg')+' '+className}>${children}</button>`;
+  className=${'h-9 sm:h-10 px-3.5 sm:px-4 rounded-full inline-flex items-center gap-2 text-[13px] k transition-colors whitespace-nowrap '+(red?'bg-red text-white hover:bg-ink':'border border-ink/80 text-ink hover:bg-ink hover:text-bg aria-pressed:bg-ink aria-pressed:text-bg')+' '+className}>${children}</button>`;
 const Sw=({on,label,children})=>html`<button type="button" onClick=${on.fn} aria-pressed=${on.v} title=${label} className="inline-flex items-center gap-2 text-[13px] k text-sub hover:text-ink">${children}<span className="sw"><i></i></span></button>`;
 
 /* ── 히어로 + 셔플 ── */
@@ -344,8 +344,8 @@ function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
   const over=html`<span className="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors duration-500"></span>
     <span className="absolute left-4 right-4 top-4 sm:left-6 sm:right-6 sm:top-5 flex justify-between lbl !text-white/85">
       <span>Now showing ${idx>=0?pad(idx+1)+' / '+pad(list.length):''}</span><span>${cur.tag}</span></span>
-    <span className="script absolute left-3 sm:left-8 bottom-1 sm:bottom-2 text-red leading-[0.9] -rotate-[7deg] origin-bottom-left pointer-events-none" style=${{fontSize:'clamp(64px,12.5vw,200px)'}}>Jiwon Archive</span>
-    <span className="absolute right-4 bottom-4 sm:right-7 sm:bottom-7 h-16 w-16 sm:h-24 sm:w-24 rounded-full bg-red text-white grid place-items-center group-hover:scale-105 transition-transform duration-500"><${I} n="play" s=${26}/></span>`;
+    <span className="script absolute left-4 sm:left-8 bottom-3 sm:bottom-2 text-red leading-[0.86] -rotate-[7deg] origin-bottom-left pointer-events-none !whitespace-normal sm:!whitespace-nowrap" style=${{fontSize:'clamp(68px,12.5vw,200px)'}}>Jiwon <br className="sm:hidden"/>Archive</span>
+    <span className="absolute right-4 top-12 sm:top-auto sm:right-7 sm:bottom-7 h-14 w-14 sm:h-24 sm:w-24 rounded-full bg-red text-white grid place-items-center group-hover:scale-105 transition-transform duration-500"><${I} n="play" s=${26}/></span>`;
   return html`<section id="refs" className="scroll-mt-16">
     <${Screen} v=${cur} play=${st.play} auto=${st.auto} onPlay=${()=>set({play:true})} onEnd=${ended} next=${shuffle} over=${over}
       cls="relative aspect-[4/5] sm:aspect-video rounded-[18px] sm:rounded-[22px] overflow-hidden bg-black"/>
