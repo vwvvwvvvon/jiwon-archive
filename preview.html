@@ -318,9 +318,9 @@ function SaveSheet({v,lib,saveLib,onClose}){
 /* ═══ 에디토리얼 시안: 컴포넌트 ═══ */
 const MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const Sec=({id,title,sup,right,children,className='',sm})=>html`<section id=${id} className=${'scroll-mt-16 '+className}>
-  <div className="flex flex-wrap items-end gap-x-4 gap-y-3 border-b border-ink pb-3 mb-5">
-    <h2 className=${'disp '+(sm?'text-[40px] sm:text-[52px]':'text-[44px] sm:text-[72px] lg:text-[88px]')}>${title}${sup!=null&&sup!==''&&html`<sup className="num text-red text-[14px] sm:text-[16px] align-top ml-1.5 tracking-normal">${sup}</sup>`}</h2>
-    <div className="ml-auto pb-2 flex items-center gap-1 flex-wrap justify-end">${right}</div>
+  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-ink pb-2.5 mb-4">
+    <h2 className=${'disp '+(sm?'text-[26px] sm:text-[30px]':'text-[30px] sm:text-[40px]')}>${title}${sup!=null&&sup!==''&&html`<sup className="num text-red text-[12px] align-top ml-1 tracking-normal">${sup}</sup>`}</h2>
+    <div className="ml-auto flex items-center gap-1 flex-wrap justify-end">${right}</div>
   </div>
   ${children}
 </section>`;
@@ -328,7 +328,7 @@ const Pill=({on,children,red,pressed,label,className=''})=>html`<button type="bu
   className=${'h-9 sm:h-10 px-3.5 sm:px-4 rounded-full inline-flex items-center gap-2 text-[13px] k transition-colors whitespace-nowrap '+(red?'bg-red text-white hover:bg-ink':'border border-ink/80 text-ink hover:bg-ink hover:text-bg aria-pressed:bg-ink aria-pressed:text-bg')+' '+className}>${children}</button>`;
 const Sw=({on,label,children})=>html`<button type="button" onClick=${on.fn} aria-pressed=${on.v} title=${label} className="inline-flex items-center gap-2 text-[13px] k text-sub hover:text-ink">${children}<span className="sw"><i></i></span></button>`;
 
-/* ── 히어로 + 셔플 ── */
+/* ── 히어로 + 셔플 (영상 작게, 태그 잘 보이게) ── */
 function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
   const base=useMemo(()=>st.tag==='All'?pool:pool.filter(v=>v.tag===st.tag),[st.tag,pool]);
   const fresh=base.filter(v=>!seen.includes(v.u));
@@ -341,53 +341,50 @@ function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
   const shuffle=()=>set({cur:rnd().u,play:true});
   const step=d=>{const n=list[((idx<0?0:idx)+d+list.length)%list.length]; set({cur:n.u});};
   const ended=()=>st.auto?set({cur:rnd().u,play:true}):set({play:false});
-  const over=html`<span className="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors duration-500"></span>
-    <span className="absolute left-4 right-4 top-4 sm:left-6 sm:right-6 sm:top-5 flex justify-between lbl !text-white/85">
-      <span>Now showing ${idx>=0?pad(idx+1)+' / '+pad(list.length):''}</span><span>${cur.tag}</span></span>
-    <span className="script absolute left-4 sm:left-8 bottom-3 sm:bottom-2 text-red leading-[0.86] -rotate-[7deg] origin-bottom-left pointer-events-none !whitespace-normal sm:!whitespace-nowrap" style=${{fontSize:'clamp(68px,12.5vw,200px)'}}>Jiwon <br className="sm:hidden"/>Archive</span>
-    <span className="absolute right-4 top-12 sm:top-auto sm:right-7 sm:bottom-7 h-14 w-14 sm:h-24 sm:w-24 rounded-full bg-red text-white grid place-items-center group-hover:scale-105 transition-transform duration-500"><${I} n="play" s=${26}/></span>`;
-  return html`<section id="refs" className="scroll-mt-16">
+  const count=t=>t==='All'?pool.length:pool.filter(v=>v.tag===t).length;
+  const over=html`<span className="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors duration-500"></span>
+    <span className="absolute left-4 right-4 top-4 flex justify-between lbl !text-white/90"><span>Now showing ${idx>=0?pad(idx+1)+' / '+pad(list.length):''}</span><span>${cur.tag}</span></span>
+    <span className="script absolute left-4 sm:left-6 bottom-2 text-red leading-[0.9] -rotate-[6deg] origin-bottom-left pointer-events-none" style=${{fontSize:'clamp(44px,6.4vw,104px)'}}>Jiwon Archive</span>
+    <span className="absolute right-4 bottom-4 h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-red text-white grid place-items-center group-hover:scale-105 transition-transform duration-500"><${I} n="play" s=${22}/></span>`;
+  return html`<section id="refs" className="scroll-mt-16 min-w-0">
+    <div className="scroll flex gap-2 mb-3 -mx-3 px-3 sm:mx-0 sm:px-0">
+      ${TAGS.map(t=>html`<button key=${t} type="button" aria-pressed=${st.tag===t} onClick=${()=>set({tag:t,cur:null,play:false})}
+        className="shrink-0 h-10 px-4 rounded-full border border-ink/25 text-[15px] font-medium whitespace-nowrap text-ink hover:border-ink aria-pressed:bg-red aria-pressed:border-red aria-pressed:text-white transition-colors">${t}<span className="num text-[11px] ml-1.5 opacity-60">${count(t)}</span></button>`)}
+    </div>
     <${Screen} v=${cur} play=${st.play} auto=${st.auto} onPlay=${()=>set({play:true})} onEnd=${ended} next=${shuffle} over=${over}
-      cls="relative aspect-[4/5] sm:aspect-video rounded-[18px] sm:rounded-[22px] overflow-hidden bg-black"/>
-    <div className="grid gap-8 lg:gap-12 lg:grid-cols-12 mt-6 sm:mt-8">
-      <div className="lg:col-span-7 min-w-0">
-        <p className="lbl">${cur.at?'Today’s release':'Claude pick'} — ${cur.tag}</p>
-        <h3 className="disp text-[48px] sm:text-[80px] lg:text-[104px] mt-3 break-words">${cur.t}</h3>
-        <dl className="grid grid-cols-3 mt-6 border-t border-ink/80">
-          ${[['Artist',cur.a],[cur.at?'Channel':'Director',cur.at?cur.ch:cur.d],[cur.at?'Released':'Year',cur.at?ago(new Date(cur.at)):cur.y]].map(([k,v],i)=>html`<div key=${k} className=${'min-w-0 pt-3 pr-3 '+(i?'pl-3 border-l border-ink/15':'')}><dt className="lbl">${k}</dt><dd className=${'mt-2 text-[16px] leading-snug '+(k==='Year'?'num':'k')}>${v||'—'}</dd></div>`)}
-        </dl>
-        ${cur.why&&html`<p className="k text-[17px] sm:text-[19px] leading-[1.6] mt-6 text-ink/85 border-l-2 border-red pl-4">${cur.why}</p>`}
-        ${allSeen&&html`<p className="k text-[13px] text-sub mt-4">이 태그는 전부 SUCK이야. 새 추천이 들어올 때까지 다 같이 보여줄게.</p>`}
-      </div>
-      <div className="lg:col-span-5 flex flex-col gap-7 min-w-0">
-        <div className="flex flex-wrap items-center gap-2">
+      cls="relative aspect-video rounded-[16px] overflow-hidden bg-black"/>
+    <div className="mt-5 flex flex-col gap-5">
+      <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
+        <div className="min-w-0 flex-1 basis-[320px]">
+          <p className="k text-[14px] text-sub">${cur.a}</p>
+          <h3 className="text-[24px] sm:text-[28px] leading-[1.2] font-semibold tracking-[-0.025em] mt-1 line-clamp-2">${cur.t}</h3>
+          <p className="k text-[14px] text-sub mt-1.5">${cur.at?cur.ch+' · '+ago(new Date(cur.at)):(cur.d||'—')+' · '}${!cur.at&&html`<span className="num">${cur.y}</span>`}</p>
+        </div>
+        <div className="flex items-center gap-2 flex-wrap">
           <${Pill} red on=${shuffle}><${I} n="shuffle"/>Shuffle<//>
           <${Pill} on=${()=>toggleSeen(cur.u)} pressed=${seen.includes(cur.u)}>${seen.includes(cur.u)?html`<${I} n="check" s=${15}/>`:''}SUCK<//>
-          <${Pill} on=${()=>openSave(cur)} pressed=${saved(cur.u)}><${I} n="bookmark" s=${15}/>${saved(cur.u)?'저장됨':'폴더에 저장'}<//>
-          <span className="ml-auto flex items-center">
-            <button type="button" onClick=${()=>step(-1)} aria-label="이전" className="h-10 w-10 grid place-items-center rounded-full hover:bg-ink/5"><${I} n="prev"/></button>
-            <button type="button" onClick=${()=>step(1)} aria-label="다음" className="h-10 w-10 grid place-items-center rounded-full hover:bg-ink/5"><${I} n="next"/></button>
-            <a href=${cur.u} target="_blank" rel="noopener" aria-label="원본 열기" title="원본 열기" className="h-10 w-10 grid place-items-center rounded-full hover:bg-ink/5"><${I} n="out"/></a>
-          </span>
+          <${Pill} on=${()=>openSave(cur)} pressed=${saved(cur.u)}><${I} n="bookmark" s=${15}/>${saved(cur.u)?'저장됨':'저장'}<//>
         </div>
-        <div className="flex flex-wrap gap-x-5 gap-y-2 border-y border-ink/15 py-3">
-          ${TAGS.map(t=>html`<button key=${t} type="button" aria-pressed=${st.tag===t} onClick=${()=>set({tag:t,cur:null,play:false})} className="text-[14px] text-sub hover:text-ink aria-pressed:text-red aria-pressed:font-medium transition-colors">${t}</button>`)}
-        </div>
-        <div className="flex gap-6">
-          <${Sw} on=${{v:st.auto,fn:()=>set({auto:!st.auto})}} label="끝나면 다음 영상을 무작위로 이어서 재생">연속 재생<//>
-          <${Sw} on=${{v:st.unseen,fn:()=>set({unseen:!st.unseen})}} label="SUCK 표시한 영상은 셔플에서 빼기">SUCK 빼기<//>
-        </div>
-        <div>
-          <p className="lbl mb-2">Up next</p>
-          <ul>
-            ${queue.map((v,i)=>html`<li key=${v.u} className="border-b border-ink/15"><button type="button" onClick=${()=>set({cur:v.u,play:true})} className="zoom w-full text-left py-3 flex items-center gap-4 group">
-              <span className="num text-[12px] text-mute w-6">${pad(i+2)}</span>
-              <span className="w-[92px] aspect-video rounded-[8px] overflow-hidden relative shrink-0"><${Thumb} u=${v.u} th=${v.th} className="absolute inset-0 w-full h-full"/></span>
-              <span className="min-w-0 flex-1"><span className="block text-[16px] font-medium truncate group-hover:text-red transition-colors">${v.t}</span><span className="block k text-[14px] text-sub truncate">${v.a}${seen.includes(v.u)?' · SUCK':''}</span></span>
-            </button></li>`)}
-          </ul>
-          <p className="lbl mt-3">CLAUDE PICKS ${pool.length} · SUCK ${pool.filter(v=>seen.includes(v.u)).length}</p>
-        </div>
+      </div>
+      ${cur.why&&html`<p className="k text-[16px] leading-[1.65] text-ink/85 border-l-2 border-red pl-4">${cur.why}</p>`}
+      ${allSeen&&html`<p className="k text-[14px] text-sub">이 태그는 전부 SUCK이야. 새 추천이 들어올 때까지 다 같이 보여줄게.</p>`}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-ink/15 pt-3">
+        <${Sw} on=${{v:st.auto,fn:()=>set({auto:!st.auto})}} label="끝나면 다음 영상을 무작위로 이어서 재생">연속 재생<//>
+        <${Sw} on=${{v:st.unseen,fn:()=>set({unseen:!st.unseen})}} label="SUCK 표시한 영상은 셔플에서 빼기">SUCK 빼기<//>
+        <span className="ml-auto flex items-center">
+          <button type="button" onClick=${()=>step(-1)} aria-label="이전" className="h-10 w-10 grid place-items-center rounded-full hover:bg-ink/5"><${I} n="prev"/></button>
+          <button type="button" onClick=${()=>step(1)} aria-label="다음" className="h-10 w-10 grid place-items-center rounded-full hover:bg-ink/5"><${I} n="next"/></button>
+          <a href=${cur.u} target="_blank" rel="noopener" aria-label="원본 열기" title="원본 열기" className="h-10 w-10 grid place-items-center rounded-full hover:bg-ink/5"><${I} n="out"/></a>
+        </span>
+      </div>
+      <div>
+        <p className="k text-[14px] font-medium mb-2">다음 영상</p>
+        <ul className="grid grid-cols-3 gap-3">
+          ${queue.map(v=>html`<li key=${v.u} className="min-w-0"><button type="button" onClick=${()=>set({cur:v.u,play:true})} className="zoom w-full text-left group">
+            <span className="block aspect-video rounded-[10px] overflow-hidden relative"><${Thumb} u=${v.u} th=${v.th} className="absolute inset-0 w-full h-full"/></span>
+            <span className="block text-[14px] font-medium truncate mt-2 group-hover:text-red transition-colors">${v.t}</span><span className="block k text-[13px] text-sub truncate">${v.a}${seen.includes(v.u)?' · SUCK':''}</span>
+          </button></li>`)}
+        </ul>
       </div>
     </div>
   </section>`;
@@ -475,17 +472,16 @@ function Calendar(){
       <button type="button" onClick=${()=>move(-1)} aria-label="이전 달" className="h-10 w-10 grid place-items-center rounded-full border border-ink/25 hover:bg-ink hover:text-bg transition-colors"><${I} n="left"/></button>
       <button type="button" onClick=${()=>move(1)} aria-label="다음 달" className="h-10 w-10 grid place-items-center rounded-full border border-ink/25 hover:bg-ink hover:text-bg transition-colors"><${I} n="right"/></button>`}>
     <div className="grid grid-cols-7 border-l border-t border-ink/15">
-      ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>html`<span key=${d} className="lbl px-2 py-2 border-r border-b border-ink/15">${d}</span>`)}
+      ${['일','월','화','수','목','금','토'].map(d=>html`<span key=${d} className="k text-[12px] text-sub px-2 py-1.5 border-r border-b border-ink/15">${d}</span>`)}
       ${cells.map((d,i)=>{ if(!d)return html`<span key=${i} className="border-r border-b border-ink/15 bg-ink/[0.025]"></span>`; const k=dkey(Y,M,d), isT=k===today, isS=k===sel, ns=notes[k]||[];
         return html`<button key=${i} type="button" onClick=${()=>setSel(k)} aria-label=${(M+1)+'월 '+d+'일'} aria-pressed=${isS}
-          className=${'relative text-left border-r border-b border-ink/15 p-1.5 sm:p-2.5 min-h-[52px] sm:min-h-[84px] flex flex-col gap-1 transition-colors '+(isS?'bg-ink text-bg':'hover:bg-ink/[0.04]')+(k<today&&!isS?' text-mute':'')}>
-          <span className="flex items-center gap-1.5"><span className=${'num text-[13px] sm:text-[15px] '+(isT&&!isS?'text-red':'')}>${pad(d)}</span>${ns.length>0&&html`<i className="h-1.5 w-1.5 bg-red"></i>`}${isT&&html`<span className=${'lbl hidden sm:inline '+(isS?'!text-bg/70':'!text-red')}>Today</span>`}</span>
-          ${ns.slice(0,2).map(n=>html`<span key=${n.id} className=${'hidden sm:block k text-[13px] leading-snug truncate '+(isS?'text-bg/85':'text-ink/80')}>${n.t}</span>`)}
-          ${ns.length>2&&html`<span className="hidden sm:block num text-[11px] opacity-60">+${ns.length-2}</span>`}
+          className=${'relative text-left border-r border-b border-ink/15 p-1.5 sm:p-2 min-h-[44px] sm:min-h-[52px] flex flex-col gap-1 transition-colors '+(isS?'bg-ink text-bg':'hover:bg-ink/[0.04]')+(k<today&&!isS?' text-mute':'')}>
+          <span className="flex items-center gap-1.5"><span className=${'num text-[13px] sm:text-[14px] '+(isT&&!isS?'text-red font-medium':'')}>${pad(d)}</span>${ns.length>0&&html`<i className="h-1.5 w-1.5 bg-red"></i>`}</span>
+          
         </button>`})}
     </div>
-    <div className="mt-5 grid gap-4 sm:grid-cols-[150px_minmax(0,1fr)] items-start">
-      <p className="flex items-baseline gap-2"><span className="disp text-[48px]">${pad(sd)}</span><span className="k text-[15px] text-sub">${sm}월${sel===today?' · 오늘':''}</span></p>
+    <div className="mt-4 flex flex-col gap-1">
+      <p className="k text-[15px] font-semibold">${sm}월 ${sd}일<span className="font-normal text-sub">${sel===today?' · 오늘':''}</span></p>
       <div>
         <ul className="flex flex-col">
           ${list.map(n=>html`<li key=${n.id} className="group flex items-center gap-3 border-b border-ink/15 py-2.5">
@@ -529,7 +525,7 @@ function Todo({st,set}){
 const Links=()=>html`<section id="links" className="scroll-mt-16 border-t border-ink pt-4">
   <p className="lbl mb-4">Elsewhere</p>
   <div className="flex flex-wrap gap-x-6 sm:gap-x-9 gap-y-1">
-    ${LINKS.map(l=>html`<a key=${l.n} href=${l.u} target="_blank" rel="noopener" className="group serif text-[30px] sm:text-[44px] leading-[1.15] hover:text-red transition-colors">${l.n}<span className="inline-block ml-1 text-[0.5em] align-top translate-y-2 opacity-40 group-hover:opacity-100 transition-opacity">↗</span></a>`)}
+    ${LINKS.map(l=>html`<a key=${l.n} href=${l.u} target="_blank" rel="noopener" className="group serif text-[26px] sm:text-[34px] leading-[1.2] hover:text-red transition-colors">${l.n}<span className="inline-block ml-1 text-[0.5em] align-top translate-y-2 opacity-40 group-hover:opacity-100 transition-opacity">↗</span></a>`)}
   </div>
 </section>`;
 
@@ -616,20 +612,22 @@ function App({init}){
       </div>
     </header>
 
-    <main className="max-w-[1440px] mx-auto px-3 sm:px-5 pt-2 pb-28 lg:pb-16 flex flex-col gap-16 sm:gap-24">
-      <${Hero} st=${st} set=${set} extra=${[...fd.items,...libItems]} pool=${picks} seen=${seen} toggleSeen=${toggleSeen} openSave=${v=>setSaveFor(v)} saved=${u=>libItems.some(x=>x.u===u)}/>
-      <${Releases} st=${st} set=${set} fd=${fd} openSettings=${()=>setShowSet(true)}/>
-      <div className="grid gap-16 lg:gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-8 min-w-0"><${Calendar}/></div>
-        <div className="lg:col-span-4 min-w-0"><${Todo} st=${st} set=${set}/></div>
+    <main className="max-w-[1440px] mx-auto px-3 sm:px-5 pt-3 pb-28 lg:pb-16 flex flex-col gap-14 sm:gap-20">
+      <div className="grid gap-14 lg:gap-10 lg:grid-cols-12 items-start">
+        <div className="lg:col-span-7 min-w-0"><${Hero} st=${st} set=${set} extra=${[...fd.items,...libItems]} pool=${picks} seen=${seen} toggleSeen=${toggleSeen} openSave=${v=>setSaveFor(v)} saved=${u=>libItems.some(x=>x.u===u)}/></div>
+        <aside className="lg:col-span-5 min-w-0 flex flex-col gap-12 lg:sticky lg:top-16">
+          <${Todo} st=${st} set=${set}/>
+          <${Calendar}/>
+        </aside>
       </div>
+      <${Releases} st=${st} set=${set} fd=${fd} openSettings=${()=>setShowSet(true)}/>
       <${Folders} lib=${lib} saveLib=${saveLib} set=${set}/>
       <${Mood}/>
       <${Links}/>
     </main>
 
     <footer className="max-w-[1440px] mx-auto px-3 sm:px-5 pb-28 lg:pb-10 overflow-hidden">
-      <p className="disp text-red leading-[0.8] whitespace-nowrap" style=${{fontSize:'16.2vw'}}>Jiwon Archive</p>
+      <p className="script text-red text-[40px] sm:text-[56px] leading-none -rotate-[4deg] origin-left">Jiwon Archive</p>
       <div className="flex flex-wrap justify-between gap-2 border-t border-ink mt-4 pt-3">
         <span className="k text-[13px] text-sub">할 일·메모·무드보드·폴더·SUCK 표시는 지금 쓰는 브라우저에만 저장돼</span><span className="lbl">© ${nowD.getFullYear()} Jiwon</span>
       </div>
