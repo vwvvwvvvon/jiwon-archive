@@ -7,6 +7,8 @@ from datetime import datetime, timezone, timedelta
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015',
       'media': 'http://search.yahoo.com/mrss/'}
 KEEP_DAYS = 14
+# 무대·비하인드·연습·라이브·인터뷰 같은 영상은 빼고 작품만 남긴다
+NOISE = re.compile(r'behind|비하인드|dance practice|practice|안무|live|라이브|podcast|interview|인터뷰|reaction|vlog|브이로그|challenge|챌린지|직캠|fancam|stage|무대|making|메이킹|asmr|episode|에피소드|ep\.|teaser|티저|q&a|unboxing|언박싱|rehearsal|리허설|recap|lyric|가사|audition|오디션|cover|커버|relay|릴레이|sketch|스케치|highlight|하이라이트|preview|프리뷰|countdown|카운트다운|show|쇼케이스|kpop|ki-off|#shorts', re.I)
 UA = 'Mozilla/5.0 (jiwon-archive release collector)'
 
 def get(url):
@@ -52,7 +54,7 @@ def main():
         try:
             got = yt(ch) if ch['src'] == 'yt' else vm(ch)
             for x in got:
-                if x['at'] >= cutoff and x['u']:
+                if x['at'] >= cutoff and x['u'] and not NOISE.search(x['t']):
                     x.update({'ch': ch['name'], 'a': ch['name'], 'tag': ch['cat'], 'src': ch['src']})
                     items.append(x)
         except Exception as e:
