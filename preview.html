@@ -669,7 +669,7 @@ function App({init}){
 /* ── 비밀번호 잠금 화면 ──
    LOCK_HASH가 비어 있으면 잠금 없이 열림. 지원이 '잠금 설정'에서 정한 비밀번호의 SHA-256 문자열을 여기 넣으면 잠김.
    비밀번호 자체는 어디에도 저장하지 않음. 한 번 풀면 그 브라우저에선 계속 열림. */
-const LOCK_HASH='';
+const LOCK_HASH='ab06a16f5c70be5fa71bb3f161d289be4a3ebfe97e338efe567cd4ced6596530';
 const LOCK_KEY='jiwon-archive:unlock';
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('jiwon-archive|'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 function Gate({children}){
