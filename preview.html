@@ -195,8 +195,46 @@ function useFeeds(){
   return {feeds,items,chCount:38+feeds.length,state:{...state,at:base?.at||0},load,save};
 }
 
+/* ── 좋았던 부분: 칩·한 줄 메모·찍은 장면 (영상 주소별, 이 브라우저에 저장) ── */
+const RN_KEY='jiwon-archive:ref-notes', CHIP_KEY='jiwon-archive:chips';
+const DEFAULT_CHIPS=['컬러','조명','카메라 무빙','편집 리듬','미장센','스타일링','타이포','사운드'];
+const rnBus={data:store.get(RN_KEY,{}),chips:store.get(CHIP_KEY,DEFAULT_CHIPS),ls:new Set(),emit(){this.ls.forEach(f=>f())}};
+const rnGet=u=>({chips:[],memo:'',marks:[],...(rnBus.data[u]||{})});
+const rnSet=(u,patch)=>{const n={...rnGet(u),...patch}; const d={...rnBus.data}; if(!n.chips.length&&!n.memo&&!n.marks.length)delete d[u]; else d[u]=n; rnBus.data=d; store.set(RN_KEY,d); rnBus.emit();};
+const chipsSet=list=>{rnBus.chips=list; store.set(CHIP_KEY,list); rnBus.emit();};
+const useRN=()=>{const [,f]=useState(0); useEffect(()=>{const g=()=>f(x=>x+1); rnBus.ls.add(g); return()=>{rnBus.ls.delete(g)}},[]); return rnBus;};
+/* 지금 재생 중인 플레이어: 현재 시간 읽기·이동 */
+let PLAYER=null, JUMP=null;
+const setPlayer=p=>{PLAYER=p; rnBus.emit();};
+const fmt=s=>{s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const canMark=u=>!!(PLAYER&&PLAYER.u===u);
+const capture=async u=>{ if(!canMark(u))return; let t; try{t=await PLAYER.now()}catch(_){return} if(typeof t!=='number'||isNaN(t))return; rnSet(u,{marks:[...new Set([...rnGet(u).marks,Math.floor(t)])].sort((a,b)=>a-b)}); };
+const jump=(u,t)=>{ if(canMark(u)){try{PLAYER.seek(t)}catch(_){}} else if(JUMP)JUMP(u,t); document.getElementById('refs')?.scrollIntoView({behavior:'smooth',block:'start'}); };
+const markChip=(u,t,n)=>html`<span key=${t} className="inline-flex items-center h-8 rounded-full border border-ink/25 text-[13px]">
+  <button type="button" onClick=${()=>jump(u,t)} title="이 장면부터 재생" className="num pl-3 pr-1 h-full inline-flex items-center gap-1 hover:opacity-70"><${I} n="play" s=${11}/>${fmt(t)}</button>
+  <button type="button" aria-label=${fmt(t)+' 장면 지우기'} onClick=${()=>rnSet(u,{marks:n.marks.filter(x=>x!==t)})} className="pl-1 pr-2.5 h-full opacity-50 hover:opacity-100"><${I} n="x" s=${12}/></button></span>`;
+function MarkBar({u}){
+  useRN(); const n=rnGet(u), ok=canMark(u);
+  if(!ok&&!n.marks.length&&!n.chips.length&&!n.memo)return null;
+  return html`<div className="flex flex-wrap items-center gap-1.5">
+    ${ok&&html`<button type="button" onClick=${()=>capture(u)} className="h-8 px-3.5 rounded-full bg-ink text-bg text-[13px] k inline-flex items-center gap-1.5"><${I} n="clock" s=${14}/>지금 장면 찍기</button>`}
+    ${n.marks.map(t=>markChip(u,t,n))}
+    ${n.chips.map(c=>html`<span key=${c} className="h-7 px-2.5 rounded-full bg-ink/[0.08] text-[12px] k inline-flex items-center">${c}</span>`)}
+    ${n.memo&&html`<p className="k text-[14px] text-sub basis-full mt-0.5">${n.memo}</p>`}
+  </div>`;
+}
+function NoteLine({u}){
+  useRN(); const n=rnGet(u);
+  if(!n.chips.length&&!n.memo&&!n.marks.length)return null;
+  return html`<div className="mt-1.5 flex flex-col gap-1.5">
+    ${n.chips.length>0&&html`<div className="flex flex-wrap gap-1">${n.chips.map(c=>html`<span key=${c} className="h-6 px-2 rounded-full bg-ink/[0.08] text-[11.5px] k inline-flex items-center">${c}</span>`)}</div>`}
+    ${n.memo&&html`<p className="k text-[13px] text-sub line-clamp-2">${n.memo}</p>`}
+    ${n.marks.length>0&&html`<div className="flex flex-wrap gap-1">${n.marks.map(t=>html`<button key=${t} type="button" onClick=${()=>jump(u,t)} title="이 장면부터 재생" className="num h-6 px-2 rounded-full border border-ink/25 text-[11.5px] inline-flex items-center gap-1 hover:bg-ink hover:text-bg transition-colors"><${I} n="play" s=${9}/>${fmt(t)}</button>`)}</div>`}
+  </div>`;
+}
+
 /* 페이지 안에서 바로 재생 (YouTube·Vimeo 공식 플레이어) */
-function Screen({v,play,auto,onPlay,onEnd,next,over,cls}){
+function Screen({v,play,auto,onPlay,onEnd,next,start,over,cls}){
   const box=useRef(null), endRef=useRef(onEnd); endRef.current=onEnd;
   const [err,setErr]=useState(false);
   const s=srcOf(v.u);
@@ -209,17 +247,17 @@ function Screen({v,play,auto,onPlay,onEnd,next,over,cls}){
     if(s.k==='yt'){
       ytReady().then(ok=>{ if(dead)return; if(!ok){console.warn('[archive] yt api failed');setErr('api');return}
         try{player=new YT.Player(mount,{videoId:s.id,width:'100%',height:'100%',host:'https://www.youtube-nocookie.com',
-          playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},
-          events:{onStateChange:e=>{if(e.data===0)endRef.current()},onError:e=>{console.warn('[archive] yt error',e.data);setErr('video')}}});}catch(x){console.warn('[archive] yt throw',x.message);setErr('api')}
+          playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,start:Math.floor(start||0)},
+          events:{onReady:()=>setPlayer({u:v.u,now:()=>player.getCurrentTime(),seek:t=>player.seekTo(t,true)}),onStateChange:e=>{if(e.data===0)endRef.current()},onError:e=>{console.warn('[archive] yt error',e.data);setErr('video')}}});}catch(x){console.warn('[archive] yt throw',x.message);setErr('api')}
       });
     }else{
       const f=document.createElement('iframe');
-      f.src=`https://player.vimeo.com/video/${s.id}?autoplay=1&dnt=1&title=0&byline=0`;
+      f.src=`https://player.vimeo.com/video/${s.id}?autoplay=1&dnt=1&title=0&byline=0${start?'#t='+Math.floor(start)+'s':''}`;
       f.allow='autoplay; fullscreen; picture-in-picture'; f.setAttribute('allowfullscreen','');
       f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0'; mount.appendChild(f);
-      vmReady().then(ok=>{ if(dead||!ok)return; player=new Vimeo.Player(f); player.on('ended',()=>endRef.current()); player.on('error',()=>setErr('video')); });
+      vmReady().then(ok=>{ if(dead||!ok)return; player=new Vimeo.Player(f); setPlayer({u:v.u,now:()=>player.getCurrentTime(),seek:t=>player.setCurrentTime(t)}); player.on('ended',()=>endRef.current()); player.on('error',()=>setErr('video')); });
     }
-    return()=>{dead=true; try{player&&player.destroy&&player.destroy()}catch(_){}; el.innerHTML='';};
+    return()=>{dead=true; if(PLAYER&&PLAYER.u===v.u)setPlayer(null); try{player&&player.destroy&&player.destroy()}catch(_){}; el.innerHTML='';};
   },[play,v.u]);
   return html`<div className=${cls||"relative aspect-video rounded-[10px] overflow-hidden bg-black border line"}>
     <div ref=${box} className=${play&&!err?'absolute inset-0':'hidden'}></div>
@@ -291,45 +329,61 @@ function FeedSettings({fd,onClose}){
 const LIB_KEY='jiwon-archive:folders', SEEN_KEY='jiwon-archive:seen';
 const slim=v=>({t:v.t,a:v.a,d:v.d,y:v.y,tag:v.tag,u:v.u,why:v.why||'',ch:v.ch,at:v.at,th:v.th});
 function SaveSheet({v,lib,saveLib,onClose}){
-  const [name,setName]=useState('');
+  const rn=useRN(); const n=rnGet(v.u), ok=canMark(v.u);
+  const [name,setName]=useState(''), [edit,setEdit]=useState(false), [nc,setNc]=useState('');
   useEffect(()=>{const k=e=>e.key==='Escape'&&onClose();addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
   const has=f=>f.items.some(x=>x.u===v.u);
   const toggle=f=>saveLib(lib.map(x=>x.id!==f.id?x:{...x,items:has(x)?x.items.filter(i=>i.u!==v.u):[slim(v),...x.items]}));
-  const create=e=>{e.preventDefault(); const n=name.trim(); if(!n)return; saveLib([...lib,{id:'f'+Date.now(),name:n,items:[slim(v)]}]); setName('');};
-  return html`<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/40 backdrop-blur-sm sm:p-6" onClick=${e=>e.target===e.currentTarget&&onClose()}>
-    <div role="dialog" aria-modal="true" aria-label="폴더에 저장" className="card w-full sm:max-w-[420px] max-h-[85vh] flex flex-col rounded-b-none sm:rounded-[14px] safe-b">
-      <header className="flex items-center gap-3 h-[60px] px-5 border-b line shrink-0">
-        <${Thumb} u=${v.u} th=${v.th} className="w-[64px] aspect-video rounded shrink-0"/>
-        <div className="min-w-0"><p className="text-[14px] font-medium truncate">${v.t}</p><p className="text-[13px] text-sub truncate">${v.a}</p></div>
+  const create=e=>{e.preventDefault(); const nm=name.trim(); if(!nm)return; saveLib([...lib,{id:'f'+Date.now(),name:nm,items:[slim(v)]}]); setName('');};
+  const tog=c=>rnSet(v.u,{chips:n.chips.includes(c)?n.chips.filter(x=>x!==c):[...n.chips,c]});
+  const addChip=e=>{e.preventDefault(); const c=nc.trim(); if(!c||rn.chips.includes(c))return; chipsSet([...rn.chips,c]); setNc('');};
+  const lbl='k text-[13px] font-medium mb-2 flex items-center';
+  return html`<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm sm:p-6" onClick=${e=>e.target===e.currentTarget&&onClose()}>
+    <div role="dialog" aria-modal="true" aria-label="폴더에 저장" className="card w-full sm:max-w-[460px] max-h-[88vh] flex flex-col rounded-b-none sm:rounded-[16px] safe-b">
+      <header className="flex items-center gap-3 h-[64px] px-5 border-b line shrink-0">
+        <${Thumb} u=${v.u} th=${v.th} className="w-[68px] aspect-video rounded shrink-0"/>
+        <div className="min-w-0"><p className="text-[15px] font-medium truncate">${v.t}</p><p className="text-[13px] text-sub truncate">${v.a}</p></div>
         <button type="button" onClick=${onClose} aria-label="닫기" className="ml-auto h-9 w-9 grid place-items-center rounded-lg text-sub hover:text-ink hov shrink-0"><${I} n="x"/></button>
       </header>
-      <ul className="p-2 overflow-y-auto flex-1">
-        ${lib.map(f=>html`<li key=${f.id}><button type="button" onClick=${()=>toggle(f)} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hov text-left">
-          <span className=${'h-[18px] w-[18px] rounded-[5px] grid place-items-center shrink-0 border '+(has(f)?'bg-ink border-ink text-bg':'border-ink/30 text-transparent')}><${I} n="check" s=${12}/></span>
-          <span className="k text-[14px] flex-1 truncate">${f.name}</span><span className="num text-[13px] text-mute">${f.items.length}</span>
-        </button></li>`)}
-      </ul>
-      <form onSubmit=${create} className="p-4 border-t line flex gap-2">
-        <input id="folder-new" value=${name} onChange=${e=>setName(e.target.value)} placeholder="새 폴더 이름 (예: 컬러 무드, 원테이크)" className="k flex-1 h-10 px-3 rounded-lg bg-transparent border line focus:border-ink outline-none text-[14px] placeholder:text-mute"/>
-        <button type="submit" className="h-10 px-4 rounded-lg bg-ink text-bg text-[13px] font-medium shrink-0">만들고 저장</button>
-      </form>
+      <div className="overflow-y-auto flex-1 px-5 py-4 flex flex-col gap-5">
+        <section>
+          <p className=${lbl}>좋았던 부분<button type="button" onClick=${()=>setEdit(!edit)} className="ml-auto text-[12px] font-normal text-sub hover:text-ink">${edit?'편집 끝':'칩 편집'}</button></p>
+          <div className="flex flex-wrap gap-1.5">
+            ${rn.chips.map(c=>html`<span key=${c} className="inline-flex"><button type="button" aria-pressed=${n.chips.includes(c)} onClick=${()=>edit?null:tog(c)}
+              className=${'h-9 px-3.5 rounded-full border text-[14px] k transition-colors '+(n.chips.includes(c)?'bg-ink text-bg border-ink':'border-ink/25 hover:border-ink')+(edit?' pr-2':'')}>${c}${edit&&html`<span role="button" aria-label=${c+' 칩 빼기'} onClick=${e=>{e.stopPropagation();chipsSet(rn.chips.filter(x=>x!==c))}} className="inline-grid place-items-center ml-1.5 opacity-60 hover:opacity-100 align-middle"><${I} n="x" s=${12}/></span>`}</button></span>`)}
+          </div>
+          ${edit&&html`<form onSubmit=${addChip} className="flex gap-2 mt-2"><input id="chip-new" value=${nc} onChange=${e=>setNc(e.target.value)} placeholder="새 칩 이름 (예: 원테이크)" className="k flex-1 h-10 px-3 rounded-lg bg-transparent border border-ink/20 focus:border-ink outline-none text-[15px]"/><button type="submit" className="h-10 px-4 rounded-lg bg-ink text-bg text-[13px] font-medium">추가</button></form>`}
+        </section>
+        <section>
+          <p className=${lbl}>한 줄 메모</p>
+          <input id="ref-memo" value=${n.memo} onChange=${e=>rnSet(v.u,{memo:e.target.value})} placeholder="예: 후렴 들어갈 때 조명이 확 바뀌는 타이밍" className="k w-full h-11 px-3 rounded-lg bg-transparent border border-ink/20 focus:border-ink outline-none text-[15px]"/>
+        </section>
+        ${(ok||n.marks.length>0)&&html`<section>
+          <p className=${lbl}>장면</p>
+          <div className="flex flex-wrap items-center gap-1.5">
+            ${ok&&html`<button type="button" onClick=${()=>capture(v.u)} className="h-8 px-3.5 rounded-full bg-ink text-bg text-[13px] k inline-flex items-center gap-1.5"><${I} n="clock" s=${14}/>지금 장면 찍기</button>`}
+            ${n.marks.map(t=>markChip(v.u,t,n))}
+          </div>
+          ${ok&&!n.marks.length&&html`<p className="k text-[12px] text-sub mt-2">재생 중인 시간이 찍혀. 여러 번 누르면 여러 장면이 남아.</p>`}
+        </section>`}
+        <section>
+          <p className=${lbl}>폴더</p>
+          <ul className="-mx-2">
+            ${lib.map(f=>html`<li key=${f.id}><button type="button" onClick=${()=>toggle(f)} className="w-full flex items-center gap-3 px-2 py-2.5 rounded-lg hov text-left">
+              <span className=${'h-[18px] w-[18px] rounded-[5px] grid place-items-center shrink-0 border '+(has(f)?'bg-ink border-ink text-bg':'border-ink/30 text-transparent')}><${I} n="check" s=${12}/></span>
+              <span className="k text-[15px] flex-1 truncate">${f.name}</span><span className="num text-[13px] text-mute">${f.items.length}</span>
+            </button></li>`)}
+          </ul>
+          <form onSubmit=${create} className="flex gap-2 mt-2">
+            <input id="folder-new" value=${name} onChange=${e=>setName(e.target.value)} placeholder="새 폴더 이름" className="k flex-1 h-10 px-3 rounded-lg bg-transparent border border-ink/20 focus:border-ink outline-none text-[15px]"/>
+            <button type="submit" className="h-10 px-4 rounded-lg border border-ink/25 text-[13px] font-medium shrink-0">만들고 저장</button>
+          </form>
+        </section>
+      </div>
+      <footer className="px-5 py-3 border-t line shrink-0"><button type="button" onClick=${onClose} className="w-full h-11 rounded-lg bg-ink text-bg text-[14px] font-medium">완료</button></footer>
     </div>
   </div>`;
 }
-/* ═══ 에디토리얼 시안: 컴포넌트 ═══ */
-const MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const Sec=({id,title,sup,right,children,className='',sm})=>html`<section id=${id} className=${'scroll-mt-16 '+className}>
-  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-ink pb-2.5 mb-4">
-    <h2 className=${'disp '+(sm?'text-[26px] sm:text-[30px]':'text-[30px] sm:text-[40px]')}>${title}${sup!=null&&sup!==''&&html`<sup className="num text-red text-[12px] align-top ml-1 tracking-normal">${sup}</sup>`}</h2>
-    <div className="ml-auto flex items-center gap-1 flex-wrap justify-end">${right}</div>
-  </div>
-  ${children}
-</section>`;
-const Pill=({on,children,red,pressed,label,className=''})=>html`<button type="button" onClick=${on} aria-pressed=${pressed} aria-label=${label}
-  className=${'h-9 sm:h-10 px-3.5 sm:px-4 rounded-full inline-flex items-center gap-2 text-[13px] k transition-colors whitespace-nowrap '+(red?'bg-red text-white hover:bg-ink':'border border-ink/80 text-ink hover:bg-ink hover:text-bg aria-pressed:bg-ink aria-pressed:text-bg')+' '+className}>${children}</button>`;
-const Sw=({on,label,children})=>html`<button type="button" onClick=${on.fn} aria-pressed=${on.v} title=${label} className="inline-flex items-center gap-2 text-[13px] k text-sub hover:text-ink">${children}<span className="sw"><i></i></span></button>`;
-
-/* ── 히어로 + 셔플 (영상 작게, 태그 잘 보이게) ── */
 function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
   const base=useMemo(()=>st.tag==='All'?pool:pool.filter(v=>v.tag===st.tag),[st.tag,pool]);
   const fresh=base.filter(v=>!seen.includes(v.u));
@@ -352,7 +406,7 @@ function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
       ${TAGS.map(t=>html`<button key=${t} type="button" aria-pressed=${st.tag===t} onClick=${()=>set({tag:t,cur:null,play:false})}
         className="shrink-0 h-10 px-4 rounded-full border border-ink/25 text-[15px] font-medium whitespace-nowrap text-ink hover:border-ink aria-pressed:bg-red aria-pressed:border-red aria-pressed:text-white transition-colors">${t}<span className="num text-[11px] ml-1.5 opacity-60">${count(t)}</span></button>`)}
     </div>
-    <${Screen} v=${cur} play=${st.play} auto=${st.auto} onPlay=${()=>set({play:true})} onEnd=${ended} next=${shuffle} over=${over}
+    <${Screen} v=${cur} start=${st.startFor===cur.u?st.start:0} play=${st.play} auto=${st.auto} onPlay=${()=>set({play:true})} onEnd=${ended} next=${shuffle} over=${over}
       cls="relative aspect-video rounded-[16px] overflow-hidden bg-black"/>
     <div className="mt-5 flex flex-col gap-5">
       <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
@@ -367,6 +421,7 @@ function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
           <${Pill} on=${()=>openSave(cur)} pressed=${saved(cur.u)}><${I} n="bookmark" s=${15}/>${saved(cur.u)?'저장됨':'저장'}<//>
         </div>
       </div>
+      <${MarkBar} u=${cur.u}/>
       ${cur.why&&html`<p className="k text-[16px] leading-[1.65] text-ink/85 border-l-2 border-red pl-4">${cur.why}</p>`}
       ${allSeen&&html`<p className="k text-[14px] text-sub">이 태그는 전부 SUCK이야. 새 추천이 들어올 때까지 다 같이 보여줄게.</p>`}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-ink/15 pt-3">
@@ -448,6 +503,7 @@ function Folders({lib,saveLib,set}){
   const [active,setActive]=useState(lib[0]?.id), [adding,setAdding]=useState(false), [name,setName]=useState(''), [del,setDel]=useState(false);
   const f=lib.find(x=>x.id===active)||lib[0];
   const total=lib.reduce((n,x)=>n+x.items.length,0);
+  useRN(); const [fc,setFc]=useState(''); const all=f?f.items:[]; const used=[...new Set(all.flatMap(x=>rnGet(x.u).chips))]; const items=fc&&used.includes(fc)?all.filter(x=>rnGet(x.u).chips.includes(fc)):all;
   const add=e=>{e.preventDefault(); const n=name.trim(); if(!n)return; const id='f'+Date.now(); saveLib([...lib,{id,name:n,items:[]}]); setActive(id); setName(''); setAdding(false);};
   const remove=()=>{ if(!del){setDel(true);setTimeout(()=>setDel(false),3000);return} const rest=lib.filter(x=>x.id!==f.id); saveLib(rest.length?rest:[{id:'f1',name:'좋았던 영상',items:[]}]); setActive(rest[0]?.id); setDel(false); };
   return html`<${Sec} id="folders" title="Saved" sup=${total||''} right=${html`<${Pill} on=${()=>setAdding(!adding)}><${I} n="plus" s=${14}/>새 폴더<//>`}>
@@ -457,13 +513,15 @@ function Folders({lib,saveLib,set}){
       ${adding&&html`<form onSubmit=${add} className="flex gap-2"><input id="folder-add" autoFocus value=${name} onChange=${e=>setName(e.target.value)} placeholder="폴더 이름" className="k w-[160px] h-10 px-4 rounded-full bg-transparent border border-ink/30 focus:border-ink outline-none text-[14px] placeholder:text-mute"/><button type="submit" className="h-10 px-4 rounded-full bg-ink text-bg text-[13px]">추가</button></form>`}
       ${f&&html`<button type="button" onClick=${remove} className=${'ml-auto k text-[13px] hover:text-red '+(del?'text-red':'text-sub')}>${del?'한 번 더 누르면 삭제':'폴더 삭제'}</button>`}
     </div>
+    ${used.length>0&&html`<div className="flex flex-wrap items-center gap-1.5"><span className="k text-[13px] text-sub mr-1">좋았던 부분</span>${['',...used].map(c=>html`<button key=${c||'all'} type="button" aria-pressed=${(fc&&used.includes(fc)?fc:'')===c} onClick=${()=>setFc(c)} className="h-8 px-3 rounded-full border border-ink/25 text-[13px] k aria-pressed:bg-ink aria-pressed:text-bg aria-pressed:border-ink transition-colors">${c||'전체'}</button>`)}</div>`}
     ${f&&f.items.length?html`<ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-7">
-      ${f.items.map(v=>html`<li key=${v.u} className="group relative">
+      ${items.map(v=>html`<li key=${v.u} className="group relative">
         <button type="button" onClick=${()=>play(set,v.u)} className="zoom w-full text-left">
           <span className="relative block aspect-video rounded-[12px] overflow-hidden"><${Thumb} u=${v.u} th=${v.th} className="absolute inset-0 w-full h-full"/></span>
           <span className="block text-[16px] font-medium truncate mt-3 group-hover:text-red transition-colors">${v.t}</span>
           <span className="block k text-[14px] text-sub truncate mt-0.5">${v.a}</span>
         </button>
+          <${NoteLine} u=${v.u}/>
         <button type="button" onClick=${()=>saveLib(lib.map(x=>x.id!==f.id?x:{...x,items:x.items.filter(i=>i.u!==v.u)}))} aria-label=${v.t+' 폴더에서 빼기'}
           className="absolute right-2 top-2 h-8 w-8 grid place-items-center rounded-full bg-bg text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="x" s=${14}/></button>
       </li>`)}
@@ -608,6 +666,7 @@ function Clock(){
 function App({init}){
   const [st,setSt]=useState(()=>({tag:'All',cur:null,play:false,auto:true,unseen:true,tab:'top',...init,todos:store.get(TODO_KEY,[])}));
   const set=p=>setSt(s=>({...s,...p}));
+  useEffect(()=>{JUMP=(u,t)=>setSt(s=>({...s,cur:u,play:true,start:t,startFor:u}))},[]);
   const ref=useRef(st); ref.current=st;
   useEffect(()=>{store.set(TODO_KEY,st.todos)},[st.todos]);
   useEffect(()=>{window.claude?.hot?.snapshot?.(()=>ref.current)},[]);
