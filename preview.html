@@ -494,6 +494,20 @@ function SaveSheet({v,lib,saveLib,onClose}){
     </div>
   </div>`;
 }
+/* ═══ 에디토리얼 시안: 컴포넌트 ═══ */
+const MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const Sec=({id,title,sup,right,children,className='',sm})=>html`<section id=${id} className=${'scroll-mt-16 '+className}>
+  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-ink pb-2.5 mb-4">
+    <h2 className=${'disp '+(sm?'text-[26px] sm:text-[30px]':'text-[30px] sm:text-[40px]')}>${title}${sup!=null&&sup!==''&&html`<sup className="num text-red text-[12px] align-top ml-1 tracking-normal">${sup}</sup>`}</h2>
+    <div className="ml-auto flex items-center gap-1 flex-wrap justify-end">${right}</div>
+  </div>
+  ${children}
+</section>`;
+const Pill=({on,children,red,pressed,label,className=''})=>html`<button type="button" onClick=${on} aria-pressed=${pressed} aria-label=${label}
+  className=${'h-9 sm:h-10 px-3.5 sm:px-4 rounded-full inline-flex items-center gap-2 text-[13px] k transition-colors whitespace-nowrap '+(red?'bg-red text-white hover:bg-ink':'border border-ink/80 text-ink hover:bg-ink hover:text-bg aria-pressed:bg-ink aria-pressed:text-bg')+' '+className}>${children}</button>`;
+const Sw=({on,label,children})=>html`<button type="button" onClick=${on.fn} aria-pressed=${on.v} title=${label} className="inline-flex items-center gap-2 text-[13px] k text-sub hover:text-ink">${children}<span className="sw"><i></i></span></button>`;
+
+
 function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
   const base=useMemo(()=>st.tag==='All'?pool:pool.filter(v=>v.tag===st.tag),[st.tag,pool]);
   const fresh=base.filter(v=>!seen.includes(v.u));
