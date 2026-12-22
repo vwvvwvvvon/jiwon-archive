@@ -51,6 +51,7 @@ html{scroll-padding-top:64px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 {
 const {useState,useEffect,useMemo,useRef}=React;
@@ -231,6 +232,114 @@ function NoteLine({u}){
     ${n.memo&&html`<p className="k text-[13px] text-sub line-clamp-2">${n.memo}</p>`}
     ${n.marks.length>0&&html`<div className="flex flex-wrap gap-1">${n.marks.map(t=>html`<button key=${t} type="button" onClick=${()=>jump(u,t)} title="이 장면부터 재생" className="num h-6 px-2 rounded-full border border-ink/25 text-[11.5px] inline-flex items-center gap-1 hover:bg-ink hover:text-bg transition-colors"><${I} n="play" s=${9}/>${fmt(t)}</button>`)}</div>`}
   </div>`;
+}
+
+/* ── 폰·컴터 자동 저장 (Supabase) ──
+   공개 키라 저장소에 있어도 괜찮음. 데이터는 로그인한 본인만 읽고 쓰게 DB 규칙(RLS)으로 막혀 있음. */
+const SB_URL='https://bhpdoxmgwjpaotdjpeab.supabase.co', SB_KEY='sb_publishable_riefJXg7xNsA-JFd7rD7Yw_4Wep4qi3';
+const SB=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+const SYNC_KEYS=['jiwon-archive:seen','jiwon-archive:folders','jiwon-archive:ref-notes','jiwon-archive:chips','jiwon-archive:todos','jiwon-archive:notes','jiwon-archive:mood','jiwon-archive:extra-feeds'];
+const META_KEY='jiwon-archive:sync-meta';
+const rawSet=store.set.bind(store);
+const SYNC={user:null,status:'idle',at:0,meta:store.get(META_KEY,{synced:{},dirty:{}}),ls:new Set(),timer:null,emit(){this.ls.forEach(f=>f())}};
+const saveMeta=()=>rawSet(META_KEY,SYNC.meta);
+const useSync=()=>{const [,f]=useState(0); useEffect(()=>{const g=()=>f(x=>x+1); SYNC.ls.add(g); return()=>{SYNC.ls.delete(g)}},[]); return SYNC;};
+store.set=(k,v)=>{ const ok=rawSet(k,v); if(ok&&SYNC_KEYS.includes(k)){ SYNC.meta.dirty[k]=Date.now(); saveMeta(); schedulePush(); } return ok; };
+/* 두 기기 기록 합치기 (처음 맞출 때·양쪽이 동시에 바뀌었을 때) */
+const uniqBy=(arr,f)=>{const s=new Set(); return arr.filter(x=>{const k=f(x); if(s.has(k))return false; s.add(k); return true});};
+const mergeKey=(k,a,b)=>{ // a: 이 기기, b: 서버
+  if(a==null)return b; if(b==null)return a;
+  if(k.endsWith(':seen')||k.endsWith(':chips'))return [...new Set([...b,...a])];
+  if(k.endsWith(':todos'))return uniqBy([...b,...a],x=>x.id);
+  if(k.endsWith(':extra-feeds'))return uniqBy([...b,...a],x=>x.url);
+  if(k.endsWith(':mood')){ const loc=new Map(a.map(x=>[x.id,x])); return uniqBy([...a,...b].map(x=>({...x,...(loc.get(x.id)||{}),path:x.path||loc.get(x.id)?.path})),x=>x.id); }
+  if(k.endsWith(':folders')){ const m=new Map(); for(const f of [...b,...a]){ const o=m.get(f.id); m.set(f.id,o?{...o,...f,items:uniqBy([...o.items,...f.items],x=>x.u)}:f); } return [...m.values()]; }
+  if(k.endsWith(':notes')){ const o={...b}; for(const d in a)o[d]=uniqBy([...(b[d]||[]),...a[d]],x=>x.id); return o; }
+  if(k.endsWith(':ref-notes')){ const o={...b}; for(const u in a){ const x=a[u], y=b[u]||{chips:[],memo:'',marks:[]}; o[u]={chips:[...new Set([...y.chips,...x.chips])],memo:x.memo||y.memo,marks:[...new Set([...y.marks,...x.marks])].sort((p,q)=>p-q)}; } return o; }
+  return a;
+};
+/* 무드보드: 업로드한 이미지는 서버 보관함에 올리고 목록엔 위치만 */
+const moodForCloud=async list=>{ const out=[]; for(const m of list){ let x={...m};
+    if(!x.path&&String(x.src||'').startsWith('data:')){ try{ const blob=await (await fetch(x.src)).blob(); const path=SYNC.user.id+'/'+String(x.id).replace(/\W/g,'')+'.jpg';
+        const {error}=await SB.storage.from('mood').upload(path,blob,{contentType:'image/jpeg',upsert:true}); if(!error){ x.path=path; m.path=path; } }catch(_){} }
+    if(x.path)delete x.src; out.push(x); }
+  return out; };
+const moodUrls={};
+const moodSrc=async path=>{ if(moodUrls[path])return moodUrls[path]; if(!SB)return null; const {data}=await SB.storage.from('mood').createSignedUrl(path,60*60*24*7); if(data&&data.signedUrl)moodUrls[path]=data.signedUrl; return moodUrls[path]||null; };
+const moodRemove=m=>{ if(SB&&SYNC.user&&m&&m.path)SB.storage.from('mood').remove([m.path]).catch(()=>{}); };
+const useMoodSrc=m=>{ const [s,setS]=useState(m.src||moodUrls[m.path]||null); useEffect(()=>{ if(!m.src&&m.path&&!s)moodSrc(m.path).then(u=>u&&setS(u)); },[m.path]); return m.src||s; };
+/* 올리기 */
+function schedulePush(){ clearTimeout(SYNC.timer); SYNC.timer=setTimeout(pushDirty,1500); }
+async function pushDirty(){
+  if(!SB||!SYNC.user)return; const keys=Object.keys(SYNC.meta.dirty); if(!keys.length)return;
+  if(!navigator.onLine){ SYNC.status='offline'; SYNC.emit(); return; }
+  SYNC.status='saving'; SYNC.emit();
+  try{
+    for(const k of keys){ const t=SYNC.meta.dirty[k]; let data=store.get(k,null); if(data==null)continue;
+      if(k.endsWith(':mood')){ const local=data; data=await moodForCloud(local); rawSet(k,local); }
+      const at=new Date(t).toISOString();
+      const {error}=await SB.from('archive_state').upsert({user_id:SYNC.user.id,key:k,data,updated_at:at},{onConflict:'user_id,key'});
+      if(error)throw error;
+      if(SYNC.meta.dirty[k]===t)delete SYNC.meta.dirty[k]; SYNC.meta.synced[k]=Date.parse(at); saveMeta(); }
+    SYNC.status='ok'; SYNC.at=Date.now();
+  }catch(e){ console.warn('[archive] sync push',e); SYNC.status=navigator.onLine?'error':'offline'; }
+  SYNC.emit(); if(Object.keys(SYNC.meta.dirty).length&&SYNC.status==='ok')schedulePush();
+}
+/* 내려받기: 바뀐 게 있으면 true */
+async function pullAll(){
+  if(!SB||!SYNC.user||!navigator.onLine)return false;
+  const {data:rows,error}=await SB.from('archive_state').select('key,data,updated_at'); if(error){console.warn('[archive] sync pull',error); SYNC.status='error'; SYNC.emit(); return false;}
+  let changed=false; const seen=new Set();
+  for(const r of rows||[]){ const k=r.key; if(!SYNC_KEYS.includes(k))continue; seen.add(k); const rt=Date.parse(r.updated_at), last=SYNC.meta.synced[k];
+    if(last!=null&&rt<=last)continue;
+    const local=store.get(k,null); let next;
+    if(last==null||SYNC.meta.dirty[k]){ next=mergeKey(k,local,r.data); if(JSON.stringify(next)!==JSON.stringify(r.data)){ SYNC.meta.dirty[k]=Date.now(); } }
+    else next=k.endsWith(':mood')?mergeKey(k,(local||[]).filter(x=>r.data.some(y=>y.id===x.id)),r.data).filter(x=>r.data.some(y=>y.id===x.id)):r.data;
+    if(JSON.stringify(next)!==JSON.stringify(local)){ rawSet(k,next); changed=true; }
+    SYNC.meta.synced[k]=rt; }
+  for(const k of SYNC_KEYS){ if(!seen.has(k)&&store.get(k,null)!=null&&SYNC.meta.synced[k]==null)SYNC.meta.dirty[k]=SYNC.meta.dirty[k]||Date.now(); }
+  saveMeta(); SYNC.status='ok'; SYNC.at=Date.now(); SYNC.emit(); schedulePush();
+  return changed;
+}
+async function syncBoot(){
+  if(!SB)return;
+  try{ const {data}=await SB.auth.getSession(); SYNC.user=data.session?.user||null; }catch(_){}
+  SB.auth.onAuthStateChange((ev,session)=>{ const was=SYNC.user; SYNC.user=session?.user||null; SYNC.emit(); if(!was&&SYNC.user)pullAll().then(c=>c&&location.reload()); });
+  if(SYNC.user){ try{ await Promise.race([pullAll(),new Promise(r=>setTimeout(r,3500))]); }catch(_){} }
+  if(/access_token|type=magiclink|code=/.test(location.hash+location.search))history.replaceState(null,'',location.pathname);
+  addEventListener('online',()=>{ pushDirty(); });
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&SYNC.user){ const a=document.activeElement; pullAll().then(c=>{ if(c&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))location.reload(); }); } });
+}
+function SyncBadge(){
+  const s=useSync(); const [open,setOpen]=useState(false), [email,setEmail]=useState(''), [sent,setSent]=useState(''), [err,setErr]=useState('');
+  if(!SB)return null;
+  const label=!s.user?'폰·컴터 맞추기':s.status==='saving'?'저장 중':s.status==='offline'?'오프라인':s.status==='error'?'동기화 문제':'동기화됨';
+  const send=async e=>{ e.preventDefault(); setErr(''); const em=email.trim(); if(!/^\S+@\S+\.\S+$/.test(em)){setErr('이메일 주소를 확인해줘');return}
+    const {error}=await SB.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}}); if(error){setErr('링크를 못 보냈어. 잠깐 뒤에 다시 해줘.');console.warn(error);return} setSent(em); };
+  const dot=!s.user?'bg-current opacity-40':s.status==='error'?'bg-[#EE1C0E]':s.status==='offline'?'bg-current opacity-40':'bg-[#22C55E]';
+  return html`<span className="relative">
+    <button type="button" onClick=${()=>setOpen(!open)} className="h-8 px-2.5 rounded-md inline-flex items-center gap-1.5 text-[13px] k opacity-80 hover:opacity-100"><i className=${'h-1.5 w-1.5 rounded-full '+dot}></i><span className=${s.user?'hidden sm:inline':''}>${label}</span></button>
+    ${open&&html`<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm sm:p-6" onClick=${e=>e.target===e.currentTarget&&setOpen(false)}>
+      <div role="dialog" aria-modal="true" aria-label="폰·컴터 맞추기" className="card w-full sm:max-w-[400px] p-5 flex flex-col gap-4 rounded-b-none sm:rounded-[16px] safe-b text-ink">
+        <div className="flex items-center"><h2 className="k text-[17px] font-semibold">폰·컴터 맞추기</h2><button type="button" onClick=${()=>setOpen(false)} aria-label="닫기" className="ml-auto h-9 w-9 grid place-items-center rounded-lg hov"><${I} n="x"/></button></div>
+        ${!s.user?(sent?html`<p className="k text-[15px] leading-relaxed"><b>${sent}</b>로 로그인 링크를 보냈어. 메일 속 링크를 이 기기에서 열면 돼. 폰에서도 같은 이메일로 한 번 하면 같이 맞춰져.</p>`
+          :html`<form onSubmit=${send} className="flex flex-col gap-3">
+            <p className="k text-[14px] opacity-80 leading-relaxed">이메일로 온 링크로 로그인하면 SUCK·폴더·메모·장면·할 일·캘린더·무드보드가 폰이랑 컴터에서 같이 맞춰져. 이 기기에 있던 기록도 그대로 올라가.</p>
+            <input id="sync-email" type="email" autoComplete="email" value=${email} onChange=${e=>setEmail(e.target.value)} placeholder="이메일 주소" className="k w-full h-11 px-3 rounded-lg bg-transparent border border-ink/20 focus:border-ink outline-none text-[16px]"/>
+            ${err&&html`<p className="k text-[13px] text-[#EE1C0E]">${err}</p>`}
+            <button type="submit" className="h-11 rounded-lg bg-ink text-bg k text-[14px] font-medium">로그인 링크 받기</button>
+          </form>`)
+        :html`<div className="flex flex-col gap-3">
+            <p className="k text-[15px]">${s.user.email} 로 로그인돼 있어.</p>
+            <p className="k text-[14px] opacity-75">${s.status==='offline'?'인터넷이 끊겨서 이 기기에 저장해뒀어. 다시 연결되면 맞출게.':s.status==='error'?'서버랑 맞추다가 문제가 생겼어. 이 기기엔 그대로 남아 있어.':s.at?'마지막으로 맞춘 시간: '+new Date(s.at).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'맞추는 중…'}</p>
+            <div className="flex gap-2">
+              <button type="button" onClick=${async()=>{ await pushDirty(); const c=await pullAll(); if(c)location.reload(); }} className="flex-1 h-11 rounded-lg bg-ink text-bg k text-[14px] font-medium">지금 맞추기</button>
+              <button type="button" onClick=${async()=>{ await SB.auth.signOut(); setOpen(false); }} className="h-11 px-4 rounded-lg border border-ink/20 k text-[14px]">로그아웃</button>
+            </div>
+          </div>`}
+      </div>
+    </div>`}
+  </span>`;
 }
 
 /* 페이지 안에서 바로 재생 (YouTube·Vimeo 공식 플레이어) */
@@ -617,12 +726,13 @@ const shrink=(file,max=1400,q=0.82)=>new Promise((ok,no)=>{
   r.readAsDataURL(file);
 });
 function MoodTile({m,i,onDel}){
+  const src=useMoodSrc(m);
   const [bad,setBad]=useState(false);
   return html`<figure className="group relative mb-3 sm:mb-4 break-inside-avoid rounded-[14px] overflow-hidden bg-ink/[0.06]">
     ${bad?html`<div className="aspect-[4/5] grid place-items-center p-4 text-center"><span className="k text-[13px] text-mute">이미지를 못 불러왔어. 사이트가 막았을 수 있어.</span></div>`
-      :html`<img src=${m.src} alt="" loading="lazy" referrerPolicy="no-referrer" onError=${()=>setBad(true)} className="block w-full h-auto"/>`}
+      :html`${!src?html`<div className="absolute inset-0 grid place-items-center"><span className="k text-[13px] text-mute">불러오는 중…</span></div>`:''}<img src=${src||''} alt="" loading="lazy" referrerPolicy="no-referrer" onError=${()=>setBad(true)} className="block w-full h-auto"/>`}
     <figcaption className="lbl absolute left-3 top-3 !text-white mix-blend-difference">${pad(i+1)}</figcaption>
-    ${m.src.startsWith('http')&&html`<a href=${m.src} target="_blank" rel="noopener" aria-label="원본 이미지 열기" className="absolute right-12 top-2 h-8 w-8 grid place-items-center rounded-full bg-bg text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="out" s=${14}/></a>`}
+    ${String(m.src||'').startsWith('http')&&html`<a href=${m.src} target="_blank" rel="noopener" aria-label="원본 이미지 열기" className="absolute right-12 top-2 h-8 w-8 grid place-items-center rounded-full bg-bg text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="out" s=${14}/></a>`}
     <button type="button" onClick=${onDel} aria-label="이미지 삭제" className="absolute right-2 top-2 h-8 w-8 grid place-items-center rounded-full bg-bg text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="x" s=${14}/></button>
   </figure>`;
 }
@@ -645,7 +755,7 @@ function Mood(){
     <div onDragOver=${e=>{e.preventDefault();setDrag(true)}} onDragLeave=${()=>setDrag(false)} onDrop=${e=>{e.preventDefault();setDrag(false);addFiles(e.dataTransfer.files)}}
       className=${'rounded-[16px] transition-colors '+(drag?'bg-red/10 outline outline-1 outline-red':'')}>
       ${items.length?html`<div className="columns-2 sm:columns-3 lg:columns-4 gap-3 sm:gap-4">
-        ${items.map((m,i)=>html`<${MoodTile} key=${m.id} m=${m} i=${i} onDel=${()=>save(items.filter(x=>x.id!==m.id))}/>`)}
+        ${items.map((m,i)=>html`<${MoodTile} key=${m.id} m=${m} i=${i} onDel=${()=>{save(items.filter(x=>x.id!==m.id));moodRemove(m)}}/>`)}
       </div>`:''}
       <button type="button" onClick=${()=>fileRef.current?.click()} className="w-full h-[140px] sm:h-[180px] rounded-[16px] border border-dashed border-ink/30 grid place-items-center text-mute hover:text-ink hover:border-ink transition-colors">
         <span className="flex flex-col items-center gap-2 px-4 text-center"><span className="k text-[17px] text-ink/80">이미지를 끌어다 놓거나 눌러서 올려줘</span><span className="k text-[14px] text-sub hidden lg:inline">복사한 이미지는 여기 올려두고 Ctrl+V</span></span>
@@ -688,7 +798,7 @@ function App({init}){
         <nav className="hidden lg:flex justify-center gap-8" aria-label="섹션">
           ${[['refs','Shuffle'],['today','Releases'],['cal','Calendar'],['folders','Saved'],['mood','Moodboard']].map(([id,l])=>html`<button key=${id} type="button" onClick=${()=>go(id,set)} className="text-[14px] hover:text-red transition-colors">${l}</button>`)}
         </nav>
-        <div className="flex justify-end items-center gap-3 text-ink"><span className="lbl !text-ink hidden sm:inline">${MONTH_EN[nowD.getMonth()].slice(0,3)} ${pad(nowD.getDate())}, ${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[nowD.getDay()]}</span><${Clock}/></div>
+        <div className="flex justify-end items-center gap-3 text-ink"><span className="lbl !text-ink hidden sm:inline">${MONTH_EN[nowD.getMonth()].slice(0,3)} ${pad(nowD.getDate())}, ${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[nowD.getDay()]}</span><${SyncBadge}/><${Clock}/></div>
       </div>
     </header>
 
@@ -766,7 +876,7 @@ function Gate({children}){
   </form></div>`;
 }
 
-const start=d=>ReactDOM.createRoot(document.getElementById('root')).render(html`<${Gate}><${App} init=${d||{}}/><//>`);
+const start=d=>{ const go=()=>ReactDOM.createRoot(document.getElementById('root')).render(html`<${Gate}><${App} init=${d||{}}/><//>`); syncBoot().then(go,go); };
 const h=window.claude?.hot;
 h?.ready?h.ready(start):start(h?.data??{});
 }
