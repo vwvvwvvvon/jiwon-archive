@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "note": "Claude가 고른 셔플 추천 목록. 예전 명작 + 최근 작품.",
  "items": [
   {
@@ -253,6 +253,1176 @@
    "tag": "Concept film",
    "u": "https://www.youtube.com/watch?v=MT-4Bk1Lw8g",
    "why": ""
+  },
+  {
+   "t": "Confessions II",
+   "a": "Madonna",
+   "d": "TORSO",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=yJtckcMHM2g",
+   "why": "14분 동안 6곡을 이어 붙인 단편. 여러 곡을 이야기 하나로 묶는 구성을 보기 좋아."
+  },
+  {
+   "t": "Helicopter",
+   "a": "A$AP Rocky",
+   "d": "Dan Streit & A$AP Rocky",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=g1-46Nu3HxQ",
+   "why": "AI가 아니라 카메라 수십 대 볼류메트릭 캡처로 만든 디스토피아 도시. 촬영이 끝난 뒤에 카메라워크를 다시 짜는 방식."
+  },
+  {
+   "t": "Click Clack Symphony",
+   "a": "RAYE ft. Hans Zimmer",
+   "d": "Dave Meyers",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=HtVcltkn3HI",
+   "why": "흑백으로 시작해서 친구들이 끌어내는 순간 컬러로 터져. 색 전환으로 감정을 바꾸는 법."
+  },
+  {
+   "t": "Focu 'Ranni",
+   "a": "ROSALÍA",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=u7pr0p3ShXU",
+   "why": "『행잉록에서의 소풍』 결의 자매애 이야기. 여름빛 시대극 무드."
+  },
+  {
+   "t": "Let's Get Back",
+   "a": "Don Toliver",
+   "d": "Jordan Hemingway",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=BfYd7ZEszDQ",
+   "why": "쇳물과 불꽃이 튀는 주물 공장에 흰 옷 하나. 공간 대비만으로 한 컷이 완성돼."
+  },
+  {
+   "t": "Bass Persuades",
+   "a": "Miley Cyrus",
+   "d": "Mert Alas",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=aWpw-Ynl0Yc",
+   "why": "사진가 출신 감독이 만든 클럽 조명과 스타일링. 화보처럼 멈춰 보이는 컷 설계를 볼 만해."
+  },
+  {
+   "t": "Dead Fish",
+   "a": "아날로그썸머",
+   "d": "한동혁",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=MNkVWS7DeSY",
+   "why": "영상을 먼저 만들고 곡을 나중에 쓴 작업. 어항과 물고기 이미지로 고립감을 그려."
+  },
+  {
+   "t": "BiiiG",
+   "a": "BIGBANG",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=L8ZnXgbyUuc",
+   "why": "20주년 영상. 실제보다 과하게 부풀린 스타일링으로 밀어붙여."
+  },
+  {
+   "t": "Ride or Die",
+   "a": "EVAN",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=CsGENgLpyaw",
+   "why": "오래된 차 한 대와의 관계로 솔로 데뷔를 풀었어. 오브제 하나로 서사를 끌고 가."
+  },
+  {
+   "t": "Christmas 2026",
+   "a": "Barbour × Wallace & Gromit",
+   "d": "Steve Harding-Hill, Aardman",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=SSz419dRawM",
+   "why": "스톱모션 캐릭터에 브랜드 옷을 입혀. 제품이 이야기 속에서 해결사가 돼."
+  },
+  {
+   "t": "Let It Joy",
+   "a": "Marc Jacobs",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=LN-yPdjYAsE",
+   "why": "폭설 속 뉴욕 호텔에서 방 번호 없는 초대장으로 파티를 찾아다녀. 설정 한 줄로 끝까지 가는 코미디."
+  },
+  {
+   "t": "JOY: The Swarovski Musical",
+   "a": "Swarovski",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=49QrdsSwNcM",
+   "why": "아리아나 그란데가 뮤지컬 배역을 옮겨 다녀. 주얼리를 무대 조명처럼 써."
+  },
+  {
+   "t": "The Jung Kook Holiday Edit",
+   "a": "Calvin Klein",
+   "d": "Alasdair McLellan",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=-JQISfMHwBw",
+   "why": "선물 포장과 준비하는 루틴만으로 만든 필름. 일상 동작을 클로즈업으로 쌓아."
+  },
+  {
+   "t": "Fall 2026",
+   "a": "Bottega Veneta",
+   "d": "사진 Chris Rhodes",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=NO_5Q80pyAI",
+   "why": "베네치아를 거칠고 날것으로 담았어. 관광지를 덜 예쁘게 찍는 법."
+  },
+  {
+   "t": "Kindred Spirit SS26",
+   "a": "Zimmermann",
+   "d": "감독 미확인",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=LZ4GF0xTGkA",
+   "why": "따뜻한 햇빛과 프린트가 화면을 꽉 채워. 컬러 무드 참고용."
+  },
+  {
+   "t": "Level 5",
+   "a": "King Gizzard & The Lizard Wizard",
+   "d": "Hayden Somerville",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=mp-HWukUDSE",
+   "why": "외계인 수술과 의식을 특수분장으로 밀어붙인 B급 SF. 저예산에서 크리처로 화면을 채우는 법."
+  },
+  {
+   "t": "Joy",
+   "a": "RAYE",
+   "d": "Otis Dominique",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=invZIgVL2wo",
+   "why": "런던을 도는 밴에서 사람들에게 해바라기를 건네는 거리 다큐 같은 뮤비. 실제 반응이 연출보다 강할 때를 보여줌."
+  },
+  {
+   "t": "The Only One",
+   "a": "Logic1000 ft. Christine and the Queens",
+   "d": "Dora Paphides",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=50qtfr6lFu8",
+   "why": "2026 UKMVA 댄스 신인상. 어린 댄스팀과 아티스트 하나로 끝까지 끌고 가는 퍼포먼스 구성."
+  },
+  {
+   "t": "Painkiller",
+   "a": "Joy Crookes",
+   "d": "Ethan & Tom",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=lz1R_bQqjiA",
+   "why": "2026 UKMVA R&B 부문 수상작. 커플 두 명만으로 만드는 관계 드라마의 밀도."
+  },
+  {
+   "t": "Eat It Up",
+   "a": "Tinie Tempah x Skepsis",
+   "d": "Yeeiid",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=uYnoj-dVxQI",
+   "why": "주방이 요리 배틀로 번지고 혼자 차분히 버거를 만드는 대비. 빠른 컷과 이상한 앵글로 리듬을 만드는 법."
+  },
+  {
+   "t": "Haut les coeurs",
+   "a": "Odezenne",
+   "d": "Elise Bonnelle & Melchior Leroux",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=WDQidhGkgEw",
+   "why": "인형극 연출가가 크레딧에 있는 작품. 퍼펫과 실사를 섞는 방식 참고."
+  },
+  {
+   "t": "LEMONADE",
+   "a": "aespa",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=83C3TZ4Zm_o",
+   "why": "빈티지 호텔 바에서 무너진 공업지대로 넘어가는 레트로 퓨처 무드. 공간 전환 하나로 세계관을 바꾸는 법."
+  },
+  {
+   "t": "404 (New Era)",
+   "a": "KiiiKiii",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=zhHB4dZTChw",
+   "why": "Y2K와 인터넷 문화로 \"찾을 수 없음\"을 자유로 뒤집은 컨셉. 오마이걸 DGTL Heart 안과도 닿아 있음."
+  },
+  {
+   "t": "SaWaDiKa",
+   "a": "LISA",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=FyS5dAywkEo",
+   "why": "무에타이, 툭툭, 전통 연을 스트리트 스타일과 섞은 방콕 러브레터. 로컬 문화를 컬러로 녹이는 법."
+  },
+  {
+   "t": "BAD",
+   "a": "ATEEZ",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=-q_S27LbNKU",
+   "why": "멤버들이 배우 한 명의 관심을 끌려고 과하게 애쓰는 코미디. 아이돌 뮤비에서 웃음으로 후킹하는 예."
+  },
+  {
+   "t": "Gift 2026 with Mariah Carey",
+   "a": "Gucci",
+   "d": "Harmony Korine",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=MNzkRFSgzwE",
+   "why": "크리스마스 호텔 파티를 과하고 웃기게. 럭셔리를 유머로 비트는 톤."
+  },
+  {
+   "t": "Spring 2026 Part One",
+   "a": "Saint Laurent",
+   "d": "감독 미확인",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=Sh8E2tuhPHw",
+   "why": "Charli xcx와 거친 입자의 심야 긴장감. 짧은 컷으로 분위기만 남기는 방식."
+  },
+  {
+   "t": "The Nightmare Before Christmas",
+   "a": "Loewe × Tim Burton",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=jWvZXfkJvFY",
+   "why": "영화 IP를 브랜드 세계로 끌어오는 협업 필름. 캐릭터 없이 결만 가져오는 참고로."
+  },
+  {
+   "t": "Fireflies SS26",
+   "a": "Valentino",
+   "d": "Willy Vanderperre 촬영",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=L5Rgxn2Qrx4",
+   "why": "공간과 비율로 하우스를 보여주는 차분한 무드. 여러 인물을 합창처럼 배치하는 구성."
+  },
+  {
+   "t": "Holiday 2026",
+   "a": "Bvlgari",
+   "d": "Oliver Hadlee Pearch",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=sRFyOvuwI7A",
+   "why": "6번과 같은 감독이 주얼리를 찍을 때 어떻게 달라지는지 비교해서 보기 좋음."
+  },
+  {
+   "t": "the cure",
+   "a": "Olivia Rodrigo",
+   "d": "Jaime Gerin & Cat Solen",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=B402rKl4bUg",
+   "why": "손으로 만든 미니어처 병원 세트에 간호사 올리비아. 세트 하나로 세계관을 끝까지 미는 법."
+  },
+  {
+   "t": "The Ol' Grizz",
+   "a": "PRIMUS",
+   "d": "Cage Claypool",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=RE2oERgJkXg",
+   "why": "블렌더로 직접 만든 초현실 3D 금광꾼 이야기. 혼자 만든 애니가 어디까지 가는지 보여줘."
+  },
+  {
+   "t": "22",
+   "a": "Ok Goodnight",
+   "d": "Margot Budzyna",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=vnIOFl_jt1M",
+   "why": "수제 세트, 필름 영사, 진짜 타란튤라, 박스 배달 안무까지. 저예산 아날로그 트릭 모음집이야."
+  },
+  {
+   "t": "7563",
+   "a": "Florence Road",
+   "d": "Lily Aron & Ailbhe Barry",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=c7QW3HdxVSI",
+   "why": "숫자 7563이 스포츠, 복권 방송 같은 일상 곳곳에 계속 튀어나와. 반복 모티프 하나로 후킹하는 구조."
+  },
+  {
+   "t": "The Crop",
+   "a": "Liminal",
+   "d": "Owen Stav",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=iZZaYkOG1Zk",
+   "why": "80년대 공영방송 느낌의 옛날식 그린스크린. 촌스러움을 일부러 질감으로 쓰는 예."
+  },
+  {
+   "t": "Parking Lot Pimpin",
+   "a": "Monaleo",
+   "d": "Manny King",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=vGvcHgPh5TM",
+   "why": "캔디 페인트 차와 네온사인으로 휴스턴 카 컬처를 오마주. 지역 문화를 컬러 팔레트로 바꾸는 법."
+  },
+  {
+   "t": "Dance No More",
+   "a": "Harry Styles",
+   "d": "Colin Solal Cardo",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=-rkjE0xc730",
+   "why": "체육복 반바지 하나로 디스코 해방감을 몰아쳐. 의상 하나가 캐릭터가 되는 케이스."
+  },
+  {
+   "t": "Cryogen",
+   "a": "MUSE",
+   "d": "Elliott Gonzo",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=7y15bv_7pU4",
+   "why": "프로모뉴스 5월 이달의 영상 픽. 밴드 MV를 요즘 감각으로 어떻게 푸는지 비교해 보기 좋아."
+  },
+  {
+   "t": "ICONIC BY MISTAKE",
+   "a": "LE SSERAFIM, ILLIT, KATSEYE",
+   "d": "Cody Critcheloe",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=27C4pfRsf9g",
+   "why": "세 팀 합동인데 블랙코미디로 여성 아티스트를 향한 시선을 비틀어. 콘셉트가 먼저 오는 K팝."
+  },
+  {
+   "t": "Sign",
+   "a": "82MAJOR",
+   "d": "이수호, Balming Tiger",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=cp77ALn_JgY",
+   "why": "절제된 안무와 화면 긴장감으로 끌고 가. 덜어내서 세련돼지는 아이돌 MV."
+  },
+  {
+   "t": "Tooth Gem Chiwawa",
+   "a": "XLOV",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=uVHBcxSt24E",
+   "why": "치와와 손에 자란 늑대라는 동화를 밝은 드림코어 컬러로. 제목부터 첫 컷까지 엉뚱함으로 잡아."
+  },
+  {
+   "t": "2.0",
+   "a": "BTS",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=_gyultVTesk",
+   "why": "올드보이 복도 액션을 재해석. 유명 영화 장면을 우리 식으로 바꾸는 오마주 감각."
+  },
+  {
+   "t": "After Dark FW26",
+   "a": "Miu Miu",
+   "d": "Renell Medrano",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=APKToc2iKds",
+   "why": "텅 빈 옥상 주차장, 직광 플래시, 채도 높은 블루. 움직임보다 정지로 무드를 만드는 법."
+  },
+  {
+   "t": "On Cloud Nine SS26",
+   "a": "Miu Miu",
+   "d": "Jordan Hemingway",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=I8_A3jI5Ta8",
+   "why": "위에서 내려다본 방들 위로 새벽부터 해질녘까지 빛이 바뀌어. 빛 하나로 시간 흐름을 보여주는 구성."
+  },
+  {
+   "t": "Holiday 2026",
+   "a": "Miu Miu",
+   "d": "Emilie Blichfeldt",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=EH2_u9W5x5c",
+   "why": "티나 바니 사진처럼 앤티크 타운하우스의 연말 모임. 인형 든 모델들로 가족 의식 같은 분위기를 비틀어."
+  },
+  {
+   "t": "Drawing Prada: Animated by Hand",
+   "a": "Prada",
+   "d": "Glen Luchford & John Pomeroy",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=jTiRRC-I1So",
+   "why": "손으로 그린 숲속 동물 애니와 실사 캠페인을 섞어. 패션필름에 셀 애니를 넣는 아이디어."
+  },
+  {
+   "t": "25 Handbag",
+   "a": "CHANEL",
+   "d": "Michel Gondry 크리에이티브 디렉션",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=ohvN6A7Onos",
+   "why": "마고 로비 주연, 올해 임프레션 어워즈 액세서리 캠페인 1위. 가방 하나를 어떻게 이야기로 만드는지 보기 좋아."
+  },
+  {
+   "t": "Follow Suit SS26",
+   "a": "Mortica Studio",
+   "d": "Leaf Lieber",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1135482280",
+   "why": "코닥 필름으로 찍은 인디 브랜드 필름. 작은 브랜드가 필름 질감으로 격을 올리는 예."
+  },
+  {
+   "t": "SS26 Campaign",
+   "a": "MAJE",
+   "d": "Juana Wein",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1162801329",
+   "why": "컨템포러리 브랜드 시즌 필름. 대형 하우스랑 비교하면서 예산 대비 연출 선택을 보기 좋아."
+  },
+  {
+   "t": "The Terrace SS26",
+   "a": "Yali",
+   "d": "Alessandro Jay Gessaga & Riccardo Angelucci",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1161823804",
+   "why": "테라스 한 공간으로 시즌을 보여주는 짧은 필름. 로케이션 하나로 끝내는 구성 참고용."
+  },
+  {
+   "t": "Berghain feat. Björk & Yves Tumor",
+   "a": "ROSALÍA",
+   "d": "Nicolás Méndez",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=htQBS2Ikz6c",
+   "why": "2026 Berlin Commercial 뮤직비디오 부문 수상작. 오케스트라 팝을 어떤 그림으로 받아내는지 볼 만해."
+  },
+  {
+   "t": "Aperture",
+   "a": "Harry Styles",
+   "d": "Aube Perrie",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=7sxVHYZ_PnA",
+   "why": "Berlin Commercial 컬러그레이딩 상. 색으로 곡 전체 톤을 끌고 가는 법 참고용."
+  },
+  {
+   "t": "Hammer",
+   "a": "Lorde",
+   "d": "Renell Medrano",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=P7xnBdx70GU",
+   "why": "사진가 출신 감독 작품, UKMVA 얼터너티브 후보. 스틸처럼 딱 떨어지는 프레이밍 볼 것."
+  },
+  {
+   "t": "Anxiety",
+   "a": "Doechii",
+   "d": "James Mackel",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=riCP9x31Kuk",
+   "why": "SWAT팀, 불, 코끼리까지 불안을 장면마다 한 단계씩 키우는 구조. UKMVA 힙합 후보."
+  },
+  {
+   "t": "Flood",
+   "a": "Little Simz",
+   "d": "Salomon Ligthelm",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=GvrNPiz7rHw",
+   "why": "촬영 Rina Yang, 안무 Kloe Dean으로 UKMVA 촬영·안무 둘 다 후보. 몸과 카메라가 같이 움직이는 합."
+  },
+  {
+   "t": "The Bog Body",
+   "a": "Viagra Boys",
+   "d": "Eoin Glaister",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=BFhMRvnj0n4",
+   "why": "UKMVA 국제 록 후보. 밴드 영상을 콘셉트 한 방으로 끌고 가는 예."
+  },
+  {
+   "t": "Gun",
+   "a": "Manizha",
+   "d": "Lado Kvataniya",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=PJyXx3Cg81g",
+   "why": "UKMVA 미술 후보. 세트와 미술만으로 화면 밀도를 만드는 법."
+  },
+  {
+   "t": "Tech Noir 2",
+   "a": "Gunship",
+   "d": "Lee Hardcastle",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=KlUJTtBphb0",
+   "why": "클레이 애니메이션, UKMVA 애니메이션 후보. 손맛 나는 질감이 첫 컷부터 잡아."
+  },
+  {
+   "t": "Keep Me Satisfied",
+   "a": "Jungle",
+   "d": "Charlie Di Placido & J Lloyd",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=fwq5sT-zLLk",
+   "why": "UKMVA 안무 후보. 안무와 카메라 동선만으로 버티는 정공법."
+  },
+  {
+   "t": "Jellyfish",
+   "a": "Sigrid",
+   "d": "Palice",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=NRS3hALp_A8",
+   "why": "UKMVA 컬러그레이딩 신인 후보. 작은 규모에서 색으로 무드 잡는 법."
+  },
+  {
+   "t": "Gnarly",
+   "a": "KATSEYE",
+   "d": "Cody Critcheloe & João Moraes",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=R2-yomhYAj4",
+   "why": "저번에 본 Perfume Genius \"It's a Mirror\" 감독. 걸그룹 MV를 과장과 유머로 비튼 사례."
+  },
+  {
+   "t": "Dirty Work",
+   "a": "aespa",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=M2WTUoy4y6E",
+   "why": "2025 SM 최근작. 위 해외작들이랑 스케일, 편집 리듬 비교해 보기 좋아."
+  },
+  {
+   "t": "Better in Denim × KATSEYE",
+   "a": "GAP",
+   "d": "Bethany Vargas",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1111401600",
+   "why": "Berlin Fashion Film Festival 라이프스타일 최고상. 데님 광고를 통째로 안무 퍼포먼스로 바꾼 아이디어."
+  },
+  {
+   "t": "Big Bang",
+   "a": "Hublot",
+   "d": "Amber Grace Johnson",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1071949382",
+   "why": "같은 영화제 세트디자인 상. 시계 하나를 세트로 어떻게 키우는지."
+  },
+  {
+   "t": "Color Blossom",
+   "a": "Louis Vuitton",
+   "d": "Raphaël Hache",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1231974040",
+   "why": "2026 주얼리 필름. 제목 그대로 컬러가 주인공인 작품."
+  },
+  {
+   "t": "Nude in the Streets of Saigon",
+   "a": "Fancì Club",
+   "d": "Alina Larissa Schmid & Julian Feitsma",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1105263065",
+   "why": "아트디렉션 상. 베트남 젊은 세대의 노출 패션을 다큐 톤으로 풀어서 브랜드 메시지를 만든 방식."
+  },
+  {
+   "t": "CLIFFS",
+   "a": "Agosto",
+   "d": "Beltrán González",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1106887935",
+   "why": "같은 영화제 촬영상. 로케이션 하나로 끝까지 가는 화면 힘."
+  },
+  {
+   "t": "HardWear",
+   "a": "Tiffany & Co.",
+   "d": "Harley Weir",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1096667432",
+   "why": "캐스팅 상. 사진가 감독이 인물 얼굴로 주얼리를 파는 법."
+  },
+  {
+   "t": "House of Drôle",
+   "a": "Drôle de Monsieur",
+   "d": "Felicity Ben Price",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1070034609",
+   "why": "하이스트리트 부문 수상. 스트리트 브랜드를 짧은 세계관으로 묶는 예."
+  },
+  {
+   "t": "Première Fois",
+   "a": "Pièces Uniques",
+   "d": "Edmond Luu",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1118671154",
+   "why": "이 감독이 같은 브랜드와 만든 \"Rouge Emblem\"이 실험 부문 최고상. 이건 둘이 함께한 다른 편."
+  },
+  {
+   "t": "des fleurs x stromae",
+   "a": "Tove Lo",
+   "d": "Melchior Leroux",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=2SWSD6QVa7c",
+   "why": "환각처럼 번지는 꽃 이미지로 끝까지 가는 영상. 올해 SPIN 연말 MV 2위."
+  },
+  {
+   "t": "Girl Like Me",
+   "a": "PinkPantheress",
+   "d": "Laurie Lotus",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=qRAJowgHqxA",
+   "why": "TV 공연 소개로 시작해 스튜디오 밖 이상한 세계로 번지는 구조. 90년대 브릿팝 MV 오마주를 어떻게 지금 톤으로 바꾸는지 볼 만해."
+  },
+  {
+   "t": "Ice Cream",
+   "a": "YEONJUN",
+   "d": "Erik He",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=ihvuwqlGHXs",
+   "why": "썸을 아이스크림이 녹는 것과 머리가 띵한 감각으로 풀었어. 딱 고정된 구도와 정신없는 핸드헬드를 번갈아 쓰는 대비가 포인트."
+  },
+  {
+   "t": "Eusexua",
+   "a": "FKA twigs",
+   "d": "Jordan Hemingway",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=KnGSVIZGkQo",
+   "why": "올해 UKMVA 편집·안무상. 컷 리듬으로 몸의 에너지를 끌어올리는 방식을 보면 좋아."
+  },
+  {
+   "t": "Driving Round Looking For Unknown",
+   "a": "Cero Ismael",
+   "d": "Folkert Verdoorn & Simon Becks",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=jWPB1QCqZXc",
+   "why": "나폴레옹 시대 같은 마을에서 드론이 마차를 끄는 설정. 시대극과 SF를 한 화면에 섞는 발상."
+  },
+  {
+   "t": "WHAT IF I TOLD YOU TO",
+   "a": "Wax Wings, Miha, Lucille Croft",
+   "d": "William Kennedy",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=_bbW2MPqtG4",
+   "why": "베를린 뮤직비디오 어워즈 미술상. 세트와 소품으로 세계를 만드는 법."
+  },
+  {
+   "t": "UNTZ UNTZ",
+   "a": "Tommy Cash",
+   "d": "Alina Pasok & Tommy Cash",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=0A6RjXgAO_c",
+   "why": "베를린 MV 어워즈 'Most Trashy' 수상. 키치를 끝까지 밀어붙이면 어떻게 되는지."
+  },
+  {
+   "t": "FUTURAMA 3",
+   "a": "Quebonafide",
+   "d": "Andrzej Dragan 외",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=MMryYio0v6k",
+   "why": "베를린 MV 어워즈 VFX상. 아티스트 세계관을 VFX로 통째로 짓는 예."
+  },
+  {
+   "t": "Break My Love",
+   "a": "RÜFÜS DU SOL",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=ApAkULK1opw",
+   "why": "UKMVA 컬러그레이딩 신인상. 색 하나로 분위기를 끌고 가는 법을 보기 좋아."
+  },
+  {
+   "t": "Melatonin",
+   "a": "Tinashe",
+   "d": "91 Rules",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=Zh4t2TaeA38",
+   "why": "SPIN 2026 연말 6위. 퍼포먼스 MV인데 화면 설계가 세련됨."
+  },
+  {
+   "t": "Statue In The Square",
+   "a": "Kae Tempest",
+   "d": "Boy Dykes",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=aTDOFaAcEyc",
+   "why": "UKMVA 힙합 부문 수상. 동상과 광장이라는 한 장소로 메시지를 세우는 방식."
+  },
+  {
+   "t": "DIVE",
+   "a": "Corvad",
+   "d": "Solomon",
+   "y": "",
+   "tag": "MV",
+   "u": "https://vimeo.com/1026565539",
+   "why": "베를린 MV 어워즈 저예산상. 감독이 각본·촬영·편집·사운드까지 혼자 했어. 적은 돈으로 끝까지 가는 예."
+  },
+  {
+   "t": "DOPPELGANGER",
+   "a": "Depop",
+   "d": "Tom Emmerson",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1115968842",
+   "why": "제목 그대로 도플갱어 설정. 오마이걸 거울 너머 방향이랑 겹쳐서 골랐어."
+  },
+  {
+   "t": "Composé pour la vie",
+   "a": "Diptyque",
+   "d": "Leon Eberwein",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1130919368",
+   "why": "감독이 쓴 시를 낭독으로 깐 필름. 베를린 패션필름 페스티벌 신인 연출상. 내레이션 트레일러 참고로 좋아."
+  },
+  {
+   "t": "A Day at the Resort",
+   "a": "Oysho",
+   "d": "Fabio de Frel",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1078022246",
+   "why": "스키 발레 안무를 넣은 브랜드 필름. 같은 페스티벌 연출상·사운드상."
+  },
+  {
+   "t": "Soho Sneakers",
+   "a": "Coach",
+   "d": "Colin Tilley",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1078732655",
+   "why": "운동선수들과 Audrey Nuna가 나오는 스니커즈 필름. 같은 페스티벌 액세서리 부문 수상."
+  },
+  {
+   "t": "Libre, Free at Heart",
+   "a": "YSL Beauty",
+   "d": "Diana Kunst",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1124878077",
+   "why": "같은 페스티벌 향수·코스메틱 부문 수상. 향수 광고를 감정 위주로 찍는 법."
+  },
+  {
+   "t": "SS25 Director's Cut",
+   "a": "Barbour",
+   "d": "Ozzie Pullin",
+   "y": 2025,
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1067050451",
+   "why": "스코틀랜드 남서부 로케. 풍경과 옷을 함께 쓰는 방식."
+  },
+  {
+   "t": "Fall/Winter 2026 Campaign",
+   "a": "Jil Sander",
+   "d": "Moni Haworth",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=aUJ_CrUUSgs",
+   "why": "올가을 캠페인 베스트로 꼽힌 작업. 미니멀 브랜드를 영상으로 옮기는 톤."
+  },
+  {
+   "t": "Winter 2026 Campaign",
+   "a": "Chloé",
+   "d": "Inez & Vinoodh",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=8nvNIhUc5O8",
+   "why": "사진가 듀오가 감독까지 한 필름. 스틸 감각이 영상으로 어떻게 이어지는지."
+  },
+  {
+   "t": "Love",
+   "a": "OK Go",
+   "d": "Damian Kulash, Aaron Duffy & Miguel Espada",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=gz9BRl7DVSM",
+   "why": "로봇팔 29대가 거울 60장을 움직이는 원테이크. 장치 하나로 화면 전체를 만화경으로 만드는 아이디어."
+  },
+  {
+   "t": "Fashion Designa",
+   "a": "Theodora",
+   "d": "Melchior Leroux",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=oLCV2xh63PE",
+   "why": "팝아트 레퍼런스와 날카로운 편집으로 하이패션 태도를 만든 프랑스 신인 MV. 스타일링이 곧 서사가 되는 방식."
+  },
+  {
+   "t": "Beleza. Mas agora a gente faz o que com isso? (Ouro/Reckoner)",
+   "a": "Rubel",
+   "d": "Larissa Zaidan",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=8VtI17zHJlU",
+   "why": "UKMVA 2025 컬러 그레이딩 수상작. 색으로 감정을 끌고 가는 법 보기 좋아."
+  },
+  {
+   "t": "Earth Defender",
+   "a": "Novo Amor & Studio Birthplace",
+   "d": "Sil van der Woerd, Jorik Dozy & Kynan Tegar",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=DdNmBZOIl28",
+   "why": "숲을 지키는 청년 이야기를 다큐처럼 찍은 MV. 실제 사람과 장소가 주는 힘."
+  },
+  {
+   "t": "Lonyo!",
+   "a": "Bakar",
+   "d": "Tom Emmerson",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=JWPBrQ1eTWY",
+   "why": "노래 하나가 퍼지면서 학교 운동장 아이들이 거대한 군무가 돼. 망원 롱숏과 2인 클로즈업을 오가는 리듬."
+  },
+  {
+   "t": "High Alone",
+   "a": "Jackson Wang",
+   "d": "Rodrigo Inada",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=f2ILvf-JKBY",
+   "why": "UKMVA 2025 컬러 그레이딩 후보. 아시아 아티스트 MV가 색을 얼마나 세게 쓰는지."
+  },
+  {
+   "t": "Mine",
+   "a": "AUDREY NUNA",
+   "d": "Zac Dov Wiesel",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=g6jZoGT4sCk",
+   "why": "삭막한 공장 퍼포먼스와 은빛 광택 Y2K 레트로퓨처 세계를 교차. 두 질감을 부딪치는 편집."
+  },
+  {
+   "t": "earthquake",
+   "a": "JISOO",
+   "d": "Christian Breslauer",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=2V6lvCUPT8I",
+   "why": "UKMVA 2025 프로덕션 디자인·VFX 후보. 케이팝 세트 스케일 감 잡기 좋아."
+  },
+  {
+   "t": "In The Modern World",
+   "a": "Fontaines D.C.",
+   "d": "Luna Carmoon",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=TWsF-gFGGlo",
+   "why": "UKMVA 2025 록 신인 부문 수상. 장편 감독이 MV에서 분위기를 쌓는 방식."
+  },
+  {
+   "t": "LOLA",
+   "a": "Marina Satti",
+   "d": "FandFon",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=BE40mlVtf4M",
+   "why": "UKMVA 2025 촬영 신인 부문 후보. 빛과 카메라 움직임 위주로 보면 돼."
+  },
+  {
+   "t": "Dream",
+   "a": "keshi",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=M2_tjzmbwQY",
+   "why": "화성을 세트 하나로 구현. 기후부터 흙 색까지 계산해서 우주가 촌스럽지 않게 보이는 법."
+  },
+  {
+   "t": "Jumper",
+   "a": "CODE KUNST",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=2C3A2GrfOeM",
+   "why": "국내 세트 디자이너가 만든 공간 감각. 한국 힙합 MV가 공간으로 무드를 세우는 예."
+  },
+  {
+   "t": "Life is a Beautiful Sport SS26",
+   "a": "Lacoste",
+   "d": "Fredrik Bond",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=lEwj8AT-Rjw",
+   "why": "조코비치와 함께 스포츠를 장난기 있는 도시 연극으로 바꿈. 광고인데 코미디 타이밍이 살아 있어."
+  },
+  {
+   "t": "La Prima Impressione SS26",
+   "a": "Ferragamo",
+   "d": "Antoneta Kusijanović",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=Cishn8_jevU",
+   "why": "크리스티 털링턴 중심의 절제된 친밀함. 장편 감독이 브랜드 필름을 찍을 때 톤."
+  },
+  {
+   "t": "The Scene SS26",
+   "a": "Marc Jacobs",
+   "d": "감독 미확인",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=cQwRMDawmgo",
+   "why": "레이첼 세놋이 이끄는 유머와 퍼포먼스. 배우 캐릭터로 옷을 파는 방식."
+  },
+  {
+   "t": "Joy SS26",
+   "a": "Maison Margiela",
+   "d": "감독 미확인",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=pEOnsV5OxZI",
+   "why": "파리 공연장을 안무된 혼돈으로 채움. 군중과 공간을 한 번에 쓰는 연출."
+  },
+  {
+   "t": "Autobiografia di una Borsetta",
+   "a": "Miu Miu Women's Tales #29",
+   "d": "Joanna Hogg",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=JAFUnkmA86s",
+   "why": "핸드백이 자기 인생을 말하는 구조. 제품을 화자로 세우는 아이디어."
+  },
+  {
+   "t": "Carta a mi madre para mi hijo",
+   "a": "Miu Miu Women's Tales #28",
+   "d": "Carla Simón",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=cyD0-zeKKMk",
+   "why": "엄마에게 쓰는 편지 형식의 가족 이야기. 내레이션 구성이라 오마이걸 트레일러 낭독 결이랑도 이어져."
+  },
+  {
+   "t": "This Is a Balenciaga Campaign",
+   "a": "Balenciaga",
+   "d": "Juergen Teller",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=ta88syUj_Ns",
+   "why": "파리 거리에서 날것의 플래시로 찍은 캠페인. 꾸미지 않는 게 오히려 강한 예."
+  },
+  {
+   "t": "FW25 Campaign",
+   "a": "Prada",
+   "d": "영상 Frank Lebon",
+   "y": 2025,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=NTRy8qWaMeM",
+   "why": "하얀 세트에서 느리고 절제된 안무로 남녀 컬렉션을 한 흐름으로 묶음. 움직임만으로 이어 붙이는 편집."
+  },
+  {
+   "t": "Tailor Swif",
+   "a": "A$AP Rocky",
+   "d": "Vania Heymann & Gal Muggia",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=5URefVYaJrA",
+   "why": "올해 UKMVA 올해의 영상. 미술·촬영·VFX 상까지 휩쓴 작품이라 세계관을 세트로 끝까지 밀어붙이는 법이 보여."
+  },
+  {
+   "t": "Patience (with Amadou & Mariam)",
+   "a": "DJ Snake",
+   "d": "Valentin Guiod",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=5aSwM4x3sAM",
+   "why": "뮤비를 단편영화로 만든 작품이고, 베를린 MVA 내러티브상 받았어. 노래 한 곡 안에서 서사를 어떻게 쌓는지 보기 좋아."
+  },
+  {
+   "t": "Cruel Love ft. Beau Nox",
+   "a": "Leon Vynehall",
+   "d": "Alex Takács",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=uVzq9g26RiI",
+   "why": "과거의 나와 싸우는 구성. 도플갱어 쪽 아이디어 찾을 때도 참고할 만해."
+  },
+  {
+   "t": "Half a Sadday Saving Time",
+   "a": "Mola Oddity",
+   "d": "Nathan Grey & Baku Hashimoto",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=ItrF4qj7vRM",
+   "why": "베를린 MVA 실험상. 모션 디자이너 출신 감독이 화면 규칙을 어떻게 비트는지 볼 수 있어."
+  },
+  {
+   "t": "Les Cigales",
+   "a": "Clovis",
+   "d": "Alvynn Diagne",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=JlYN8PGt70M",
+   "why": "UKMVA 신인 편집상. 컷 리듬만으로 끌고 가는 힘이 좋아."
+  },
+  {
+   "t": "She's Gone, Dance On",
+   "a": "Disclosure",
+   "d": "Vincent Catel",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=QZrcXTHqQ_c",
+   "why": "베를린 MVA 촬영상. 여름 빛을 쓰는 법이 좋아."
+  },
+  {
+   "t": "Flickers",
+   "a": "Son Lux",
+   "d": "Petr Vlček",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=r_orQE4e44k",
+   "why": "UKMVA 신인 촬영상. 이미지 한 장 한 장 밀도가 높아."
+  },
+  {
+   "t": "Forever Yung",
+   "a": "Yung Lean",
+   "d": "Aidan Zamiri",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=qjYkr78anZs",
+   "why": "미국식 풍경을 초현실적으로 패러디한 작품. 저번에 본 A. G. Cook 감독이랑 같은 사람인데 결이 완전히 달라."
+  },
+  {
+   "t": "GO",
+   "a": "BLACKPINK",
+   "d": "Rima Yoon",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=2GJfWMYCWY0",
+   "why": "모래색 미로랑 Y2K 메탈릭 스타일링에 AI 비주얼을 섞었어. 아이돌 뮤비에서 AI를 어디까지 쓰는지 보는 사례야."
+  },
+  {
+   "t": "awesome",
+   "a": "ARrC",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=NtDzH9Imz-8",
+   "why": "한국 민속이랑 80년대 일본 영화, 탈 쓴 인형 같은 캐릭터를 빠른 컷으로 섞어. 첫 몇 초부터 이상하게 끌려."
+  },
+  {
+   "t": "Love is No Sin",
+   "a": "SORAN",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=Mm0LljnB54k",
+   "why": "화살 대신 꽃을 쏘는 인질극. 소품 하나로 컨셉을 끝내는 방식이야."
+  },
+  {
+   "t": "Hippo",
+   "a": "LUCY",
+   "d": "감독 미확인",
+   "y": "",
+   "tag": "MV",
+   "u": "https://www.youtube.com/watch?v=POxUDjkMTPY",
+   "why": "웃는 하마가 소년을 쫓아다니며 고백하게 만드는 애니메이션. 밴드 뮤비를 캐릭터 하나로 푸는 법이 보여."
+  },
+  {
+   "t": "The Hunt",
+   "a": "Gentle Monster",
+   "d": "Nadia Lee Cohen",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=877sg39dyWA",
+   "why": "파스텔 톤 교외가 서서히 호러로 바뀌어. 헌터 섀퍼가 나와."
+  },
+  {
+   "t": "And We Shall Dance Again",
+   "a": "Gucci",
+   "d": "Johan Renck",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=e2uoZOaH1cw",
+   "why": "케이트 모스가 Wicked Game을 립싱크하면 멈춰 있던 사람들이 하나씩 짝을 지어. 뎀나의 구찌 첫 필름이야."
+  },
+  {
+   "t": "Fragments for Venus",
+   "a": "Miu Miu Women's Tales #30",
+   "d": "Alice Diop",
+   "y": "",
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=L78XIBEh9i4",
+   "why": "최신 Women's Tales. 다큐 감독이 옷을 다루는 시선을 볼 수 있어."
+  },
+  {
+   "t": "Fall/Winter 2026 Campaign",
+   "a": "Prada",
+   "d": "Barry Jenkins",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=UslurCf0Ld8",
+   "why": "옷을 또 하나의 등장인물로 다룬 필름이야. 헌터 섀퍼, 트로이 시반이 나와."
+  },
+  {
+   "t": "Fall 2026",
+   "a": "Loewe",
+   "d": "Julian Klincewicz",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=8k4epXgnbHo",
+   "why": "몽블랑 3,470m에서 눈과 안개 속에 찍었는데, 엽서 같은 장대함을 일부러 피했어."
+  },
+  {
+   "t": "Spring 2026",
+   "a": "Jacquemus",
+   "d": "Oliver Hadlee Pearch",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=9jhbUFRDQGo",
+   "why": "사진과 영상을 한 사람이 같이 찍었어. 스틸과 무빙이 한 눈으로 이어지는 걸 보기 좋아."
+  },
+  {
+   "t": "SS26 Campaign Film",
+   "a": "Gentle Monster",
+   "d": "FKA twigs & Jordan Hemingway",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://vimeo.com/1153648018",
+   "why": "식물학을 하이패션으로 풀었어. 아티스트가 공동 연출한 경우야."
+  },
+  {
+   "t": "Spring 2026",
+   "a": "Dior",
+   "d": "David Sims",
+   "y": 2026,
+   "tag": "Fashion film",
+   "u": "https://www.youtube.com/watch?v=XDr7Mxko4co",
+   "why": "사진가가 필름 연출까지 맡아서 힘 뺀 친밀한 톤으로 갔어."
   }
  ]
 }
