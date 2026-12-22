@@ -3,46 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>지원의 아카이브</title>
+<title>SUCK&amp;KEEP</title>
 <meta name="claude:search" content="A personal inspiration archive and dashboard in a dark bento grid. It holds a shuffle player for music videos, trailers and fashion films, a list of today's releases, a monthly calendar with notes, a to-do list, a colour moodboard and quick link chips. It looks like a minimal dark productivity app, similar to a Linear-style or Apple-style dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Kaushan+Script&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config={theme:{extend:{
   fontFamily:{sans:['Inter','"Pretendard Variable"','Pretendard','system-ui','sans-serif'],mono:['"JetBrains Mono"','ui-monospace','monospace']},
-  colors:{bg:'#09090B',card:'#121215',ink:'#FAFAFA',sub:'#A1A1AA',mute:'#71717A'}
+  colors:{bg:'#EFECE6',card:'#F7F5F0',ink:'#141414',sub:'#46433E',mute:'#6F6A62',red:'#EE1C0E'}
 }}}
 </script>
 <style>
-:root{color-scheme:dark}
+:root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html,body{background:#09090B}
-body{margin:0;color:#FAFAFA;font-family:Inter,"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;font-feature-settings:"cv11","ss01"}
+html,body{background:#EFECE6}
+body{margin:0;color:#141414;font-family:Inter,"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:15px;line-height:1.6;letter-spacing:-.008em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:#EE1C0E;color:#fff}
 .k{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif}
 .num{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-.card{background:#121215;border:1px solid rgba(255,255,255,.08);border-radius:14px;transition:border-color .16s ease}
-.card:hover{border-color:rgba(255,255,255,.18)}
-.line{border-color:rgba(255,255,255,.08)}
-.hov:hover{background:rgba(255,255,255,.04)}
-.chip{border:1px solid rgba(255,255,255,.08);border-radius:999px}
-.chip[aria-pressed=true]{background:#FAFAFA;color:#09090B;border-color:#FAFAFA}
+.disp{font-family:Anton,"Pretendard Variable",Pretendard,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:-.005em}
+:lang(ko) .disp{font-weight:900}
+.serif{font-family:"Instrument Serif","Pretendard Variable",serif;letter-spacing:-.01em}
+.script{font-family:"Kaushan Script",cursive;white-space:nowrap}
+.lbl{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:#6F6A62}
+.zoom img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.zoom:hover img{transform:scale(1.04)}
+.theater{background:#0E0E0F;box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+.credit{font-family:"Anton","Pretendard Variable",Pretendard,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
+:lang(ko) .credit{font-weight:800;letter-spacing:-.01em}
+.card{background:#F7F5F0;border:1px solid rgba(20,20,20,.12);border-radius:18px}
+.line{border-color:rgba(20,20,20,.12)}
+.hov:hover{background:rgba(20,20,20,.05)}
+.sw{position:relative;width:28px;height:16px;border-radius:99px;border:1px solid rgba(20,20,20,.35);transition:background .16s}
+.sw>i{position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:99px;background:#8F8A82;transition:transform .16s,background .16s}
+[aria-pressed=true] .sw{background:#EE1C0E;border-color:#EE1C0E}[aria-pressed=true] .sw>i{transform:translateX(12px);background:#fff}
 button,a,input{-webkit-tap-highlight-color:transparent}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:1.5px solid #FAFAFA;outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:1.5px solid #EE1C0E;outline-offset:2px}
 input{font-size:16px}
 .scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
-.bar{height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
-.bar>i{display:block;height:100%;background:#FAFAFA}
 .safe-b{padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
 .safe-t{padding-top:env(safe-area-inset-top)}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:64px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div id="root"><p style="padding:24px;color:#A1A1AA">지원의 아카이브 불러오는 중…</p></div>
+<div id="root"><p style="padding:24px;color:#8F8A82">SUCK&amp;KEEP 불러오는 중…</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
@@ -340,7 +348,7 @@ function SyncBadge(){
 }
 
 /* 페이지 안에서 바로 재생 (YouTube·Vimeo 공식 플레이어) */
-function Screen({v,play,auto,onPlay,onEnd,next,start}){
+function Screen({v,play,auto,onPlay,onEnd,next,start,over,cls}){
   const box=useRef(null), endRef=useRef(onEnd); endRef.current=onEnd;
   const [err,setErr]=useState(false);
   const s=srcOf(v.u);
@@ -365,15 +373,9 @@ function Screen({v,play,auto,onPlay,onEnd,next,start}){
     }
     return()=>{dead=true; if(PLAYER&&PLAYER.u===v.u)setPlayer(null); try{player&&player.destroy&&player.destroy()}catch(_){}; el.innerHTML='';};
   },[play,v.u]);
-  return html`<div className="relative aspect-video rounded-[10px] overflow-hidden bg-black border line">
+  return html`<div className=${cls||"relative aspect-video rounded-[10px] overflow-hidden bg-black border line"}>
     <div ref=${box} className=${play&&!err?'absolute inset-0':'hidden'}></div>
-    ${!play&&html`<button type="button" onClick=${onPlay} aria-label=${v.t+' 재생'} className="group absolute inset-0 text-left">
-      <${Thumb} key=${v.u} u=${v.u} th=${v.th} big className="absolute inset-0 w-full h-full"/>
-      <span className="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors"></span>
-      <span className="absolute left-3 top-3 sm:left-4 sm:top-4 h-7 px-2.5 inline-flex items-center rounded-full bg-black/55 backdrop-blur text-[13px] text-white/85">${v.tag}</span>
-      <span className="num absolute right-3 top-3 sm:right-4 sm:top-4 h-7 px-2 inline-flex items-center rounded-md bg-black/55 backdrop-blur text-[13px] text-white/85">${v.len||''}</span>
-      <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-14 w-14 rounded-full bg-white text-black grid place-items-center group-hover:scale-105 transition-transform"><${I} n="play" s=${20}/></span>
-    </button>`}
+    ${!play&&html`<button type="button" onClick=${onPlay} aria-label=${v.t+' 재생'} className="zoom group absolute inset-0 text-left"><${Thumb} key=${v.u} u=${v.u} th=${v.th} big className="absolute inset-0 w-full h-full"/>${over}</button>`}
     ${play&&err&&html`<div className="absolute inset-0 grid place-items-center p-6 text-center bg-[#0B0B0D]">
       <div className="max-w-[340px]">
         <p className="k text-[15px]">${err==='api'?'이 화면에선 영상 재생이 막혀 있어':'이 영상은 여기서 재생이 막혀 있어'}</p>
@@ -402,156 +404,29 @@ const LINKS=[
 
 const pad=n=>String(n).padStart(2,'0');
 const Card=({id,span,children,className=''})=>html`<section id=${id} className=${'card flex flex-col '+span+' '+className}>${children}</section>`;
-const Head=({icon,title,meta,right})=>html`
-  <header className="flex items-center gap-2.5 px-5 h-[52px] border-b line shrink-0">
-    <span className="text-sub"><${I} n=${icon}/></span>
-    <h2 className="k text-[14px] font-medium tracking-[-0.01em] whitespace-nowrap">${title}</h2>
-    ${meta&&html`<span className="num text-[13px] text-mute truncate hidden sm:inline">${meta}</span>`}
-    <div className="ml-auto flex items-center gap-1 shrink-0 whitespace-nowrap">${right}</div>
-  </header>`;
-const IconBtn=({n,label,on,solid})=>html`<button type="button" aria-label=${label} title=${label} onClick=${on}
-  className=${'h-9 w-9 grid place-items-center rounded-lg transition-colors '+(solid?'bg-ink text-bg hover:bg-white':'text-sub hover:text-ink hov')}><${I} n=${n}/></button>`;
-
-/* ── 셔플 플레이어 ── */
-function Shuffle({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
-  /* 폴더에 저장한 영상은 셔플 후보에서 뺀다 (폴더에선 그대로, 폴더에서 빼면 다시 나옴) */
-  const base0=useMemo(()=>st.tag==='All'?pool:pool.filter(v=>v.tag===st.tag),[st.tag,pool]);
-  const unsaved=base0.filter(v=>!saved(v.u)); const base=unsaved.length?unsaved:base0;
-  const fresh=base.filter(v=>!seen.includes(v.u));
-  const allSeen=st.unseen&&base.length>0&&!fresh.length;
-  const list=st.unseen&&fresh.length?fresh:base;
-  const cur=[...pool,...ALL,...extra].find(v=>v.u===st.cur)||list[0]||pool[0];
-  const idx=list.indexOf(cur);
-  const queue=[1,2,3].map(k=>list[(Math.max(idx,-1)+k+list.length)%list.length]).filter((v,i,a)=>v&&v!==cur&&a.indexOf(v)===i);
-  const rnd=()=>{ if(!list.length)return cur; if(list.length<2)return list[0]; let n; do{n=list[Math.floor(Math.random()*list.length)]}while(n===cur); return n; };
-  const shuffle=()=>set({cur:rnd().u,play:true});
-  const step=d=>{const n=list[((idx<0?0:idx)+d+list.length)%list.length]; set({cur:n.u});};
-  const ended=()=>st.auto?set({cur:rnd().u,play:true}):set({play:false});
-  return html`<${Card} id="refs" span="md:col-span-6 lg:col-span-8">
-    <${Head} icon="shuffle" title="Shuffle" meta=${idx>=0?pad(idx+1)+' / '+pad(list.length):pad(list.length)+'편'}
-      right=${html`<button type="button" onClick=${()=>set({auto:!st.auto})} aria-pressed=${st.auto} title="끝나면 다음 영상을 무작위로 이어서 재생"
-        className="chip h-8 px-3 text-[13px] k text-sub hover:text-ink transition-colors">연속 재생 ${st.auto?'켬':'끔'}</button>`}/>
-    <div className="p-4 sm:p-5 flex flex-col gap-4 flex-1">
-      <div className="scroll flex gap-1.5 -mx-1 px-1">
-        ${TAGS.map(t=>html`<button key=${t} type="button" aria-pressed=${st.tag===t} onClick=${()=>set({tag:t,cur:null,play:false})}
-          className="chip shrink-0 h-8 px-3 text-[13px] whitespace-nowrap text-sub hover:text-ink transition-colors">${t}</button>`)}
-        <span className="w-px h-5 bg-white/10 self-center mx-1 shrink-0"></span>
-        <button type="button" aria-pressed=${st.unseen} onClick=${()=>set({unseen:!st.unseen})} title="SUCK 표시한 영상은 셔플에서 빼기"
-          className="chip shrink-0 h-8 px-3 text-[13px] k whitespace-nowrap text-sub hover:text-ink transition-colors">SUCK 빼기</button>
-      </div>
-      ${allSeen&&html`<p className="k text-[13px] text-sub -mt-1">이 태그는 전부 SUCK이야. 새 추천이 들어올 때까지 다 같이 보여줄게.</p>`}
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_240px] flex-1">
-        <div className="flex flex-col gap-4">
-          <${Screen} v=${cur} start=${st.startFor===cur.u?st.start:0} play=${st.play} auto=${st.auto} onPlay=${()=>set({play:true})} onEnd=${ended} next=${shuffle}/>
-          <div className="flex items-end gap-4">
-            <div className="min-w-0 flex-1">
-              <p className="text-[13px] text-sub truncate">${cur.a}</p>
-              <h3 className="text-[22px] sm:text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] mt-1 truncate">${cur.t}</h3>
-              <p className="num text-[13px] text-mute mt-2 truncate">${cur.at?cur.ch+' · '+ago(new Date(cur.at)):cur.d+' · '+cur.y}</p>
-              ${cur.why&&html`<p className="k text-[14px] text-sub mt-3 leading-relaxed">${cur.why}</p>`}
-            </div>
-          </div>
-          <div className="flex items-center gap-2 -mt-1">
-            <button type="button" aria-pressed=${seen.includes(cur.u)} onClick=${()=>toggleSeen(cur.u)}
-              className="chip h-9 px-3.5 inline-flex items-center gap-1.5 text-[13px] k text-sub hover:text-ink transition-colors"><${I} n=${seen.includes(cur.u)?'check':'eye'} s=${15}/>SUCK</button>
-            <button type="button" aria-pressed=${saved(cur.u)} onClick=${()=>openSave(cur)}
-              className="chip h-9 px-3.5 inline-flex items-center gap-1.5 text-[13px] k text-sub hover:text-ink transition-colors"><${I} n="bookmark" s=${15}/>${saved(cur.u)?'저장됨':'폴더에 저장'}</button>
-            <a href=${cur.u} target="_blank" rel="noopener" title="원본 열기" aria-label="원본 열기" className="ml-auto h-9 w-9 grid place-items-center rounded-lg text-sub hover:text-ink hov shrink-0"><${I} n="out"/></a>
-          </div>
-          <${MarkBar} u=${cur.u} v=${cur}/>
-        </div>
-        <div className="flex flex-col">
-          <p className="k text-[13px] text-mute mb-2">다음 영상</p>
-          <ul className="flex flex-col -mx-2">
-            ${queue.map(v=>html`<li key=${v.u}><button type="button" onClick=${()=>set({cur:v.u,play:true})} className="w-full text-left p-2 rounded-lg hov flex items-center gap-3">
-              <${Thumb} u=${v.u} className="w-[88px] aspect-video rounded-md shrink-0 border line"/>
-              <span className="min-w-0"><span className="block text-[14px] truncate">${v.t}</span><span className="block text-[13px] text-sub truncate">${v.a}${seen.includes(v.u)?' · SUCK':''}</span></span>
-            </button></li>`)}
-          </ul>
-        </div>
-      </div>
-      <div className="flex items-center gap-1 border-t line pt-4 -mb-1">
-        <${IconBtn} n="prev" label="이전" on=${()=>step(-1)}/>
-        <${IconBtn} n="next" label="다음" on=${()=>step(1)}/>
-        <span className="k text-[13px] text-mute ml-2 hidden sm:inline">Claude 추천 ${pool.length}편 · SUCK ${pool.filter(v=>seen.includes(v.u)).length}편 · 폴더 저장 ${pool.filter(v=>saved(v.u)).length}편은 셔플에서 뺌</span>
-        <button type="button" onClick=${shuffle} className="ml-auto h-10 px-4 rounded-lg bg-ink text-bg text-[14px] font-medium inline-flex items-center gap-2 hover:bg-white transition-colors">
-          <${I} n="shuffle"/>Shuffle</button>
-      </div>
-    </div>
-  <//>`;
-}
-
-/* ── 오늘 릴리즈 ── */
-const play=(set,u)=>{set({cur:u,play:true}); if(window.innerWidth<1024)document.getElementById('refs')?.scrollIntoView({behavior:'smooth',block:'start'});};
-/* 릴리즈에서 X로 숨긴 영상 (폰·컴터 같이 맞춰짐) */
-const HID_KEY='jiwon-archive:rel-hidden';
-const useHidden=()=>{ const [h,setH]=useState(()=>store.get(HID_KEY,[])); const save=n=>{setH(n);store.set(HID_KEY,n)};
-  return {h,hide:u=>save([...new Set([...h,u])]),undo:()=>save(h.slice(0,-1)),clear:()=>save([])}; };
-function Releases({st,set,fd,openSettings}){
-  const hd=useHidden();
-  const now=Date.now(), week=183*864e5;
-  const vis=fd.items.filter(x=>!hd.h.includes(x.u));
-  const recent=vis.filter(x=>now-x.at<week);
-  const shown=(recent.length>=4?recent:vis).slice(0,12);
-  const {loading,error,failed}=fd.state;
-  return html`<${Card} id="today" span="md:col-span-6 lg:col-span-4" className="lg:max-h-[calc(100%)]">
-  <${Head} icon="radio" title="Today's releases" meta=${recent.length?recent.length+'편':''}
-    right=${html`<button type="button" onClick=${()=>fd.load()} aria-label="새로고침" title="새로고침" className="h-9 w-9 grid place-items-center rounded-lg text-sub hover:text-ink hov"><span className=${loading?'animate-spin':''}><${I} n="refresh"/></span></button>
-      <${IconBtn} n="sliders" label="구독 채널 관리" on=${openSettings}/>`}/>
-  <div className="relative flex-1 min-h-[280px]">
-   <div className="lg:absolute lg:inset-0 overflow-y-auto">
-    ${!shown.length&&loading&&html`<ul className="p-2">${[0,1,2,3,4].map(i=>html`<li key=${i} className="flex items-center gap-3 p-2.5"><span className="w-[96px] aspect-video rounded-md bg-white/[0.05] animate-pulse"></span><span className="flex-1"><span className="block h-3 w-3/4 rounded bg-white/[0.06] animate-pulse"></span><span className="block h-3 w-1/2 rounded bg-white/[0.04] mt-2 animate-pulse"></span></span></li>`)}</ul>`}
-    ${!shown.length&&!loading&&html`<div className="p-6 text-center flex flex-col items-center gap-3">
-      <span className="text-mute"><${I} n="alert" s=${20}/></span>
-      <p className="k text-[14px]">${error||'구독한 채널에 아직 영상이 없어'}</p>
-      <p className="k text-[13px] text-sub">${error?'잠깐 뒤에 다시 불러오면 대부분 돌아와.':'설정에서 채널을 추가해봐.'}</p>
-      <button type="button" onClick=${()=>error?fd.load():openSettings()} className="h-9 px-4 rounded-lg bg-ink text-bg text-[13px] font-medium inline-flex items-center gap-1.5"><${I} n=${error?'refresh':'sliders'} s=${14}/>${error?'새로고침':'채널 추가'}</button>
-    </div>`}
-    ${shown.length>0&&html`<ul className="p-2 flex flex-col">
-    ${shown.map(r=>html`<li key=${r.u} className="relative group"><button type="button" onClick=${()=>hd.hide(r.u)} aria-label="이 영상 삭제" title="삭제" className="absolute right-2 top-2 z-10 h-7 w-7 grid place-items-center rounded-md text-mute hover:text-ink hov lg:opacity-0 group-hover:opacity-100 focus:opacity-100"><${I} n="x" s=${13}/></button><button type="button" onClick=${()=>play(set,r.u)}
-      className=${'w-full text-left flex items-center gap-3 p-2.5 pr-10 rounded-[10px] hov'+(st.cur===r.u?' bg-white/[0.05]':'')}>
-      <span className="relative w-[96px] aspect-video rounded-md shrink-0 border line overflow-hidden">
-        <${Thumb} u=${r.u} th=${r.th} className="absolute inset-0 w-full h-full"/>
-        <span className="absolute right-1 bottom-1 h-5 w-5 rounded bg-black/60 grid place-items-center text-white/85"><${I} n=${st.cur===r.u&&st.play?'pause':'play'} s=${11}/></span>
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-[14px] font-medium leading-snug line-clamp-2">${r.t}</span>
-        <span className="block text-[13px] text-sub truncate mt-0.5">${r.ch} · <span className="k text-mute">${ago(new Date(r.at))}</span></span>
-      </span>
-    </button></li>`)}
-    </ul>`}
-   </div>
-  </div>
-  <div className="px-5 py-3 border-t line text-[13px] text-mute k flex items-center gap-2">
-    <span className="truncate">${error&&shown.length?'새 영상을 못 불러와서 저장된 목록을 보여주는 중':failed.length?failed.length+'개 채널을 못 불러왔어':fd.state.at?'업데이트 '+ago(new Date(fd.state.at)):'누르면 셔플 플레이어에서 바로 재생돼'}</span>
-    ${error&&shown.length>0&&html`<button type="button" onClick=${()=>fd.load()} className="ml-auto shrink-0 text-ink underline underline-offset-2">새로고침</button>`}
-  </div>
-<//>`;
-}
-
 /* ── 구독 채널 설정 창 ── */
 function FeedSettings({fd,onClose}){
   const [list,setList]=useState(fd.feeds), [v,setV]=useState(''), [err,setErr]=useState('');
   useEffect(()=>{const k=e=>e.key==='Escape'&&onClose();addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
   const add=e=>{e.preventDefault(); const f=parseFeed(v); if(f.err){setErr(f.err);return} if(list.some(x=>x.url===f.url)){setErr('이미 있는 채널이야');return} setList([...list,f]); setV(''); setErr('');};
   const done=()=>{fd.save(list);onClose()};
-  return html`<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-6" onClick=${e=>e.target===e.currentTarget&&onClose()}>
+  return html`<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/40 backdrop-blur-sm p-0 sm:p-6" onClick=${e=>e.target===e.currentTarget&&onClose()}>
     <div role="dialog" aria-modal="true" aria-label="구독 채널 관리" className="card w-full sm:max-w-[480px] max-h-[85vh] flex flex-col rounded-b-none sm:rounded-[14px] safe-b">
       <header className="flex items-center h-[52px] px-5 border-b line shrink-0">
-        <h2 className="k text-[14px] font-medium">구독 채널</h2>
+        <h2 className="k text-[15px] font-medium">채널 추가</h2>
         <span className="num text-[13px] text-mute ml-2">${list.length}</span>
         <button type="button" onClick=${onClose} aria-label="닫기" className="ml-auto h-9 w-9 grid place-items-center rounded-lg text-sub hover:text-ink hov"><${I} n="x"/></button>
       </header>
       <form onSubmit=${add} className="p-4 border-b line">
         <div className="flex gap-2">
-          <input id="feed-new" value=${v} onChange=${e=>{setV(e.target.value);setErr('')}} placeholder="UC로 시작하는 채널 ID 또는 주소" className="k flex-1 h-10 px-3 rounded-lg bg-transparent border line focus:border-white/30 outline-none text-[14px] placeholder:text-mute"/>
+          <input id="feed-new" value=${v} onChange=${e=>{setV(e.target.value);setErr('')}} placeholder="UC로 시작하는 채널 ID 또는 주소" className="k flex-1 h-10 px-3 rounded-lg bg-transparent border line focus:border-ink outline-none text-[14px] placeholder:text-mute"/>
           <button type="submit" className="h-10 px-4 rounded-lg bg-ink text-bg text-[13px] font-medium shrink-0">추가</button>
         </div>
-        <p className=${'k text-[13px] mt-2 '+(err?'text-ink':'text-mute')}>${err||'유튜브 채널 ID, /channel/ 주소, 비메오 채널 주소, RSS 주소를 넣을 수 있어'}</p>
+        <p className=${'k text-[13px] mt-2 '+(err?'text-ink':'text-mute')}>${err||'기본 채널 38개(케이팝 레이블·패션 하우스·트레일러·필름)는 자동으로 모아. 여기엔 더 보고 싶은 채널을 넣어줘. 유튜브 채널 ID, /channel/ 주소, 비메오 채널 주소, RSS 주소 다 돼.'}</p>
       </form>
       <ul className="p-2 overflow-y-auto flex-1">
         ${list.map(f=>html`<li key=${f.url} className="flex items-center gap-3 px-3 py-2.5 rounded-lg hov">
-          <span className="num h-7 w-7 rounded-md bg-white/[0.06] grid place-items-center text-[12px] text-sub shrink-0">${/vimeo/.test(f.url)?'Vi':'YT'}</span>
+          <span className="num h-7 w-7 rounded-md bg-ink/[0.06] grid place-items-center text-[12px] text-sub shrink-0">${/vimeo/.test(f.url)?'Vi':'YT'}</span>
           <span className="min-w-0 flex-1"><span className="block text-[14px] truncate">${f.name||f.id}</span>${f.name&&html`<span className="block num text-[12px] text-mute truncate">${f.id}</span>`}</span>
           <button type="button" onClick=${()=>setList(list.filter(x=>x.url!==f.url))} aria-label=${(f.name||f.id)+' 삭제'} className="h-8 w-8 grid place-items-center rounded-md text-mute hover:text-ink"><${I} n="trash" s=${15}/></button>
         </li>`)}
@@ -623,6 +498,144 @@ function SaveSheet({v,lib,saveLib,onClose}){
     </div>
   </div>`;
 }
+/* ═══ 에디토리얼 시안: 컴포넌트 ═══ */
+const MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const Sec=({id,title,sup,right,children,className='',sm})=>html`<section id=${id} className=${'scroll-mt-16 '+className}>
+  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-ink pb-2.5 mb-4">
+    <h2 className=${'disp '+(sm?'text-[26px] sm:text-[30px]':'text-[30px] sm:text-[40px]')}>${title}${sup!=null&&sup!==''&&html`<sup className="num text-red text-[12px] align-top ml-1 tracking-normal">${sup}</sup>`}</h2>
+    <div className="ml-auto flex items-center gap-1 flex-wrap justify-end">${right}</div>
+  </div>
+  ${children}
+</section>`;
+const Pill=({on,children,red,pressed,label,className=''})=>html`<button type="button" onClick=${on} aria-pressed=${pressed} aria-label=${label}
+  className=${'h-9 sm:h-10 px-3.5 sm:px-4 rounded-full inline-flex items-center gap-2 text-[13px] k transition-colors whitespace-nowrap '+(red?'bg-red text-white hover:bg-ink':'border border-ink/80 text-ink hover:bg-ink hover:text-bg aria-pressed:bg-ink aria-pressed:text-bg')+' '+className}>${children}</button>`;
+const Sw=({on,label,children})=>html`<button type="button" onClick=${on.fn} aria-pressed=${on.v} title=${label} className="inline-flex items-center gap-2 text-[13px] k text-sub hover:text-ink">${children}<span className="sw"><i></i></span></button>`;
+
+
+function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
+  /* 폴더에 저장한 영상은 셔플 후보에서 뺀다 (폴더에선 그대로, 폴더에서 빼면 다시 나옴) */
+  const base0=useMemo(()=>st.tag==='All'?pool:pool.filter(v=>v.tag===st.tag),[st.tag,pool]);
+  const unsaved=base0.filter(v=>!saved(v.u)); const base=unsaved.length?unsaved:base0;
+  const fresh=base.filter(v=>!seen.includes(v.u));
+  const allSeen=st.unseen&&base.length>0&&!fresh.length;
+  const list=st.unseen&&fresh.length?fresh:base;
+  const cur=[...pool,...ALL,...extra].find(v=>v.u===st.cur)||list[0]||pool[0];
+  const idx=list.indexOf(cur);
+  const queue=[1,2,3].map(k=>list[(Math.max(idx,-1)+k+list.length)%list.length]).filter((v,i,a)=>v&&v!==cur&&a.indexOf(v)===i);
+  const rnd=()=>{ if(!list.length)return cur; if(list.length<2)return list[0]; let n; do{n=list[Math.floor(Math.random()*list.length)]}while(n===cur); return n; };
+  const shuffle=()=>set({cur:rnd().u,play:true});
+  const step=d=>{const n=list[((idx<0?0:idx)+d+list.length)%list.length]; set({cur:n.u});};
+  const ended=()=>st.auto?set({cur:rnd().u,play:true}):set({play:false});
+  const count=t=>(t==='All'?pool:pool.filter(v=>v.tag===t)).filter(v=>!saved(v.u)).length;
+  const over=html`<span className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-500"></span>
+    <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-red text-white grid place-items-center group-hover:scale-105 transition-transform duration-500"><${I} n="play" s=${22}/></span>`;
+  return html`<section id="refs" className="scroll-mt-16 min-w-0">
+    <div className="scroll flex gap-2 mb-3 -mx-3 px-3 sm:mx-0 sm:px-0">
+      ${TAGS.map(t=>html`<button key=${t} type="button" aria-pressed=${st.tag===t} onClick=${()=>set({tag:t,cur:null,play:false})}
+        className="shrink-0 h-10 px-4 rounded-full border border-ink/25 text-[15px] font-medium whitespace-nowrap text-ink hover:border-ink aria-pressed:bg-red aria-pressed:border-red aria-pressed:text-white transition-colors">${t}<span className="num text-[11px] ml-1.5 opacity-60">${count(t)}</span></button>`)}
+    </div>
+    <div className="theater -mx-2.5 sm:-mx-3.5 px-2.5 sm:px-3.5 pt-2.5 pb-3 rounded-[22px]">
+      <div className="flex items-center justify-between h-6 mb-1.5 px-0.5 lbl !text-white/55"><span className="inline-flex items-center gap-2"><i className="h-1.5 w-1.5 rounded-full bg-red"></i>Now showing</span><span className="num">${idx>=0?pad(idx+1)+' / '+pad(list.length):'—'}</span></div>
+      <${Screen} v=${cur} start=${st.startFor===cur.u?st.start:0} play=${st.play} auto=${st.auto} onPlay=${()=>set({play:true})} onEnd=${ended} next=${shuffle} over=${over}
+        cls="relative aspect-video rounded-[10px] overflow-hidden bg-black"/>
+      <div className="flex items-center justify-between h-6 mt-2 px-0.5 lbl !text-white/40"><span>${cur.tag}</span><span>SUCK&KEEP · Reel</span></div>
+    </div>
+    <div className="mt-5 flex flex-col gap-5">
+      <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
+        <div className="min-w-0 flex-1 basis-[320px]">
+          <p className="lbl">${cur.a}</p>
+          <h3 className="credit text-[26px] sm:text-[32px] mt-1.5 line-clamp-2">${cur.t}</h3>
+          <p className="lbl mt-2 !tracking-[0.1em]">${cur.at?html`${cur.ch} <span className="text-mute">·</span> ${ago(new Date(cur.at))}`:html`<span className="text-mute">Directed by</span> <span className="!text-ink">${cur.d||'—'}</span>${cur.y?html` <span className="text-mute">·</span> ${cur.y}`:''}`}</p>
+        </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          <${Pill} red on=${shuffle}><${I} n="shuffle"/>Shuffle<//>
+          <${Pill} on=${()=>toggleSeen(cur.u)} pressed=${seen.includes(cur.u)}>${seen.includes(cur.u)?html`<${I} n="check" s=${15}/>`:''}SUCK<//>
+          <${Pill} on=${()=>openSave(cur)} pressed=${saved(cur.u)}><${I} n="bookmark" s=${15}/>${saved(cur.u)?'저장됨':'저장'}<//>
+        </div>
+      </div>
+      <${MarkBar} u=${cur.u} v=${cur}/>
+      ${cur.why&&html`<p className="k text-[16px] leading-[1.65] text-ink/85 border-l-2 border-red pl-4">${cur.why}</p>`}
+      ${allSeen&&html`<p className="k text-[14px] text-sub">이 태그는 전부 SUCK이야. 새 추천이 들어올 때까지 다 같이 보여줄게.</p>`}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-ink/15 pt-3">
+        <${Sw} on=${{v:st.auto,fn:()=>set({auto:!st.auto})}} label="끝나면 다음 영상을 무작위로 이어서 재생">연속 재생<//>
+        <${Sw} on=${{v:st.unseen,fn:()=>set({unseen:!st.unseen})}} label="SUCK 표시한 영상은 셔플에서 빼기">SUCK 빼기<//>
+        <span className="ml-auto flex items-center">
+          <button type="button" onClick=${()=>step(-1)} aria-label="이전" className="h-10 w-10 grid place-items-center rounded-full hover:bg-ink/5"><${I} n="prev"/></button>
+          <button type="button" onClick=${()=>step(1)} aria-label="다음" className="h-10 w-10 grid place-items-center rounded-full hover:bg-ink/5"><${I} n="next"/></button>
+          <a href=${cur.u} target="_blank" rel="noopener" aria-label="원본 열기" title="원본 열기" className="h-10 w-10 grid place-items-center rounded-full hover:bg-ink/5"><${I} n="out"/></a>
+        </span>
+      </div>
+      <div>
+        <p className="k text-[14px] font-medium mb-2">다음 영상</p>
+        <ul className="grid grid-cols-3 gap-3">
+          ${queue.map(v=>html`<li key=${v.u} className="min-w-0"><button type="button" onClick=${()=>set({cur:v.u,play:true})} className="zoom w-full text-left group">
+            <span className="block aspect-video rounded-[10px] overflow-hidden relative"><${Thumb} u=${v.u} th=${v.th} className="absolute inset-0 w-full h-full"/></span>
+            <span className="block text-[14px] font-medium truncate mt-2 group-hover:text-red transition-colors">${v.t}</span><span className="block k text-[13px] text-sub truncate">${v.a}${seen.includes(v.u)?' · SUCK':''}</span>
+          </button></li>`)}
+        </ul>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ── 오늘 릴리즈: 기본 채널 38개(매시간 수집) + 직접 추가한 채널 ── */
+const play=(set,u)=>{set({cur:u,play:true}); document.getElementById('refs')?.scrollIntoView({behavior:'smooth',block:'start'});};
+const WINS=[[1,'24시간'],[7,'7일'],[30,'1개월'],[183,'6개월']];
+const CATS=['All','MV','Fashion film','Trailer','Film'];
+/* 릴리즈에서 X로 숨긴 영상 (폰·컴터 같이 맞춰짐) */
+const HID_KEY='jiwon-archive:rel-hidden';
+const useHidden=()=>{ const [h,setH]=useState(()=>store.get(HID_KEY,[])); const save=n=>{setH(n);store.set(HID_KEY,n)};
+  return {h,hide:u=>save([...new Set([...h,u])]),undo:()=>save(h.slice(0,-1)),clear:()=>save([])}; };
+function Releases({st,set,fd,openSettings}){
+  const hd=useHidden();
+  const [win,setWin]=useState(183), [cat,setCat]=useState('All'), [src,setSrc]=useState('all'), [n,setN]=useState(36);
+  const now=Date.now();
+  const inWin=fd.items.filter(x=>now-x.at<win*864e5&&(src==='all'||x.src===src)&&!hd.h.includes(x.u));
+  const shown=inWin.filter(x=>cat==='All'||x.tag===cat);
+  const cnt=c=>c==='All'?inWin.length:inWin.filter(x=>x.tag===c).length;
+  const {loading,error,failed}=fd.state;
+  const status=error&&fd.items.length?'새로 못 불러와서 저장된 목록을 보여주는 중':fd.state.at?'채널 '+fd.chCount+'개 · '+ago(new Date(fd.state.at))+' 업데이트'+(failed.length?' · '+failed.length+'개 실패':''):'';
+  const chip='shrink-0 h-9 px-3.5 rounded-full border text-[14px] whitespace-nowrap transition-colors ';
+  return html`<${Sec} id="today" title="Releases" sup=${shown.length||''} right=${html`
+      <span className="k text-[13px] text-sub mr-1 hidden sm:inline">${status}</span>
+      <button type="button" onClick=${()=>fd.load()} aria-label="새로고침" title="새로고침" className="h-10 w-10 grid place-items-center rounded-full hover:bg-ink/5"><span className=${loading?'animate-spin':''}><${I} n="refresh"/></span></button>
+      <button type="button" onClick=${openSettings} aria-label="채널 추가" title="채널 추가" className="h-10 w-10 grid place-items-center rounded-full hover:bg-ink/5"><${I} n="sliders"/></button>`}>
+    <div className="flex flex-col gap-3 mb-6">
+      <div className="scroll flex items-center gap-2 -mx-3 px-3 sm:mx-0 sm:px-0">
+        ${CATS.map(c=>html`<button key=${c} type="button" aria-pressed=${cat===c} onClick=${()=>{setCat(c);setN(36)}} className=${chip+'font-medium border-ink/25 text-ink hover:border-ink aria-pressed:bg-red aria-pressed:border-red aria-pressed:text-white'}>${c==='All'?'전체':c}<span className="num text-[11px] ml-1.5 opacity-60">${cnt(c)}</span></button>`)}
+      </div>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div className="inline-flex rounded-full border border-ink/25 p-0.5">
+          ${WINS.map(([d,l])=>html`<button key=${d} type="button" aria-pressed=${win===d} onClick=${()=>{setWin(d);setN(36)}} className="h-8 px-3 rounded-full text-[13px] text-sub hover:text-ink aria-pressed:bg-ink aria-pressed:text-bg transition-colors">${l}</button>`)}
+        </div>
+        <div className="inline-flex rounded-full border border-ink/25 p-0.5">
+          ${[['all','전체'],['yt','YouTube'],['vm','Vimeo']].map(([k,l])=>html`<button key=${k} type="button" aria-pressed=${src===k} onClick=${()=>{setSrc(k);setN(36)}} className="h-8 px-3 rounded-full text-[13px] text-sub hover:text-ink aria-pressed:bg-ink aria-pressed:text-bg transition-colors">${l}</button>`)}
+        </div>
+      </div>
+    </div>
+    ${!fd.items.length&&html`<div className="py-8 flex flex-col items-start gap-4">
+      <p className="k text-[17px] text-sub">${loading?'불러오는 중…':error||'아직 모인 영상이 없어.'}</p>
+      ${!loading&&html`<${Pill} red on=${()=>fd.load()}><${I} n="refresh" s=${14}/>새로고침<//>`}
+    </div>`}
+    ${fd.items.length>0&&!shown.length&&html`<p className="k text-[16px] text-sub py-6">이 조건엔 올라온 영상이 없어. 기간을 늘려봐.</p>`}
+    ${shown.length>0&&html`<ul className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-x-2.5 gap-y-5">
+      ${shown.slice(0,n).map(r=>html`<li key=${r.u} className="min-w-0 relative group">
+        <button type="button" onClick=${()=>play(set,r.u)} className="zoom w-full text-left">
+          <span className=${'relative block aspect-video rounded-[6px] overflow-hidden bg-ink/10 '+(st.cur===r.u?'ring-2 ring-red ring-offset-2 ring-offset-bg':'')}>
+            <${Thumb} u=${r.u} th=${r.th} className="absolute inset-0 w-full h-full"/>
+            ${now-r.at<864e5&&html`<i className="absolute left-1.5 top-1.5 h-2 w-2 rounded-full bg-red"></i>`}
+          </span>
+          <span className="block text-[13px] leading-snug font-medium mt-1.5 truncate group-hover:text-red transition-colors">${r.t}</span>
+          <span className="block lbl !text-[10px] !tracking-[0.04em] mt-0.5 truncate normal-case">${r.ch} · ${ago(new Date(r.at))}</span>
+        </button>
+        <button type="button" onClick=${()=>hd.hide(r.u)} aria-label="이 영상 삭제" title="삭제" className="absolute right-1 top-1 h-7 w-7 grid place-items-center rounded-full bg-black/55 text-white hover:bg-red lg:opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"><${I} n="x" s=${13}/></button>
+      </li>`)}
+    </ul>`}
+    ${shown.length>n&&html`<div className="mt-8 flex justify-center"><${Pill} on=${()=>setN(n+36)}>더 보기 <span className="num text-[12px] text-mute">${shown.length-n}</span><//></div>`}
+  <//>`;
+}
+
+/* ── 레퍼런스 폴더 ── */
 function Folders({lib,saveLib,set}){
   const [active,setActive]=useState(lib[0]?.id), [adding,setAdding]=useState(false), [name,setName]=useState(''), [del,setDel]=useState(false);
   const f=lib.find(x=>x.id===active)||lib[0];
@@ -630,37 +643,30 @@ function Folders({lib,saveLib,set}){
   useRN(); const [fc,setFc]=useState(''); const all=f?f.items:[]; const used=[...new Set(all.flatMap(x=>rnGet(x.u).chips))]; const items=fc&&used.includes(fc)?all.filter(x=>rnGet(x.u).chips.includes(fc)):all;
   const add=e=>{e.preventDefault(); const n=name.trim(); if(!n)return; const id='f'+Date.now(); saveLib([...lib,{id,name:n,items:[]}]); setActive(id); setName(''); setAdding(false);};
   const remove=()=>{ if(!del){setDel(true);setTimeout(()=>setDel(false),3000);return} const rest=lib.filter(x=>x.id!==f.id); saveLib(rest.length?rest:[{id:'f1',name:'좋았던 영상',items:[]}]); setActive(rest[0]?.id); setDel(false); };
-  return html`<${Card} id="folders" span="md:col-span-6 lg:col-span-12">
-    <${Head} icon="folder" title="레퍼런스 폴더" meta=${total?total+'편':''} right=${html`<${IconBtn} n="plus" label="새 폴더" on=${()=>setAdding(!adding)}/>`}/>
-    <div className="p-4 sm:p-5 flex flex-col gap-4">
-      <div className="scroll flex items-center gap-1.5 -mx-1 px-1">
-        ${lib.map(x=>html`<button key=${x.id} type="button" aria-pressed=${f&&x.id===f.id} onClick=${()=>{setActive(x.id);setDel(false)}}
-          className="chip shrink-0 h-8 px-3 text-[13px] k whitespace-nowrap text-sub hover:text-ink transition-colors">${x.name} <span className="num opacity-60 ml-1">${x.items.length}</span></button>`)}
-        ${adding&&html`<form onSubmit=${add} className="shrink-0 flex gap-1.5"><input id="folder-add" autoFocus value=${name} onChange=${e=>setName(e.target.value)} placeholder="폴더 이름" className="k w-[140px] h-8 px-3 rounded-full bg-transparent border line focus:border-white/30 outline-none text-[13px] placeholder:text-mute"/><button type="submit" className="h-8 px-3 rounded-full bg-ink text-bg text-[13px] font-medium">추가</button></form>`}
-        ${f&&html`<button type="button" onClick=${remove} className=${'ml-auto shrink-0 h-8 px-3 rounded-lg inline-flex items-center gap-1.5 text-[13px] k transition-colors '+(del?'text-ink bg-white/10':'text-mute hover:text-ink')}><${I} n="trash" s=${14}/>${del?'한 번 더 누르면 삭제':'폴더 삭제'}</button>`}
-      </div>
-      ${used.length>0&&html`<div className="flex flex-wrap items-center gap-1.5 mb-7"><span className="k text-[13px] text-sub mr-1">좋았던 부분</span>${['',...used].map(c=>html`<button key=${c||'all'} type="button" aria-pressed=${(fc&&used.includes(fc)?fc:'')===c} onClick=${()=>setFc(c)} className="h-8 px-3 rounded-full border border-ink/25 text-[13px] k aria-pressed:bg-ink aria-pressed:text-bg aria-pressed:border-ink transition-colors">${c||'전체'}</button>`)}</div>`}
-      ${f&&f.items.length?html`<ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        ${items.map(v=>html`<li key=${v.u} className="group relative">
-          <button type="button" onClick=${()=>play(set,v.u)} className="w-full text-left">
-            <${Thumb} u=${v.u} th=${v.th} className="w-full aspect-video rounded-lg border line"/>
-            <span className="block text-[14px] font-medium truncate mt-2">${v.t}</span>
-            <span className="block text-[13px] text-sub truncate">${v.a}</span>
-          </button>
-          <${NoteLine} u=${v.u}/>
-          <button type="button" onClick=${()=>saveLib(lib.map(x=>x.id!==f.id?x:{...x,items:x.items.filter(i=>i.u!==v.u)}))} aria-label=${v.t+' 폴더에서 빼기'}
-            className="absolute right-1.5 top-1.5 h-7 w-7 grid place-items-center rounded-md bg-black/60 text-white/80 hover:text-white lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="x" s=${14}/></button>
-        </li>`)}
-      </ul>`:html`<div className="rounded-[10px] border border-dashed border-white/15 p-6 text-center">
-        <p className="k text-[14px]">아직 저장한 영상이 없어</p>
-        <p className="k text-[13px] text-sub mt-1">플레이어 아래 '폴더에 저장'을 누르면 여기로 모여.</p>
-      </div>`}
-      <p className="k text-[13px] text-mute">폴더와 SUCK 표시는 지금 쓰는 브라우저에만 저장돼.</p>
+  return html`<${Sec} id="folders" title="Saved" sup=${total||''} right=${html`<${Pill} on=${()=>setAdding(!adding)}><${I} n="plus" s=${14}/>새 폴더<//>`}>
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-6">
+      ${lib.map(x=>html`<button key=${x.id} type="button" aria-pressed=${f&&x.id===f.id} onClick=${()=>{setActive(x.id);setDel(false)}}
+        className="k text-[17px] sm:text-[20px] text-sub hover:text-ink aria-pressed:text-ink aria-pressed:font-semibold transition-colors">${x.name}<sup className="num text-[11px] ml-1 text-red">${x.items.length}</sup></button>`)}
+      ${adding&&html`<form onSubmit=${add} className="flex gap-2"><input id="folder-add" autoFocus value=${name} onChange=${e=>setName(e.target.value)} placeholder="폴더 이름" className="k w-[160px] h-10 px-4 rounded-full bg-transparent border border-ink/30 focus:border-ink outline-none text-[14px] placeholder:text-mute"/><button type="submit" className="h-10 px-4 rounded-full bg-ink text-bg text-[13px]">추가</button></form>`}
+      ${f&&html`<button type="button" onClick=${remove} className=${'ml-auto k text-[13px] hover:text-red '+(del?'text-red':'text-sub')}>${del?'한 번 더 누르면 삭제':'폴더 삭제'}</button>`}
     </div>
+    ${used.length>0&&html`<div className="flex flex-wrap items-center gap-1.5 mb-7"><span className="k text-[13px] text-sub mr-1">좋았던 부분</span>${['',...used].map(c=>html`<button key=${c||'all'} type="button" aria-pressed=${(fc&&used.includes(fc)?fc:'')===c} onClick=${()=>setFc(c)} className="h-8 px-3 rounded-full border border-ink/25 text-[13px] k aria-pressed:bg-ink aria-pressed:text-bg aria-pressed:border-ink transition-colors">${c||'전체'}</button>`)}</div>`}
+    ${f&&f.items.length?html`<ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10">
+      ${items.map(v=>html`<li key=${v.u} className="group relative">
+        <button type="button" onClick=${()=>play(set,v.u)} className="zoom w-full text-left">
+          <span className="relative block aspect-video rounded-[12px] overflow-hidden"><${Thumb} u=${v.u} th=${v.th} className="absolute inset-0 w-full h-full"/></span>
+          <span className="block text-[16px] font-medium truncate mt-3 group-hover:text-red transition-colors">${v.t}</span>
+          <span className="block k text-[14px] text-sub truncate mt-0.5">${v.a}</span>
+        </button>
+          <${NoteLine} u=${v.u}/>
+        <button type="button" onClick=${()=>saveLib(lib.map(x=>x.id!==f.id?x:{...x,items:x.items.filter(i=>i.u!==v.u)}))} aria-label=${v.t+' 폴더에서 빼기'}
+          className="absolute right-2 top-2 h-8 w-8 grid place-items-center rounded-full bg-bg text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="x" s=${14}/></button>
+      </li>`)}
+    </ul>`:html`<p className="k text-[16px] text-sub py-3">아직 비어 있어. 셔플에서 <span className="text-ink font-medium">폴더에 저장</span>을 누르면 여기로 모여.</p>`}
   <//>`;
 }
 
-/* ── 캘린더: 날짜별 메모 (localStorage) ── */
+/* ── 캘린더: 날짜 셀 그리드 ── */
 /* ── 구글 캘린더 (개인, 보기만) ──
    브라우저에서 구글 로그인 → 읽기 전용 토큰으로 이번에 보는 달 일정만 불러와 화면에 띄움.
    일정은 저장소·서버에 저장하지 않음. 토큰은 이 기기에만 1시간 보관. */
@@ -718,7 +724,7 @@ function Calendar(){
   const [view,setView]=useState({y:n0.getFullYear(),m:n0.getMonth()});
   const [sel,setSel]=useState(today);
   const [notes,setNotes]=useState(()=>store.get(NOTE_KEY,{}));
-  const [v,setV]=useState(''), [open,setOpen]=useState(false);
+  const [v,setV]=useState('');
   const save=n=>{setNotes(n);store.set(NOTE_KEY,n)};
   const {y:Y,m:M}=view, first=new Date(Y,M,1).getDay(), days=new Date(Y,M+1,0).getDate();
   const cells=[...Array(first).fill(null),...Array.from({length:days},(_,i)=>i+1)];
@@ -727,40 +733,41 @@ function Calendar(){
   const list=notes[sel]||[];
   const add=e=>{e.preventDefault(); const t=v.trim(); if(!t)return; save({...notes,[sel]:[...list,{id:Date.now(),t}]}); setV('');};
   const del=id=>{const rest=list.filter(x=>x.id!==id); const n={...notes}; if(rest.length)n[sel]=rest; else delete n[sel]; save(n);};
-  const [sy,sm,sd]=sel.split('-').map(Number);
+  const [,sm,sd]=sel.split('-').map(Number);
+  const isNow=Y===n0.getFullYear()&&M===n0.getMonth();
   const gc=useGcal(Y,M), gl=gc.by[sel]||[];
-  return html`<${Card} id="cal" span="md:col-span-6 lg:col-span-5">
-    <${Head} icon="cal" title=${Y+'년 '+(M+1)+'월'} right=${html`${!gc.ok&&html`<button type="button" onClick=${gc.connect} className="k h-8 px-2.5 rounded-md text-[13px] text-sub hover:text-ink hov">${gc.on?'구글 다시 연결':'구글 캘린더 연결'}</button>`}<${IconBtn} n="left" label="이전 달" on=${()=>move(-1)}/>${(Y!==n0.getFullYear()||M!==n0.getMonth())&&html`<button type="button" onClick=${()=>{setView({y:n0.getFullYear(),m:n0.getMonth()});setSel(today)}} className="k h-8 px-2.5 rounded-md text-[13px] text-sub hover:text-ink hov">오늘</button>`}<${IconBtn} n="right" label="다음 달" on=${()=>move(1)}/>`}/>
-    <div className="p-4 sm:p-5 grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] flex-1">
+  return html`<${Sec} sm id="cal" title=${MONTH_EN[M]} sup=${Y} right=${html`
+      ${!gc.ok&&html`<button type="button" onClick=${gc.connect} className="h-9 px-3.5 rounded-full border border-ink/25 k text-[13px] hover:bg-ink hover:text-bg transition-colors mr-1">${gc.on?'구글 캘린더 다시 연결':'구글 캘린더 연결'}</button>`}
+      ${!isNow&&html`<button type="button" onClick=${()=>{setView({y:n0.getFullYear(),m:n0.getMonth()});setSel(today)}} className="lbl hover:!text-ink mr-2">Today</button>`}
+      <button type="button" onClick=${()=>move(-1)} aria-label="이전 달" className="h-10 w-10 grid place-items-center rounded-full border border-ink/25 hover:bg-ink hover:text-bg transition-colors"><${I} n="left"/></button>
+      <button type="button" onClick=${()=>move(1)} aria-label="다음 달" className="h-10 w-10 grid place-items-center rounded-full border border-ink/25 hover:bg-ink hover:text-bg transition-colors"><${I} n="right"/></button>`}>
+    <div className="grid grid-cols-7 border-l border-t border-ink/15">
+      ${['일','월','화','수','목','금','토'].map(d=>html`<span key=${d} className="k text-[12px] text-sub px-2 py-1.5 border-r border-b border-ink/15">${d}</span>`)}
+      ${cells.map((d,i)=>{ if(!d)return html`<span key=${i} className="border-r border-b border-ink/15 bg-ink/[0.025]"></span>`; const k=dkey(Y,M,d), isT=k===today, isS=k===sel, ns=notes[k]||[], ge=gc.by[k]||[];
+        return html`<button key=${i} type="button" onClick=${()=>setSel(k)} aria-label=${(M+1)+'월 '+d+'일'} aria-pressed=${isS}
+          className=${'relative text-left border-r border-b border-ink/15 p-1.5 sm:p-2 min-h-[44px] sm:min-h-[52px] flex flex-col gap-1 transition-colors '+(isS?'bg-ink text-bg':'hover:bg-ink/[0.04]')+(k<today&&!isS?' text-mute':'')}>
+          <span className="flex items-center gap-1.5"><span className=${'num text-[13px] sm:text-[14px] '+(isT&&!isS?'text-red font-medium':'')}>${pad(d)}</span>${ns.length>0&&html`<i className="h-1.5 w-1.5 bg-red"></i>`}${ge.length>0&&html`<i className="sm:hidden h-1.5 w-1.5 rounded-full border border-current"></i>`}</span>
+          ${ge.slice(0,2).map(e=>html`<span key=${e.id} className=${'hidden sm:block k text-[11px] leading-tight truncate '+(isS?'text-bg/80':'text-sub')}>${e.t}</span>`)}${ge.length>2&&html`<span className=${'hidden sm:block num text-[10px] '+(isS?'text-bg/60':'text-mute')}>+${ge.length-2}</span>`}
+        </button>`})}
+    </div>
+    <div className="mt-4 flex flex-col gap-1">
+      <p className="k text-[15px] font-semibold">${sm}월 ${sd}일<span className="font-normal text-sub">${sel===today?' · 오늘':''}</span></p>
       <div>
-        <div className="grid grid-cols-7 text-center k text-[13px] text-mute mb-1">${['일','월','화','수','목','금','토'].map(d=>html`<span key=${d} className="py-1">${d}</span>`)}</div>
-        <div className="grid grid-cols-7 gap-y-0.5 text-center">
-          ${cells.map((d,i)=>{ if(!d)return html`<span key=${i}></span>`; const k=dkey(Y,M,d), isT=k===today, isS=k===sel;
-            return html`<button key=${i} type="button" onClick=${()=>{setSel(k);setOpen(false)}} aria-label=${(M+1)+'월 '+d+'일'} aria-pressed=${isS}
-            className=${'num relative h-9 rounded-lg text-[13px] transition-colors '+(isT?'bg-ink text-bg font-medium':isS?'bg-white/10 text-ink':'text-sub hover:text-ink hov')+(k<today&&!isS?' opacity-50':'')+(isS&&isT?' ring-1 ring-white/40 ring-offset-2 ring-offset-card':'')}>
-            ${d}${(notes[k]||gc.by[k])&&html`<i className=${'absolute left-1/2 -translate-x-1/2 bottom-1 h-1 w-1 rounded-full '+(isT?'bg-bg':'bg-ink')}></i>`}
-          </button>`})}
-        </div>
-      </div>
-      <div className="sm:border-l line sm:pl-5 border-t sm:border-t-0 pt-4 sm:pt-0 min-w-0">
-        <p className="k text-[13px] text-mute">${sm}월 ${sd}일${sel===today?' · 오늘':''}</p>
-        ${gl.length>0&&html`<ul className="mt-3 flex flex-col gap-1">${gl.map(e=>html`<li key=${e.id} className="flex items-start gap-2.5 text-[14px] k">
-            <span className="num text-[12px] text-mute w-[40px] shrink-0 pt-0.5">${e.time||'종일'}</span><span className="flex-1 break-words py-0.5">${e.t}</span><span className="text-[11px] text-mute pt-1">Google</span>
+        ${gl.length>0&&html`<ul className="flex flex-col">${gl.map(e=>html`<li key=${e.id} className="flex items-center gap-3 border-b border-ink/15 py-2.5">
+            <span className="num text-[12px] text-sub w-[44px] shrink-0">${e.time||'종일'}</span><span className="k text-[16px] flex-1 break-words">${e.t}</span><span className="lbl shrink-0">Google</span>
           </li>`)}</ul>`}
-        ${gc.err&&html`<p className="k text-[13px] text-sub mt-2">${gc.err}</p>`}
-        <ul className="mt-3 flex flex-col gap-1">
-          ${list.length||gl.length?list.map(n=>html`<li key=${n.id} className="group flex items-start gap-2.5 text-[14px] k">
-              <span className="mt-[9px] h-1 w-1 rounded-full bg-ink shrink-0"></span><span className="flex-1 break-words py-0.5">${n.t}</span>
-              <button type="button" onClick=${()=>del(n.id)} aria-label="메모 삭제" className="h-7 w-7 grid place-items-center rounded-md text-mute hover:text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity shrink-0"><${I} n="x" s=${14}/></button>
-            </li>`)
-            :html`<li className="k text-[14px] text-mute">메모 없음</li>`}
+        ${gc.err&&html`<p className="k text-[13px] text-red py-1.5">${gc.err}</p>`}
+        <ul className="flex flex-col">
+          ${list.map(n=>html`<li key=${n.id} className="group flex items-center gap-3 border-b border-ink/15 py-2.5">
+            <span className="h-1.5 w-1.5 bg-red shrink-0"></span><span className="k text-[16px] flex-1 break-words">${n.t}</span>
+            <button type="button" onClick=${()=>del(n.id)} aria-label="메모 삭제" className="h-8 w-8 grid place-items-center rounded-full text-mute hover:text-ink lg:opacity-0 group-hover:opacity-100"><${I} n="x" s=${14}/></button>
+          </li>`)}
         </ul>
-        ${open?html`<form onSubmit=${add} className="mt-3 flex gap-1.5">
-            <input id="note-new" autoFocus value=${v} onChange=${e=>setV(e.target.value)} onKeyDown=${e=>e.key==='Escape'&&setOpen(false)} placeholder="메모 쓰고 Enter" className="k flex-1 min-w-0 h-9 px-3 rounded-lg bg-transparent border line focus:border-white/30 outline-none text-[14px] placeholder:text-mute"/>
-            <button type="submit" className="h-9 px-3 rounded-lg bg-ink text-bg text-[13px] font-medium shrink-0">추가</button>
-          </form>`
-          :html`<button type="button" onClick=${()=>setOpen(true)} className="mt-3 h-9 px-3 -ml-3 rounded-lg inline-flex items-center gap-1.5 text-[13px] text-sub hover:text-ink hov"><${I} n="plus" s=${14}/>메모 추가</button>`}
-        ${gc.on&&html`<button type="button" onClick=${gc.disconnect} className="mt-1 block k text-[12px] text-mute hover:text-ink">구글 캘린더 연결 끊기</button>`}
+        <form onSubmit=${add} className="flex items-center gap-2 border-b border-ink py-1.5">
+          <input id="note-new" value=${v} onChange=${e=>setV(e.target.value)} placeholder=${'메모 추가 · '+sm+'월 '+sd+'일'} className="k flex-1 min-w-0 h-10 bg-transparent outline-none text-[16px] placeholder:text-mute"/>
+          <button type="submit" aria-label="메모 추가" className="h-9 w-9 grid place-items-center rounded-full bg-ink text-bg shrink-0"><${I} n="plus" s=${15}/></button>
+        </form>
+        ${gc.on&&html`<button type="button" onClick=${gc.disconnect} className="mt-2 k text-[12px] text-mute hover:text-ink">구글 캘린더 연결 끊기</button>`}
       </div>
     </div>
   <//>`;
@@ -771,39 +778,40 @@ function Todo({st,set}){
   const [v,setV]=useState('');
   const left=st.todos.filter(t=>!t.d).length;
   const add=e=>{e.preventDefault(); const t=v.trim(); if(!t)return; set({todos:[...st.todos,{id:Date.now(),t,d:false}]}); setV('');};
-  return html`<${Card} id="todo" span="md:col-span-3 lg:col-span-3">
-    <${Head} icon="todo" title="오늘 할 일" meta=${left+'개 남음'}/>
-    <form onSubmit=${add} className="px-4 pt-3">
-      <label className="flex items-center gap-2 h-10 px-3 rounded-lg border line focus-within:border-white/30">
-        <span className="text-mute"><${I} n="plus" s=${14}/></span>
-        <input id="todo-new" value=${v} onChange=${e=>setV(e.target.value)} placeholder="할 일 추가" className="k bg-transparent outline-none w-full text-[14px] placeholder:text-mute"/>
-      </label>
-    </form>
-    <ul className="p-2 flex flex-col">
-      ${!st.todos.length&&html`<li className="k text-[14px] text-mute px-2 py-2">할 일이 없어</li>`}
-      ${st.todos.map(t=>html`<li key=${t.id} className="group flex items-center gap-3 px-2 py-2 rounded-lg hov">
+  const n0=new Date(), tk=dkey(n0.getFullYear(),n0.getMonth(),n0.getDate());
+  const gc=useGcal(n0.getFullYear(),n0.getMonth()), ev=gc.by[tk]||[];
+  return html`<${Sec} sm id="todo" title="Today" sup=${pad(n0.getMonth()+1)+'.'+pad(n0.getDate())} right=${!gc.ok&&html`<button type="button" onClick=${gc.connect} className="lbl hover:!text-ink">${gc.on?'구글 다시 연결':'구글 캘린더 연결'}</button>`}>
+    ${ev.length>0&&html`<p className="lbl mb-1">Schedule</p><ul className="flex flex-col mb-5">${ev.map(e=>html`<li key=${e.id} className="flex items-center gap-3 border-b border-ink/15 py-2.5">
+      <span className="num text-[12px] text-red w-[46px] shrink-0">${e.time||'종일'}</span><span className="k text-[16px] flex-1 break-words">${e.t}</span>
+    </li>`)}</ul>`}
+    ${gc.ok&&!ev.length&&html`<p className="k text-[14px] text-sub mb-4">오늘 구글 일정 없음</p>`}
+    <p className="lbl mb-1">To-do${st.todos.length?' · '+left+' left':''}</p>
+    <ol className="flex flex-col">
+      ${st.todos.map((t,i)=>html`<li key=${t.id} className="group flex items-center gap-3 border-b border-ink/15 py-2.5">
+        <span className="num text-[11px] text-mute w-6">${pad(i+1)}</span>
         <button type="button" onClick=${()=>set({todos:st.todos.map(x=>x.id===t.id?{...x,d:!x.d}:x)})} aria-label="완료 표시"
-          className=${'h-[18px] w-[18px] rounded-[5px] grid place-items-center shrink-0 border transition-colors '+(t.d?'bg-ink border-ink text-bg':'border-white/25 text-transparent hover:border-white/50')}><${I} n="check" s=${12}/></button>
-        <span className=${'k text-[14px] flex-1 truncate '+(t.d?'text-mute line-through':'')}>${t.t}</span>
-        <button type="button" onClick=${()=>set({todos:st.todos.filter(x=>x.id!==t.id)})} aria-label="삭제"
-          className="h-7 w-7 grid place-items-center rounded-md text-mute hover:text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="x" s=${14}/></button>
+          className=${'h-5 w-5 rounded-full grid place-items-center shrink-0 border transition-colors '+(t.d?'bg-red border-red text-white':'border-ink/40 text-transparent hover:border-ink')}><${I} n="check" s=${12}/></button>
+        <span className=${'k text-[16px] flex-1 break-words '+(t.d?'text-mute line-through':'')}>${t.t}</span>
+        <button type="button" onClick=${()=>set({todos:st.todos.filter(x=>x.id!==t.id)})} aria-label="삭제" className="h-8 w-8 grid place-items-center rounded-full text-mute hover:text-ink lg:opacity-0 group-hover:opacity-100"><${I} n="x" s=${14}/></button>
       </li>`)}
-    </ul>
+    </ol>
+    ${!st.todos.length&&html`<p className="k text-[16px] text-sub pb-2">오늘은 비어 있어.</p>`}
+    <form onSubmit=${add} className="flex items-center gap-2 border-b border-ink py-1.5">
+      <input id="todo-new" value=${v} onChange=${e=>setV(e.target.value)} placeholder="할 일 추가" className="k flex-1 min-w-0 h-10 bg-transparent outline-none text-[16px] placeholder:text-mute"/>
+      <button type="submit" aria-label="할 일 추가" className="h-9 w-9 grid place-items-center rounded-full bg-ink text-bg shrink-0"><${I} n="plus" s=${15}/></button>
+    </form>
   <//>`;
 }
 
 /* ── 링크 ── */
-const Links=()=>html`<${Card} id="links" span="md:col-span-3 lg:col-span-4">
-  <${Head} icon="link" title="자주 가는 곳" right=${html`<${IconBtn} n="plus" label="링크 추가"/>`}/>
-  <div className="p-4 grid grid-cols-2 gap-2">
-    ${LINKS.map(l=>html`<a key=${l.n} href=${l.u} target="_blank" rel="noopener" className="group flex items-center gap-2.5 h-11 pl-2 pr-2.5 rounded-[10px] border line hover:border-white/20 hov transition-colors">
-      <span className="num h-7 w-7 rounded-md bg-white/[0.06] grid place-items-center text-[12px] text-sub">${l.m}</span>
-      <span className="text-[14px] truncate flex-1">${l.n}</span>
-    </a>`)}
+const Links=()=>html`<section id="links" className="scroll-mt-16 border-t border-ink pt-4">
+  <p className="lbl mb-4">Elsewhere</p>
+  <div className="flex flex-wrap gap-x-6 sm:gap-x-9 gap-y-1">
+    ${LINKS.map(l=>html`<a key=${l.n} href=${l.u} target="_blank" rel="noopener" className="group serif text-[26px] sm:text-[34px] leading-[1.2] hover:text-red transition-colors">${l.n}<span className="inline-block ml-1 text-[0.5em] align-top translate-y-2 opacity-40 group-hover:opacity-100 transition-opacity">↗</span></a>`)}
   </div>
-<//>`;
+</section>`;
 
-/* ── 무드보드: 이미지 주소 또는 업로드 (localStorage) ── */
+/* ── 무드보드: 비대칭 이미지 기둥 ── */
 const shrink=(file,max=1400,q=0.82)=>new Promise((ok,no)=>{
   const r=new FileReader(); r.onerror=no;
   r.onload=()=>{ const img=new Image(); img.onerror=no; img.onload=()=>{ const k=Math.min(1,max/Math.max(img.width,img.height));
@@ -811,7 +819,6 @@ const shrink=(file,max=1400,q=0.82)=>new Promise((ok,no)=>{
     c.getContext('2d').drawImage(img,0,0,c.width,c.height); ok({src:c.toDataURL('image/jpeg',q),w:c.width,h:c.height}); }; img.src=r.result; };
   r.readAsDataURL(file);
 });
-const SHAPES=['col-span-2 row-span-2','','row-span-2','','','col-span-2','','row-span-2','',''];
 /* ── 무드보드: 프로젝트별 보드 + 장면 핀 ── */
 const BOARD_KEY='jiwon-archive:mood-boards', MCUR_KEY='jiwon-archive:mood-cur';
 const moodBus={ls:new Set(),emit(){this.ls.forEach(f=>f())}};
@@ -869,13 +876,13 @@ function BoardTabs({cur,setCur,items}){
 
 function MoodTile({m,i,onDel}){
   const src=useMoodSrc(m);
-  const [bad,setBad]=useState(false), [ratio,setRatio]=useState(m.w&&m.h?m.w/m.h:null);
-  const shape=ratio?(ratio>1.5?'col-span-2':ratio<0.75?'row-span-2':(i%7===0?'col-span-2 row-span-2':'')):SHAPES[i%SHAPES.length];
-  return html`<figure className=${'group relative rounded-[10px] overflow-hidden border line bg-white/[0.03] '+shape}>
-    ${bad?html`<div className="absolute inset-0 grid place-items-center p-3 text-center"><span className="k text-[13px] text-mute">이미지를 못 불러왔어. 사이트가 막았을 수 있어.</span></div>`
-      :html`${!src?html`<div className="absolute inset-0 grid place-items-center"><span className="k text-[13px] text-mute">불러오는 중…</span></div>`:''}<img src=${src||''} alt="" loading="lazy" referrerPolicy="no-referrer" onError=${()=>setBad(true)} onLoad=${e=>!ratio&&setRatio(e.target.naturalWidth/e.target.naturalHeight)} className="absolute inset-0 h-full w-full object-cover"/>`}
-    ${String(m.src||'').startsWith('http')&&html`<a href=${m.src} target="_blank" rel="noopener" aria-label="원본 이미지 열기" className="absolute left-2 top-2 h-7 w-7 grid place-items-center rounded-md bg-black/60 text-white lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="out" s=${14}/></a>`}
-    <button type="button" onClick=${onDel} aria-label="이미지 삭제" className="absolute right-2 top-2 h-7 w-7 grid place-items-center rounded-md bg-black/60 text-white lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="x" s=${14}/></button>
+  const [bad,setBad]=useState(false);
+  return html`<figure className="group relative mb-3 sm:mb-4 break-inside-avoid rounded-[14px] overflow-hidden bg-ink/[0.06]">
+    ${bad?html`<div className="aspect-[4/5] grid place-items-center p-4 text-center"><span className="k text-[13px] text-mute">이미지를 못 불러왔어. 사이트가 막았을 수 있어.</span></div>`
+      :html`${!src?html`<div className="absolute inset-0 grid place-items-center"><span className="k text-[13px] text-mute">불러오는 중…</span></div>`:''}<img src=${src||''} alt="" loading="lazy" referrerPolicy="no-referrer" onError=${()=>setBad(true)} className="block w-full h-auto"/>`}
+    <figcaption className="lbl absolute left-3 top-3 !text-white mix-blend-difference">${pad(i+1)}</figcaption>
+    ${String(m.src||'').startsWith('http')&&html`<a href=${m.src} target="_blank" rel="noopener" aria-label="원본 이미지 열기" className="absolute right-12 top-2 h-8 w-8 grid place-items-center rounded-full bg-bg text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="out" s=${14}/></a>`}
+    <button type="button" onClick=${onDel} aria-label="이미지 삭제" className="absolute right-2 top-2 h-8 w-8 grid place-items-center rounded-full bg-bg text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="x" s=${14}/></button>
   </figure>`;
 }
 function Mood(){
@@ -890,35 +897,33 @@ function Mood(){
   const addFiles=async fs=>{ const list=[...fs].filter(f=>f.type.startsWith('image/')); if(!list.length)return; setMsg('');
     let acc=items; for(const f of list){ try{ const r=await shrink(f); const n=[{id:Date.now()+Math.random(),b:tgt,...r},...acc]; if(!save(n))return; acc=n; }catch(_){setMsg('이 파일은 못 읽었어')} } };
   useEffect(()=>{ const onPaste=e=>{ const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return; const fs=[...(e.clipboardData?.files||[])]; if(fs.length&&document.getElementById('mood')?.matches(':hover,:focus-within')){e.preventDefault();addFiles(fs)} }; window.addEventListener('paste',onPaste); return()=>window.removeEventListener('paste',onPaste); });
-  return html`<${Card} id="mood" span="md:col-span-6 lg:col-span-12">
-    <${Head} icon="image" title="Moodboard" meta=${shown.length?shown.length+'장':''} right=${html`<button type="button" onClick=${()=>{setOpen(!open);setMsg('')}} className="h-9 px-3 rounded-lg inline-flex items-center gap-1.5 text-[13px] text-sub hover:text-ink hov"><${I} n="link" s=${14}/>주소로 추가</button><button type="button" onClick=${()=>fileRef.current?.click()} className="h-9 px-3 rounded-lg inline-flex items-center gap-1.5 text-[13px] text-sub hover:text-ink hov"><${I} n="upload" s=${14}/>업로드</button>`}/>
+  return html`<${Sec} id="mood" title="Moodboard" sup=${shown.length||''} right=${html`<${Pill} on=${()=>{setOpen(!open);setMsg('')}}><${I} n="link" s=${14}/>주소로 추가<//><${Pill} on=${()=>fileRef.current?.click()}><${I} n="upload" s=${14}/>업로드<//>`}>
+    <${BoardTabs} cur=${cur} setCur=${setCur} items=${items}/>
     <input ref=${fileRef} type="file" accept="image/*" multiple className="hidden" onChange=${e=>{addFiles(e.target.files);e.target.value=''}}/>
-    <div className="px-4 sm:px-5 pt-4 -mb-3"><${BoardTabs} cur=${cur} setCur=${setCur} items=${items}/></div>
-    ${(open||msg)&&html`<div className="px-4 sm:px-5 pt-4 flex flex-col gap-2">
-      ${open&&html`<form onSubmit=${addUrl} className="flex gap-1.5">
-        <input id="mood-url" autoFocus value=${v} onChange=${e=>setV(e.target.value)} onKeyDown=${e=>e.key==='Escape'&&setOpen(false)} placeholder="이미지 주소 붙여넣기 (https://…jpg)" className="k flex-1 min-w-0 h-9 px-3 rounded-lg bg-transparent border line focus:border-white/30 outline-none text-[14px] placeholder:text-mute"/>
-        <button type="submit" className="h-9 px-3 rounded-lg bg-ink text-bg text-[13px] font-medium shrink-0">추가</button>
-      </form>`}
-      ${msg&&html`<p className="k text-[13px] text-sub flex items-center gap-1.5"><${I} n="alert" s=${14}/>${msg}</p>`}
-    </div>`}
+    ${open&&html`<form onSubmit=${addUrl} className="flex items-center gap-2 border-b border-ink py-1.5 mb-5">
+      <input id="mood-url" autoFocus value=${v} onChange=${e=>setV(e.target.value)} onKeyDown=${e=>e.key==='Escape'&&setOpen(false)} placeholder="이미지 주소 붙여넣기 (https://…jpg)" className="k flex-1 min-w-0 h-10 bg-transparent outline-none text-[16px] placeholder:text-mute"/>
+      <button type="submit" className="h-9 px-4 rounded-full bg-ink text-bg text-[13px] shrink-0">추가</button>
+    </form>`}
+    ${msg&&html`<p className="k text-[13px] text-red mb-4 flex items-center gap-1.5"><${I} n="alert" s=${14}/>${msg}</p>`}
     <div onDragOver=${e=>{e.preventDefault();setDrag(true)}} onDragLeave=${()=>setDrag(false)} onDrop=${e=>{e.preventDefault();setDrag(false);addFiles(e.dataTransfer.files)}}
-      className=${'p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 grid-flow-dense auto-rows-[110px] sm:auto-rows-[140px] gap-2 rounded-b-[14px] transition-colors '+(drag?'bg-white/[0.04]':'')}>
-      ${shown.map((m,i)=>m.kind==='scene'?html`<${SceneTile} key=${m.id} m=${m} i=${i} cls="col-span-2 row-span-2" onDel=${()=>save(items.filter(x=>x.id!==m.id))}/>`:html`<${MoodTile} key=${m.id} m=${m} i=${i} onDel=${()=>{save(items.filter(x=>x.id!==m.id));moodRemove(m)}}/>`)}
-      <button type="button" onClick=${()=>fileRef.current?.click()} className=${(shown.length?'col-span-2':'col-span-2 sm:col-span-3 lg:col-span-6 row-span-2')+' rounded-[10px] border border-dashed border-white/15 grid place-items-center text-mute hover:text-ink hover:border-white/30 transition-colors'}>
-        <span className="flex flex-col items-center gap-1.5 px-4 text-center"><${I} n="plus"/><span className="k text-[13px]">이미지를 끌어다 놓거나 눌러서 업로드</span><span className="k text-[12px] text-mute hidden lg:inline">복사한 이미지는 여기 올려두고 Ctrl+V</span></span>
+      className=${'rounded-[16px] transition-colors '+(drag?'bg-red/10 outline outline-1 outline-red':'')}>
+      ${shown.length?html`<div className="columns-2 sm:columns-3 lg:columns-4 gap-3 sm:gap-4">
+        ${shown.map((m,i)=>m.kind==='scene'?html`<${SceneTile} key=${m.id} m=${m} i=${i} cls="mb-3 sm:mb-4 break-inside-avoid" onDel=${()=>save(items.filter(x=>x.id!==m.id))}/>`:html`<${MoodTile} key=${m.id} m=${m} i=${i} onDel=${()=>{save(items.filter(x=>x.id!==m.id));moodRemove(m)}}/>`)}
+      </div>`:''}
+      <button type="button" onClick=${()=>fileRef.current?.click()} className="w-full h-[140px] sm:h-[180px] rounded-[16px] border border-dashed border-ink/30 grid place-items-center text-mute hover:text-ink hover:border-ink transition-colors">
+        <span className="flex flex-col items-center gap-2 px-4 text-center"><span className="k text-[17px] text-ink/80">이미지를 끌어다 놓거나 눌러서 올려줘</span><span className="k text-[14px] text-sub hidden lg:inline">복사한 이미지는 여기 올려두고 Ctrl+V</span></span>
       </button>
     </div>
   <//>`;
 }
 
 /* ── 네비 ── */
-const NAV=[{id:'top',n:'home',l:'홈'},{id:'refs',n:'film',l:'레퍼런스'},{id:'cal',n:'cal',l:'일정'},{id:'mood',n:'image',l:'무드'},{id:'links',n:'link',l:'링크'}];
+const NAV=[{id:'top',n:'home',l:'홈'},{id:'refs',n:'film',l:'셔플'},{id:'today',n:'radio',l:'릴리즈'},{id:'cal',n:'cal',l:'일정'},{id:'mood',n:'image',l:'무드'}];
 const go=(id,set)=>{set({tab:id}); const el=document.getElementById(id); if(id==='top')window.scrollTo({top:0,behavior:'smooth'}); else el&&el.scrollIntoView({behavior:'smooth',block:'start'});};
-
 function Clock(){
   const [n,setN]=useState(new Date());
   useEffect(()=>{const t=setInterval(()=>setN(new Date()),30000);return()=>clearInterval(t)},[]);
-  return html`<span className="num text-[13px] text-sub">${pad(n.getHours())}:${pad(n.getMinutes())}</span>`;
+  return html`<span className="num text-[12px]">${pad(n.getHours())}:${pad(n.getMinutes())}</span>`;
 }
 
 function App({init}){
@@ -938,49 +943,48 @@ function App({init}){
   const libItems=lib.flatMap(f=>f.items);
   useEffect(()=>{ const d=new Date(); fetch('picks.json?d='+d.getFullYear()+(d.getMonth()+1)+d.getDate()).then(r=>r.ok?r.json():null).then(j=>{ const it=j&&Array.isArray(j.items)?j.items.filter(x=>x&&srcOf(x.u)):[]; if(it.length){ setPicks(it); setSt(s=>s.cur?s:{...s,cur:it[Math.floor(Math.random()*it.length)].u}); } }).catch(()=>{}); },[]);
   const [showSet,setShowSet]=useState(false);
-  const nowD=new Date(), dateStr=(nowD.getMonth()+1)+'월 '+nowD.getDate()+'일 '+'일월화수목금토'[nowD.getDay()]+'요일';
+  const nowD=new Date();
+  const [calOpen,setCalOpen]=useState(()=>store.get('jiwon-archive:cal-open',false));
+  const toggleCal=v=>{setCalOpen(v); store.set('jiwon-archive:cal-open',v);};
   return html`<div id="top" className="min-h-screen">
-    <div className="sticky top-0 z-20 bg-bg/85 backdrop-blur-md border-b line safe-t">
-      <div className="max-w-[1280px] mx-auto h-14 px-4 sm:px-6 flex items-center gap-4">
-        <div className="flex items-center gap-2.5">
-          <span className="h-6 w-6 rounded-md bg-ink text-bg grid place-items-center text-[12px] font-semibold">J</span>
-          <span className="text-[14px] font-semibold tracking-[-0.01em]">archive</span>
-        </div>
-        <nav className="hidden lg:flex items-center gap-0.5 ml-4" aria-label="섹션">
-          ${NAV.map(x=>html`<button key=${x.id} type="button" onClick=${()=>go(x.id,set)}
-            className=${'k h-8 px-3 rounded-md text-[13px] transition-colors '+(st.tab===x.id?'bg-white/[0.08] text-ink':'text-sub hover:text-ink')}>${x.l}</button>`)}
+    <header className="sticky top-0 z-20 bg-bg/90 backdrop-blur-md safe-t">
+      <div className="max-w-[1440px] mx-auto h-14 px-3 sm:px-5 grid grid-cols-[1fr_auto] lg:grid-cols-3 items-center">
+        <button type="button" onClick=${()=>go('top',set)} className="text-left text-[14px] font-medium tracking-[-0.01em]">SUCK&KEEP<sup className="num text-[9px] text-red ml-0.5">®</sup></button>
+        <nav className="hidden lg:flex justify-center gap-8" aria-label="섹션">
+          ${[['refs','Shuffle'],['today','Releases'],['cal','Calendar'],['folders','Saved'],['mood','Moodboard']].map(([id,l])=>html`<button key=${id} type="button" onClick=${()=>{ if(id==='cal')toggleCal(true); setTimeout(()=>go(id,set),30); }} className="text-[14px] hover:text-red transition-colors">${l}</button>`)}
         </nav>
-        <div className="ml-auto flex items-center gap-3">
-          <span className="k text-[13px] text-sub hidden sm:inline">${dateStr}</span>
-          <${SyncBadge}/><${Clock}/>
-          <button type="button" aria-label="검색" className="hidden lg:grid h-8 w-8 place-items-center rounded-md text-sub hover:text-ink hov"><${I} n="search"/></button>
-        </div>
+        <div className="flex justify-end items-center gap-3 text-ink"><span className="lbl !text-ink hidden sm:inline">${MONTH_EN[nowD.getMonth()].slice(0,3)} ${pad(nowD.getDate())}, ${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[nowD.getDay()]}</span><${SyncBadge}/><${Clock}/></div>
       </div>
-    </div>
+    </header>
 
-    <main className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-28 lg:pb-16">
-      <div className="mb-6 sm:mb-8 flex flex-wrap items-end gap-x-6 gap-y-2">
-        <h1 className="k text-[32px] sm:text-[40px] leading-[1.05] font-semibold tracking-[-0.03em]">지원의 아카이브</h1>
-        <p className="k text-[14px] text-sub pb-1">${dateStr} · 셔플 ${picks.length}편 · 릴리즈 ${fd.items.filter(x=>Date.now()-x.at<183*864e5).length}편<span className="hidden sm:inline"> · 남은 할 일 ${st.todos.filter(t=>!t.d).length}개</span></p>
+    <main className="max-w-[1440px] mx-auto px-3 sm:px-5 pt-3 pb-28 lg:pb-16 flex flex-col gap-14 sm:gap-20">
+      <div className="grid gap-14 lg:gap-10 lg:grid-cols-12 items-start">
+        <div className="lg:col-span-7 min-w-0"><${Hero} st=${st} set=${set} extra=${[...fd.items,...libItems]} pool=${picks} seen=${seen} toggleSeen=${toggleSeen} openSave=${v=>setSaveFor(v)} saved=${u=>libItems.some(x=>x.u===u)}/></div>
+        <aside className="lg:col-span-5 min-w-0 flex flex-col gap-12 lg:sticky lg:top-16">
+          <${Todo} st=${st} set=${set}/>
+          ${calOpen?html`<div><${Calendar}/><button type="button" onClick=${()=>toggleCal(false)} className="mt-3 lbl hover:!text-ink">달력 접기 ↑</button></div>`
+            :html`<button type="button" id="cal" onClick=${()=>toggleCal(true)} className="scroll-mt-16 w-full flex items-center justify-between border-t border-b border-ink py-3 hover:text-red transition-colors"><span className="credit text-[22px]">${MONTH_EN[nowD.getMonth()]}</span><span className="lbl !text-inherit">한 달 보기 ↓</span></button>`}
+        </aside>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-3">
-        <${Shuffle} st=${st} set=${set} extra=${[...fd.items,...libItems]} pool=${picks} seen=${seen} toggleSeen=${toggleSeen} openSave=${v=>setSaveFor(v)} saved=${u=>libItems.some(x=>x.u===u)}/>
-        <${Releases} st=${st} set=${set} fd=${fd} openSettings=${()=>setShowSet(true)}/>
-        <${Calendar}/>
-        <${Todo} st=${st} set=${set}/>
-        <${Links}/>
-        <${Folders} lib=${lib} saveLib=${saveLib} set=${set}/>
-        <${Mood}/>
-      </div>
-      <p className="k text-[13px] text-mute mt-6">"폰·컴터 맞추기"로 로그인하면 폰이랑 컴터에 같이 저장돼.</p>
+      <${Releases} st=${st} set=${set} fd=${fd} openSettings=${()=>setShowSet(true)}/>
+      <${Folders} lib=${lib} saveLib=${saveLib} set=${set}/>
+      <${Mood}/>
+      <${Links}/>
     </main>
+
+    <footer className="max-w-[1440px] mx-auto px-3 sm:px-5 pt-10 pb-28 lg:pb-10 overflow-x-clip">
+      <p className="script text-red text-[40px] sm:text-[56px] leading-[1.25] py-2 pr-6 inline-block -rotate-[4deg] origin-left">SUCK&KEEP</p>
+      <div className="flex flex-wrap justify-between gap-2 border-t border-ink mt-4 pt-3">
+        <span className="k text-[13px] text-sub">"폰·컴터 맞추기"로 로그인하면 폰이랑 컴터에 같이 저장돼</span><span className="lbl">© ${nowD.getFullYear()} Jiwon</span>
+      </div>
+    </footer>
 
     ${showSet&&html`<${FeedSettings} fd=${fd} onClose=${()=>setShowSet(false)}/>`}
     ${saveFor&&html`<${SaveSheet} v=${saveFor} lib=${lib} saveLib=${saveLib} onClose=${()=>setSaveFor(null)}/>`}
-    <nav className="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-bg/90 backdrop-blur-md border-t line safe-b" aria-label="탭">
+    <nav className="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-bg/95 backdrop-blur-md border-t border-ink/15 safe-b" aria-label="탭">
       <div className="grid grid-cols-5 max-w-[560px] mx-auto">
         ${NAV.map(x=>html`<button key=${x.id} type="button" onClick=${()=>go(x.id,set)}
-          className=${'h-14 flex flex-col items-center justify-center gap-1 transition-colors '+(st.tab===x.id?'text-ink':'text-mute')}>
+          className=${'h-14 flex flex-col items-center justify-center gap-1 transition-colors '+(st.tab===x.id?'text-red':'text-ink/55')}>
           <${I} n=${x.n} s=${20}/><span className="k text-[12px] leading-none">${x.l}</span></button>`)}
       </div>
     </nav>
@@ -1001,7 +1005,7 @@ function Gate({children}){
   if(setupMode){
     const make=async e=>{e.preventDefault(); if(v.length<8){setMsg('8자 이상으로 정해줘. 길수록 안전해.');return} if(v!==v2){setMsg('두 번 입력한 게 달라.');return} setHash(await sha(v)); setV(''); setV2(''); setMsg('');};
     return html`<div className="min-h-screen grid place-items-center px-5 bg-bg text-ink"><div className="w-full max-w-[420px]">
-      <p className="num text-[12px] opacity-60 tracking-[0.08em]">JIWON ARCHIVE · 잠금 설정</p>
+      <p className="num text-[12px] opacity-60 tracking-[0.08em]">SUCK&KEEP · 잠금 설정</p>
       <h1 className="k text-[26px] font-semibold tracking-[-0.02em] mt-3">비밀번호 정하기</h1>
       ${!hash?html`<form onSubmit=${make} className="mt-6 flex flex-col gap-3">
         <input type="password" autoComplete="new-password" value=${v} onChange=${e=>setV(e.target.value)} placeholder="비밀번호 (8자 이상)" className=${inp}/>
@@ -1020,7 +1024,7 @@ function Gate({children}){
   if(ok)return children;
   const unlock=async e=>{e.preventDefault(); const h=await sha(v); if(h===LOCK_HASH){store.set(LOCK_KEY,h);setOk(true)} else {setMsg('비밀번호가 달라.');setV('')}};
   return html`<div className="min-h-screen grid place-items-center px-5 bg-bg text-ink"><form onSubmit=${unlock} className="w-full max-w-[360px] flex flex-col gap-3">
-    <p className="num text-[12px] opacity-60 tracking-[0.08em]">JIWON ARCHIVE</p>
+    <p className="num text-[12px] opacity-60 tracking-[0.08em]">SUCK&KEEP</p>
     <h1 className="k text-[26px] font-semibold tracking-[-0.02em] mb-3">잠겨 있어</h1>
     <input type="password" autoComplete="current-password" autoFocus value=${v} onChange=${e=>{setV(e.target.value);setMsg('')}} placeholder="비밀번호" className=${inp}/>
     ${msg&&html`<p className="k text-[14px] text-[#EE1C0E]">${msg}</p>`}
