@@ -627,10 +627,9 @@ function Releases({st,set,fd,openSettings}){
           <span className="block text-[13px] leading-snug font-medium mt-1.5 truncate group-hover:text-red transition-colors">${r.t}</span>
           <span className="block lbl !text-[10px] !tracking-[0.04em] mt-0.5 truncate normal-case">${r.ch} · ${ago(new Date(r.at))}</span>
         </button>
-        <button type="button" onClick=${()=>hd.hide(r.u)} aria-label="이 영상 숨기기" title="별로야, 숨기기" className="absolute right-1 top-1 h-7 w-7 grid place-items-center rounded-full bg-black/55 text-white hover:bg-red lg:opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"><${I} n="x" s=${13}/></button>
+        <button type="button" onClick=${()=>hd.hide(r.u)} aria-label="이 영상 삭제" title="삭제" className="absolute right-1 top-1 h-7 w-7 grid place-items-center rounded-full bg-black/55 text-white hover:bg-red lg:opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"><${I} n="x" s=${13}/></button>
       </li>`)}
     </ul>`}
-    ${hd.h.length>0&&html`<p className="mt-4 k text-[13px] text-sub">숨긴 영상 ${hd.h.length}개 · <button type="button" onClick=${hd.undo} className="underline underline-offset-2 hover:text-ink">방금 숨긴 거 되돌리기</button> · <button type="button" onClick=${hd.clear} className="underline underline-offset-2 hover:text-ink">전부 다시 보기</button></p>`}
     ${shown.length>n&&html`<div className="mt-8 flex justify-center"><${Pill} on=${()=>setN(n+36)}>더 보기 <span className="num text-[12px] text-mute">${shown.length-n}</span><//></div>`}
   <//>`;
 }

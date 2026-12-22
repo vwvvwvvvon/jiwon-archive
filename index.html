@@ -507,7 +507,7 @@ function Releases({st,set,fd,openSettings}){
       <button type="button" onClick=${()=>error?fd.load():openSettings()} className="h-9 px-4 rounded-lg bg-ink text-bg text-[13px] font-medium inline-flex items-center gap-1.5"><${I} n=${error?'refresh':'sliders'} s=${14}/>${error?'새로고침':'채널 추가'}</button>
     </div>`}
     ${shown.length>0&&html`<ul className="p-2 flex flex-col">
-    ${shown.map(r=>html`<li key=${r.u} className="relative group"><button type="button" onClick=${()=>hd.hide(r.u)} aria-label="이 영상 숨기기" title="별로야, 숨기기" className="absolute right-2 top-2 z-10 h-7 w-7 grid place-items-center rounded-md text-mute hover:text-ink hov lg:opacity-0 group-hover:opacity-100 focus:opacity-100"><${I} n="x" s=${13}/></button><button type="button" onClick=${()=>play(set,r.u)}
+    ${shown.map(r=>html`<li key=${r.u} className="relative group"><button type="button" onClick=${()=>hd.hide(r.u)} aria-label="이 영상 삭제" title="삭제" className="absolute right-2 top-2 z-10 h-7 w-7 grid place-items-center rounded-md text-mute hover:text-ink hov lg:opacity-0 group-hover:opacity-100 focus:opacity-100"><${I} n="x" s=${13}/></button><button type="button" onClick=${()=>play(set,r.u)}
       className=${'w-full text-left flex items-center gap-3 p-2.5 pr-10 rounded-[10px] hov'+(st.cur===r.u?' bg-white/[0.05]':'')}>
       <span className="relative w-[96px] aspect-video rounded-md shrink-0 border line overflow-hidden">
         <${Thumb} u=${r.u} th=${r.th} className="absolute inset-0 w-full h-full"/>
@@ -522,7 +522,7 @@ function Releases({st,set,fd,openSettings}){
    </div>
   </div>
   <div className="px-5 py-3 border-t line text-[13px] text-mute k flex items-center gap-2">
-    ${hd.h.length>0&&html`<button type="button" onClick=${hd.undo} className="shrink-0 underline underline-offset-2 hover:text-ink">숨김 되돌리기</button>`}<span className="truncate">${error&&shown.length?'새 영상을 못 불러와서 저장된 목록을 보여주는 중':failed.length?failed.length+'개 채널을 못 불러왔어':fd.state.at?'업데이트 '+ago(new Date(fd.state.at)):'누르면 셔플 플레이어에서 바로 재생돼'}</span>
+    <span className="truncate">${error&&shown.length?'새 영상을 못 불러와서 저장된 목록을 보여주는 중':failed.length?failed.length+'개 채널을 못 불러왔어':fd.state.at?'업데이트 '+ago(new Date(fd.state.at)):'누르면 셔플 플레이어에서 바로 재생돼'}</span>
     ${error&&shown.length>0&&html`<button type="button" onClick=${()=>fd.load()} className="ml-auto shrink-0 text-ink underline underline-offset-2">새로고침</button>`}
   </div>
 <//>`;
