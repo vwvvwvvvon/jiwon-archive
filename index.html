@@ -654,6 +654,58 @@ function Folders({lib,saveLib,set}){
 }
 
 /* ── 캘린더: 날짜별 메모 (localStorage) ── */
+/* ── 구글 캘린더 (개인, 보기만) ──
+   브라우저에서 구글 로그인 → 읽기 전용 토큰으로 이번에 보는 달 일정만 불러와 화면에 띄움.
+   일정은 저장소·서버에 저장하지 않음. 토큰은 이 기기에만 1시간 보관. */
+const GC_ID='101794908518-o9dkpt96kvau7nclccir1kjvfco8orpt.apps.googleusercontent.com';
+const GC_SCOPE='https://www.googleapis.com/auth/calendar.events.readonly';
+const GC_TOK='jiwon-archive:gcal-token', GC_ON='jiwon-archive:gcal-on';
+const GC={tok:store.get(GC_TOK,null),on:store.get(GC_ON,false),client:null,months:{},state:'idle',err:'',ls:new Set(),emit(){this.ls.forEach(f=>f())}};
+const gcValid=()=>!!(GC.tok&&GC.tok.exp>Date.now()+60000);
+const gcScript=()=>new Promise(res=>{ if(window.google&&google.accounts&&google.accounts.oauth2)return res(true);
+  let s=document.getElementById('gsi'); if(!s){ s=document.createElement('script'); s.id='gsi'; s.src='https://accounts.google.com/gsi/client'; s.async=true; document.head.appendChild(s); }
+  s.addEventListener('load',()=>res(true)); s.addEventListener('error',()=>res(false)); setTimeout(()=>res(!!(window.google&&google.accounts&&google.accounts.oauth2)),8000); });
+const gcConnect=async()=>{
+  GC.state='connecting'; GC.err=''; GC.emit();
+  if(!await gcScript()){ GC.state='error'; GC.err='구글 로그인 창을 못 불러왔어'; GC.emit(); return; }
+  if(!GC.client)GC.client=google.accounts.oauth2.initTokenClient({client_id:GC_ID,scope:GC_SCOPE,callback:r=>{
+    if(r&&r.access_token){ GC.tok={t:r.access_token,exp:Date.now()+(Number(r.expires_in)||3600)*1000}; store.set(GC_TOK,GC.tok); GC.on=true; store.set(GC_ON,true); GC.months={}; GC.state='ok'; GC.emit(); }
+    else { GC.state='error'; GC.err=(r&&r.error)||'연결 안 됨'; GC.emit(); } },
+    error_callback:e=>{ GC.state=GC.tok?'ok':'idle'; GC.err=e&&e.type==='popup_closed'?'':'로그인 창이 막혔어. 팝업 허용 후 다시 눌러줘'; GC.emit(); }});
+  GC.client.requestAccessToken({prompt:GC.on?'':'consent'});
+};
+const gcDisconnect=()=>{ try{ if(GC.tok&&window.google)google.accounts.oauth2.revoke(GC.tok.t,()=>{}); }catch(_){}
+  GC.tok=null; GC.on=false; GC.months={}; GC.state='idle'; store.set(GC_TOK,null); store.set(GC_ON,false); GC.emit(); };
+const gcDay=d=>dkey(d.getFullYear(),d.getMonth(),d.getDate());
+async function gcLoad(Y,M){
+  const mk=Y+'-'+M; if(!gcValid()||GC.months[mk]==='loading')return;
+  GC.months[mk]='loading';
+  const from=new Date(Y,M,1), to=new Date(Y,M+1,1);
+  const q=new URLSearchParams({timeMin:from.toISOString(),timeMax:to.toISOString(),singleEvents:'true',orderBy:'startTime',maxResults:'250'});
+  try{
+    const r=await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events?'+q,{headers:{Authorization:'Bearer '+GC.tok.t}});
+    if(r.status===401){ GC.tok=null; store.set(GC_TOK,null); delete GC.months[mk]; GC.emit(); return; }
+    if(!r.ok)throw new Error('http '+r.status);
+    const j=await r.json(); const by={};
+    for(const e of j.items||[]){ if(e.status==='cancelled')continue;
+      const allDay=!!(e.start&&e.start.date);
+      const s=allDay?new Date(e.start.date+'T00:00:00'):new Date(e.start.dateTime), en=allDay?new Date(new Date(e.end.date+'T00:00:00').getTime()-1):new Date(new Date(e.end.dateTime).getTime()-1);
+      const time=allDay?'':String(s.getHours()).padStart(2,'0')+':'+String(s.getMinutes()).padStart(2,'0');
+      for(let d=new Date(s.getFullYear(),s.getMonth(),s.getDate()), n=0; d<=en&&n<62; d.setDate(d.getDate()+1), n++){
+        const k=gcDay(d); (by[k]=by[k]||[]).push({id:e.id,t:e.summary||'(제목 없음)',time,allDay}); }
+    }
+    GC.months[mk]=by; GC.state='ok'; GC.err='';
+  }catch(x){ console.warn('[archive] gcal',x); delete GC.months[mk]; GC.state='error'; GC.err='일정을 못 불러왔어'; }
+  GC.emit();
+}
+const useGcal=(Y,M)=>{ const [,f]=useState(0);
+  useEffect(()=>{const g=()=>f(x=>x+1); GC.ls.add(g); return()=>{GC.ls.delete(g)}},[]);
+  const mk=Y+'-'+M, ok=gcValid();
+  useEffect(()=>{ if(ok&&!GC.months[mk])gcLoad(Y,M); },[mk,ok]);
+  const by=typeof GC.months[mk]==='object'?GC.months[mk]:{};
+  return {by,ok,on:GC.on,state:GC.state,err:GC.err,connect:gcConnect,disconnect:gcDisconnect};
+};
+
 function Calendar(){
   const n0=new Date(), today=dkey(n0.getFullYear(),n0.getMonth(),n0.getDate());
   const [view,setView]=useState({y:n0.getFullYear(),m:n0.getMonth()});
@@ -669,8 +721,9 @@ function Calendar(){
   const add=e=>{e.preventDefault(); const t=v.trim(); if(!t)return; save({...notes,[sel]:[...list,{id:Date.now(),t}]}); setV('');};
   const del=id=>{const rest=list.filter(x=>x.id!==id); const n={...notes}; if(rest.length)n[sel]=rest; else delete n[sel]; save(n);};
   const [sy,sm,sd]=sel.split('-').map(Number);
+  const gc=useGcal(Y,M), gl=gc.by[sel]||[];
   return html`<${Card} id="cal" span="md:col-span-6 lg:col-span-5">
-    <${Head} icon="cal" title=${Y+'년 '+(M+1)+'월'} right=${html`<${IconBtn} n="left" label="이전 달" on=${()=>move(-1)}/>${(Y!==n0.getFullYear()||M!==n0.getMonth())&&html`<button type="button" onClick=${()=>{setView({y:n0.getFullYear(),m:n0.getMonth()});setSel(today)}} className="k h-8 px-2.5 rounded-md text-[13px] text-sub hover:text-ink hov">오늘</button>`}<${IconBtn} n="right" label="다음 달" on=${()=>move(1)}/>`}/>
+    <${Head} icon="cal" title=${Y+'년 '+(M+1)+'월'} right=${html`${!gc.ok&&html`<button type="button" onClick=${gc.connect} className="k h-8 px-2.5 rounded-md text-[13px] text-sub hover:text-ink hov">${gc.on?'구글 다시 연결':'구글 캘린더 연결'}</button>`}<${IconBtn} n="left" label="이전 달" on=${()=>move(-1)}/>${(Y!==n0.getFullYear()||M!==n0.getMonth())&&html`<button type="button" onClick=${()=>{setView({y:n0.getFullYear(),m:n0.getMonth()});setSel(today)}} className="k h-8 px-2.5 rounded-md text-[13px] text-sub hover:text-ink hov">오늘</button>`}<${IconBtn} n="right" label="다음 달" on=${()=>move(1)}/>`}/>
     <div className="p-4 sm:p-5 grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] flex-1">
       <div>
         <div className="grid grid-cols-7 text-center k text-[13px] text-mute mb-1">${['일','월','화','수','목','금','토'].map(d=>html`<span key=${d} className="py-1">${d}</span>`)}</div>
@@ -678,14 +731,18 @@ function Calendar(){
           ${cells.map((d,i)=>{ if(!d)return html`<span key=${i}></span>`; const k=dkey(Y,M,d), isT=k===today, isS=k===sel;
             return html`<button key=${i} type="button" onClick=${()=>{setSel(k);setOpen(false)}} aria-label=${(M+1)+'월 '+d+'일'} aria-pressed=${isS}
             className=${'num relative h-9 rounded-lg text-[13px] transition-colors '+(isT?'bg-ink text-bg font-medium':isS?'bg-white/10 text-ink':'text-sub hover:text-ink hov')+(k<today&&!isS?' opacity-50':'')+(isS&&isT?' ring-1 ring-white/40 ring-offset-2 ring-offset-card':'')}>
-            ${d}${notes[k]&&html`<i className=${'absolute left-1/2 -translate-x-1/2 bottom-1 h-1 w-1 rounded-full '+(isT?'bg-bg':'bg-ink')}></i>`}
+            ${d}${(notes[k]||gc.by[k])&&html`<i className=${'absolute left-1/2 -translate-x-1/2 bottom-1 h-1 w-1 rounded-full '+(isT?'bg-bg':'bg-ink')}></i>`}
           </button>`})}
         </div>
       </div>
       <div className="sm:border-l line sm:pl-5 border-t sm:border-t-0 pt-4 sm:pt-0 min-w-0">
         <p className="k text-[13px] text-mute">${sm}월 ${sd}일${sel===today?' · 오늘':''}</p>
+        ${gl.length>0&&html`<ul className="mt-3 flex flex-col gap-1">${gl.map(e=>html`<li key=${e.id} className="flex items-start gap-2.5 text-[14px] k">
+            <span className="num text-[12px] text-mute w-[40px] shrink-0 pt-0.5">${e.time||'종일'}</span><span className="flex-1 break-words py-0.5">${e.t}</span><span className="text-[11px] text-mute pt-1">Google</span>
+          </li>`)}</ul>`}
+        ${gc.err&&html`<p className="k text-[13px] text-sub mt-2">${gc.err}</p>`}
         <ul className="mt-3 flex flex-col gap-1">
-          ${list.length?list.map(n=>html`<li key=${n.id} className="group flex items-start gap-2.5 text-[14px] k">
+          ${list.length||gl.length?list.map(n=>html`<li key=${n.id} className="group flex items-start gap-2.5 text-[14px] k">
               <span className="mt-[9px] h-1 w-1 rounded-full bg-ink shrink-0"></span><span className="flex-1 break-words py-0.5">${n.t}</span>
               <button type="button" onClick=${()=>del(n.id)} aria-label="메모 삭제" className="h-7 w-7 grid place-items-center rounded-md text-mute hover:text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity shrink-0"><${I} n="x" s=${14}/></button>
             </li>`)
@@ -696,6 +753,7 @@ function Calendar(){
             <button type="submit" className="h-9 px-3 rounded-lg bg-ink text-bg text-[13px] font-medium shrink-0">추가</button>
           </form>`
           :html`<button type="button" onClick=${()=>setOpen(true)} className="mt-3 h-9 px-3 -ml-3 rounded-lg inline-flex items-center gap-1.5 text-[13px] text-sub hover:text-ink hov"><${I} n="plus" s=${14}/>메모 추가</button>`}
+        ${gc.on&&html`<button type="button" onClick=${gc.disconnect} className="mt-1 block k text-[12px] text-mute hover:text-ink">구글 캘린더 연결 끊기</button>`}
       </div>
     </div>
   <//>`;
