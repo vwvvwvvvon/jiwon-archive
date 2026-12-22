@@ -276,13 +276,13 @@ async function pushDirty(){
       if(error)throw error;
       if(SYNC.meta.dirty[k]===t)delete SYNC.meta.dirty[k]; SYNC.meta.synced[k]=Date.parse(at); saveMeta(); }
     SYNC.status='ok'; SYNC.at=Date.now();
-  }catch(e){ console.warn('[archive] sync push',e); SYNC.status=navigator.onLine?'error':'offline'; }
+  }catch(e){ console.warn('[archive] sync push',e); SYNC.err=[e&&e.code,e&&e.message].filter(Boolean).join(' '); SYNC.status=navigator.onLine?'error':'offline'; }
   SYNC.emit(); if(Object.keys(SYNC.meta.dirty).length&&SYNC.status==='ok')schedulePush();
 }
 /* 내려받기: 바뀐 게 있으면 true */
 async function pullAll(){
   if(!SB||!SYNC.user||!navigator.onLine)return false;
-  const {data:rows,error}=await SB.from('archive_state').select('key,data,updated_at'); if(error){console.warn('[archive] sync pull',error); SYNC.status='error'; SYNC.emit(); return false;}
+  const {data:rows,error}=await SB.from('archive_state').select('key,data,updated_at'); if(error){console.warn('[archive] sync pull',error); SYNC.err=[error.code,error.message].filter(Boolean).join(' '); SYNC.status='error'; SYNC.emit(); return false;}
   let changed=false; const seen=new Set();
   for(const r of rows||[]){ const k=r.key; if(!SYNC_KEYS.includes(k))continue; seen.add(k); const rt=Date.parse(r.updated_at), last=SYNC.meta.synced[k];
     if(last!=null&&rt<=last)continue;
@@ -292,7 +292,7 @@ async function pullAll(){
     if(JSON.stringify(next)!==JSON.stringify(local)){ rawSet(k,next); changed=true; }
     SYNC.meta.synced[k]=rt; }
   for(const k of SYNC_KEYS){ if(!seen.has(k)&&store.get(k,null)!=null&&SYNC.meta.synced[k]==null)SYNC.meta.dirty[k]=SYNC.meta.dirty[k]||Date.now(); }
-  saveMeta(); SYNC.status='ok'; SYNC.at=Date.now(); SYNC.emit(); schedulePush();
+  saveMeta(); SYNC.err=''; SYNC.status='ok'; SYNC.at=Date.now(); SYNC.emit(); schedulePush();
   return changed;
 }
 async function syncBoot(){
@@ -326,6 +326,7 @@ function SyncBadge(){
         :html`<div className="flex flex-col gap-3">
             <p className="k text-[15px]">${s.user.email} 로 로그인돼 있어.</p>
             <p className="k text-[14px] opacity-75">${s.status==='offline'?'인터넷이 끊겨서 이 기기에 저장해뒀어. 다시 연결되면 맞출게.':s.status==='error'?'서버랑 맞추다가 문제가 생겼어. 이 기기엔 그대로 남아 있어.':s.at?'마지막으로 맞춘 시간: '+new Date(s.at).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'맞추는 중…'}</p>
+            ${s.status==='error'&&s.err&&html`<p className="num text-[12px] opacity-60 break-all">${s.err}</p>`}
             <div className="flex gap-2">
               <button type="button" onClick=${async()=>{ await pushDirty(); const c=await pullAll(); if(c)location.reload(); }} className="flex-1 h-11 rounded-lg bg-ink text-bg k text-[14px] font-medium">지금 맞추기</button>
               <button type="button" onClick=${async()=>{ await SB.auth.signOut(); setOpen(false); }} className="h-11 px-4 rounded-lg border border-ink/20 k text-[14px]">로그아웃</button>
