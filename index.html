@@ -242,7 +242,7 @@ function NoteLine({u}){
    공개 키라 저장소에 있어도 괜찮음. 데이터는 로그인한 본인만 읽고 쓰게 DB 규칙(RLS)으로 막혀 있음. */
 const SB_URL='https://bhpdoxmgwjpaotdjpeab.supabase.co', SB_KEY='sb_publishable_riefJXg7xNsA-JFd7rD7Yw_4Wep4qi3';
 const SB=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
-const SYNC_KEYS=['jiwon-archive:seen','jiwon-archive:folders','jiwon-archive:ref-notes','jiwon-archive:chips','jiwon-archive:todos','jiwon-archive:notes','jiwon-archive:mood','jiwon-archive:extra-feeds','jiwon-archive:rel-hidden','jiwon-archive:mood-boards'];
+const SYNC_KEYS=['jiwon-archive:seen','jiwon-archive:folders','jiwon-archive:ref-notes','jiwon-archive:chips','jiwon-archive:todos','jiwon-archive:notes','jiwon-archive:mood','jiwon-archive:extra-feeds','jiwon-archive:rel-hidden','jiwon-archive:mood-boards','jiwon-archive:projects'];
 const META_KEY='jiwon-archive:sync-meta';
 const rawSet=store.set.bind(store);
 const SYNC={user:null,status:'idle',at:0,meta:store.get(META_KEY,{synced:{},dirty:{}}),ls:new Set(),timer:null,emit(){this.ls.forEach(f=>f())}};
@@ -254,7 +254,7 @@ const uniqBy=(arr,f)=>{const s=new Set(); return arr.filter(x=>{const k=f(x); if
 const mergeKey=(k,a,b)=>{ // a: 이 기기, b: 서버
   if(a==null)return b; if(b==null)return a;
   if(k.endsWith(':seen')||k.endsWith(':chips')||k.endsWith(':rel-hidden'))return [...new Set([...b,...a])];
-  if(k.endsWith(':todos')||k.endsWith(':mood-boards'))return uniqBy([...b,...a],x=>x.id);
+  if(k.endsWith(':todos')||k.endsWith(':mood-boards')||k.endsWith(':projects'))return uniqBy([...b,...a],x=>x.id);
   if(k.endsWith(':extra-feeds'))return uniqBy([...b,...a],x=>x.url);
   if(k.endsWith(':mood')){ const loc=new Map(a.map(x=>[x.id,x])); return uniqBy([...a,...b].map(x=>({...x,...(loc.get(x.id)||{}),path:x.path||loc.get(x.id)?.path})),x=>x.id); }
   if(k.endsWith(':folders')){ const m=new Map(); for(const f of [...b,...a]){ const o=m.get(f.id); m.set(f.id,o?{...o,...f,items:uniqBy([...o.items,...f.items],x=>x.u)}:f); } return [...m.values()]; }
@@ -513,6 +513,7 @@ const Sw=({on,label,children})=>html`<button type="button" onClick=${on.fn} aria
 
 
 function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
+  const [ar,setArS]=useState(()=>store.get('jiwon-archive:ar','')); const setAr=a=>{setArS(a);store.set('jiwon-archive:ar',a)};
   /* 폴더에 저장한 영상은 셔플 후보에서 뺀다 (폴더에선 그대로, 폴더에서 빼면 다시 나옴) */
   const base0=useMemo(()=>st.tag==='All'?pool:pool.filter(v=>v.tag===st.tag),[st.tag,pool]);
   const unsaved=base0.filter(v=>!saved(v.u)); const base=unsaved.length?unsaved:base0;
@@ -536,16 +537,16 @@ function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
     </div>
     <div className="theater -mx-2.5 sm:-mx-3.5 px-2.5 sm:px-3.5 pt-2.5 pb-3 rounded-[22px]">
       <div className="flex items-center justify-between h-6 mb-1.5 px-0.5 lbl !text-white/55"><span className="inline-flex items-center gap-2"><i className="h-1.5 w-1.5 rounded-full bg-red"></i>Now showing</span><span className="num">${idx>=0?pad(idx+1)+' / '+pad(list.length):'—'}</span></div>
-      <${Screen} v=${cur} start=${st.startFor===cur.u?st.start:0} play=${st.play} auto=${st.auto} onPlay=${()=>set({play:true})} onEnd=${ended} next=${shuffle} over=${over}
-        cls="relative aspect-video rounded-[10px] overflow-hidden bg-black"/>
-      <div className="flex items-center justify-between h-6 mt-2 px-0.5 lbl !text-white/40"><span>${cur.tag}</span><span>SUCK&KEEP · Reel</span></div>
+      <div className="relative rounded-[10px] overflow-hidden"><${Screen} v=${cur} start=${st.startFor===cur.u?st.start:0} play=${st.play} auto=${st.auto} onPlay=${()=>set({play:true})} onEnd=${ended} next=${shuffle} over=${over}
+        cls="relative aspect-video rounded-[10px] overflow-hidden bg-black"/><${ArMask} ar=${ar}/></div>
+      <div className="flex items-center justify-between h-6 mt-2 px-0.5 lbl !text-white/40"><span>${cur.tag}</span><span className="flex items-center gap-0.5"><span className="mr-1.5 hidden sm:inline">Frame</span>${ARS.map(([k,l])=>html`<button key=${k||'off'} type="button" aria-pressed=${ar===k} onClick=${()=>setAr(k)} className="h-6 px-2 rounded-full hover:!text-white aria-pressed:bg-white/15 aria-pressed:!text-white">${l}</button>`)}</span></div>
     </div>
     <div className="mt-5 flex flex-col gap-5">
       <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
         <div className="min-w-0 flex-1 basis-[320px]">
           <p className="lbl">${cur.a}</p>
           <h3 className="credit text-[26px] sm:text-[32px] mt-1.5 line-clamp-2">${cur.t}</h3>
-          <p className="lbl mt-2 !tracking-[0.1em]">${cur.at?html`${cur.ch} <span className="text-mute">·</span> ${ago(new Date(cur.at))}`:html`<span className="text-mute">Directed by</span> <span className="!text-ink">${cur.d||'—'}</span>${cur.y?html` <span className="text-mute">·</span> ${cur.y}`:''}`}</p>
+          <p className="lbl mt-2 !tracking-[0.1em]">${cur.at?html`${cur.ch} <span className="text-mute">·</span> ${ago(new Date(cur.at))}`:html`<span className="text-mute">Directed by</span> ${cur.d&&!/미확인/.test(cur.d)?html`<a href=${'https://www.youtube.com/results?search_query='+encodeURIComponent(cur.d+' director')} target="_blank" rel="noopener" title="이 감독 작품 더 찾기" className="!text-ink underline decoration-red underline-offset-[3px] hover:text-red">${cur.d} ↗</a>`:html`<span className="!text-ink">${cur.d||'—'}</span>`}${cur.y?html` <span className="text-mute">·</span> ${cur.y}`:''}`}</p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <${Pill} red on=${shuffle}><${I} n="shuffle"/>Shuffle<//>
@@ -816,7 +817,7 @@ const shrink=(file,max=1400,q=0.82)=>new Promise((ok,no)=>{
   const r=new FileReader(); r.onerror=no;
   r.onload=()=>{ const img=new Image(); img.onerror=no; img.onload=()=>{ const k=Math.min(1,max/Math.max(img.width,img.height));
     const c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
-    c.getContext('2d').drawImage(img,0,0,c.width,c.height); ok({src:c.toDataURL('image/jpeg',q),w:c.width,h:c.height}); }; img.src=r.result; };
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height); ok({src:c.toDataURL('image/jpeg',q),w:c.width,h:c.height,pal:paletteOf(c)||undefined}); }; img.src=r.result; };
   r.readAsDataURL(file);
 });
 /* ── 무드보드: 프로젝트별 보드 + 장면 핀 ── */
@@ -883,11 +884,113 @@ function MoodTile({m,i,onDel}){
     <figcaption className="lbl absolute left-3 top-3 !text-white mix-blend-difference">${pad(i+1)}</figcaption>
     ${String(m.src||'').startsWith('http')&&html`<a href=${m.src} target="_blank" rel="noopener" aria-label="원본 이미지 열기" className="absolute right-12 top-2 h-8 w-8 grid place-items-center rounded-full bg-bg text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="out" s=${14}/></a>`}
     <button type="button" onClick=${onDel} aria-label="이미지 삭제" className="absolute right-2 top-2 h-8 w-8 grid place-items-center rounded-full bg-bg text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="x" s=${14}/></button>
+  <${Swatches} m=${m} src=${src}/>
   </figure>`;
 }
+/* ═══ 감독용 기능 (시안) ═══ */
+/* 색 팔레트: 이미지에서 주요 색 5개 */
+const paletteOf=(img)=>{ try{ const c=document.createElement('canvas'), W=48, H=Math.max(1,Math.round(48*img.height/img.width)); c.width=W; c.height=H;
+  const x=c.getContext('2d'); x.drawImage(img,0,0,W,H); const d=x.getImageData(0,0,W,H).data, m=new Map();
+  for(let i=0;i<d.length;i+=4){ if(d[i+3]<200)continue; const k=(d[i]>>4)<<8|(d[i+1]>>4)<<4|(d[i+2]>>4); const e=m.get(k)||[0,0,0,0]; e[0]+=d[i];e[1]+=d[i+1];e[2]+=d[i+2];e[3]++; m.set(k,e); }
+  const all=[...m.values()].sort((a,b)=>b[3]-a[3]).map(e=>[e[0]/e[3],e[1]/e[3],e[2]/e[3]]), out=[];
+  for(const c1 of all){ if(out.every(c2=>Math.hypot(c1[0]-c2[0],c1[1]-c2[1],c1[2]-c2[2])>48))out.push(c1); if(out.length===5)break; }
+  return out.map(c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')); }catch(_){ return null; } };
+const paletteFromSrc=src=>new Promise(res=>{ const im=new Image(); if(!String(src).startsWith('data:'))im.crossOrigin='anonymous'; im.onload=()=>res(paletteOf(im)); im.onerror=()=>res(null); im.src=src; setTimeout(()=>res(null),8000); });
+const moodPatch=(id,p)=>{ store.set(MOOD_KEY,store.get(MOOD_KEY,[]).map(m=>m.id===id?{...m,...p}:m)); moodBus.emit(); };
+function Swatches({m,src}){
+  const [busy,setBusy]=useState(false), [msg,setMsg]=useState(''), [copied,setCopied]=useState('');
+  if(m.pal&&m.pal.length)return html`<div className="flex h-7">${m.pal.map(c=>html`<button key=${c} type="button" title=${c+' 복사'} onClick=${()=>{navigator.clipboard?.writeText(c);setCopied(c);setTimeout(()=>setCopied(''),1200)}} className="flex-1 relative group/sw" style=${{background:c}}><span className="absolute inset-0 grid place-items-center num text-[9.5px] opacity-0 group-hover/sw:opacity-100 transition-opacity" style=${{color:parseInt(c.slice(1),16)>0x888888?'#141414':'#fff'}}>${copied===c?'복사됨':c}</span></button>`)}</div>`;
+  if(!src)return null;
+  return html`<button type="button" disabled=${busy} onClick=${async()=>{setBusy(true); const p=await paletteFromSrc(src); setBusy(false); if(p&&p.length)moodPatch(m.id,{pal:p}); else setMsg('사이트가 막아서 못 뽑았어');}} className="w-full h-7 lbl hover:!text-ink">${busy?'뽑는 중…':msg||'색 뽑기'}</button>`;
+}
+
+/* 화면비 가이드 */
+const ARS=[['','끔'],['2.39','2.39'],['1.85','1.85'],['4:5','4:5'],['9:16','9:16']];
+const arNum=a=>a==='4:5'?0.8:a==='9:16'?9/16:parseFloat(a);
+const ArMask=({ar})=>{ if(!ar)return null; const r=arNum(ar), R=16/9; const st=r>R?{width:'100%',height:(R/r*100)+'%'}:{height:'100%',width:(r/R*100)+'%'};
+  return html`<div className="absolute inset-0 pointer-events-none overflow-hidden grid place-items-center"><div style=${{...st,boxShadow:'0 0 0 9999px rgba(0,0,0,.62)'}} className="outline outline-1 outline-white/60 relative"><span className="absolute left-1.5 top-1 num text-[10px] text-white/80">${ar}</span></div></div>`; };
+
+/* 프로젝트 허브 */
+const PROJ_KEY='jiwon-archive:projects';
+const STAGES=['Pitch','Pre','Shoot','Post','Delivered'];
+const dday=d=>{ if(!d)return ''; const t=new Date(d+'T00:00:00'), n=new Date(); n.setHours(0,0,0,0); const k=Math.round((t-n)/864e5); return k===0?'D-DAY':k>0?'D-'+k:'D+'+(-k); };
+const treatBus={v:null,ls:new Set(),open(x){this.v=x;this.ls.forEach(f=>f())},close(){this.v=null;this.ls.forEach(f=>f())}};
+const gotoBoard=id=>{ store.set(MCUR_KEY,id); moodBus.emit(); document.getElementById('mood')?.scrollIntoView({behavior:'smooth',block:'start'}); };
+function Projects(){
+  useMoodBus();
+  const [list,setList]=useState(()=>store.get(PROJ_KEY,[]));
+  const save=n=>{setList(n);store.set(PROJ_KEY,n)};
+  const [edit,setEdit]=useState(null);
+  const boards=getBoards(), mood=store.get(MOOD_KEY,[]);
+  const cntB=id=>mood.filter(m=>m.b===id).length;
+  const blank={id:'',name:'',stage:'Pitch',due:'',note:'',board:''};
+  const submit=e=>{ e.preventDefault(); const p={...edit,name:edit.name.trim()}; if(!p.name)return;
+    if(!p.board){ const id='b'+Date.now(); saveBoards([...getBoards(),{id,name:p.name}]); p.board=id; }
+    if(p.id)save(list.map(x=>x.id===p.id?p:x)); else save([{...p,id:'p'+Date.now()},...list]); setEdit(null); };
+  const order=[...list].sort((a,b)=>{ const x=(a.stage==='Delivered')-(b.stage==='Delivered'); if(x)return x; const p=a.due||'9', q=b.due||'9'; return p<q?-1:p>q?1:0; });
+  const inp='k w-full h-10 bg-transparent border-b border-ink/30 focus:border-ink outline-none text-[15px] placeholder:text-mute';
+  return html`<${Sec} id="projects" title="Projects" sup=${list.filter(p=>p.stage!=='Delivered').length||''} right=${html`<${Pill} on=${()=>setEdit(edit?null:blank)}><${I} n="plus" s=${14}/>프로젝트<//>`}>
+    ${edit&&html`<form onSubmit=${submit} className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 items-end border border-ink/15 rounded-[16px] p-4 sm:p-5">
+      <label className="flex flex-col gap-1 lg:col-span-2"><span className="lbl">이름</span><input id="proj-name" autoFocus value=${edit.name} onChange=${e=>setEdit({...edit,name:e.target.value})} placeholder="예: 오마이걸 트레일러" className=${inp}/></label>
+      <label className="flex flex-col gap-1"><span className="lbl">마감</span><input id="proj-due" type="date" value=${edit.due} onChange=${e=>setEdit({...edit,due:e.target.value})} className=${inp}/></label>
+      <label className="flex flex-col gap-1"><span className="lbl">단계</span><select id="proj-stage" value=${edit.stage} onChange=${e=>setEdit({...edit,stage:e.target.value})} className=${inp}>${STAGES.map(s=>html`<option key=${s} value=${s}>${s}</option>`)}</select></label>
+      <label className="flex flex-col gap-1 lg:col-span-2"><span className="lbl">한 줄 메모</span><input id="proj-note" value=${edit.note} onChange=${e=>setEdit({...edit,note:e.target.value})} placeholder="예: 1차 트리트먼트 금요일 공유" className=${inp}/></label>
+      <label className="flex flex-col gap-1"><span className="lbl">무드보드</span><select id="proj-board" value=${edit.board} onChange=${e=>setEdit({...edit,board:e.target.value})} className=${inp}><option value="">새 보드 만들기</option>${boards.map(b=>html`<option key=${b.id} value=${b.id}>${b.name}</option>`)}</select></label>
+      <div className="flex gap-2 justify-end"><button type="button" onClick=${()=>setEdit(null)} className="h-10 px-4 rounded-full text-[13px] text-sub hover:text-ink">취소</button><button type="submit" className="h-10 px-5 rounded-full bg-ink text-bg text-[13px]">${edit.id?'저장':'만들기'}</button></div>
+    </form>`}
+    ${!list.length&&!edit&&html`<button type="button" onClick=${()=>setEdit(blank)} className="w-full h-[120px] rounded-[16px] border border-dashed border-ink/30 grid place-items-center text-sub hover:text-ink hover:border-ink transition-colors k text-[16px]">지금 하는 작업을 프로젝트로 만들면 마감·단계·무드보드가 한 칸에 모여</button>`}
+    ${list.length>0&&html`<ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${order.map(p=>{ const dd=dday(p.due), late=dd.startsWith('D+')&&p.stage!=='Delivered', soon=/^D-(DAY|[0-7])$/.test(dd), b=boards.find(x=>x.id===p.board);
+      return html`<li key=${p.id} className=${'group relative rounded-[16px] border p-4 sm:p-5 flex flex-col gap-3 '+(p.stage==='Delivered'?'border-ink/10 opacity-60':'border-ink/20')}>
+        <div className="flex items-start gap-3"><h3 className="credit text-[22px] flex-1 min-w-0 break-words">${p.name}</h3>${dd&&html`<span className=${'num text-[12px] shrink-0 h-7 px-2.5 rounded-full inline-flex items-center '+(late?'bg-ink text-bg':soon?'bg-red text-white':'border border-ink/25')}>${dd}</span>`}</div>
+        <div className="flex gap-1">${STAGES.map((s,i)=>{ const on=STAGES.indexOf(p.stage)>=i; return html`<button key=${s} type="button" title=${s} onClick=${()=>save(list.map(x=>x.id===p.id?{...x,stage:s}:x))} className="flex-1 flex flex-col gap-1 text-left"><i className=${'h-1 rounded-full '+(on?'bg-red':'bg-ink/15')}></i><span className=${'lbl !text-[9.5px] '+(p.stage===s?'!text-ink':'')}>${s}</span></button>`})}</div>
+        ${p.note&&html`<p className="k text-[14px] text-ink/80">${p.note}</p>`}
+        <div className="flex flex-wrap items-center gap-2 mt-auto pt-1">
+          ${b&&html`<button type="button" onClick=${()=>gotoBoard(b.id)} className="h-8 px-3 rounded-full border border-ink/25 text-[13px] k hover:border-ink">무드보드 ${cntB(b.id)}</button>`}
+          ${b&&cntB(b.id)>0&&html`<button type="button" onClick=${()=>treatBus.open({board:b.id,title:p.name,sub:[p.stage,p.due?p.due.replace(/-/g,'.'):''].filter(Boolean).join(' · ')})} className="h-8 px-3 rounded-full bg-ink text-bg text-[13px] k inline-flex items-center gap-1.5"><${I} n="play" s=${11}/>트리트먼트</button>`}
+          <span className="ml-auto flex gap-1 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+            <button type="button" onClick=${()=>setEdit({...blank,...p})} className="h-8 px-2.5 rounded-full text-[12px] text-sub hover:text-ink">편집</button>
+            <button type="button" onClick=${()=>save(list.filter(x=>x.id!==p.id))} className="h-8 px-2.5 rounded-full text-[12px] text-sub hover:text-ink">삭제</button>
+          </span>
+        </div>
+      </li>`})}</ul>`}
+  <//>`;
+}
+
+/* 트리트먼트 모드: 보드를 전체 화면 슬라이드로 */
+function TreatSlide({m}){
+  const src=useMoodSrcPlain(m);
+  if(m.kind==='scene'){ const s=srcOf(m.u); const url=!s?'':s.k==='yt'?'https://www.youtube.com/embed/'+s.id+'?start='+m.t+'&rel=0&playsinline=1':'https://player.vimeo.com/video/'+s.id+'?dnt=1#t='+m.t+'s';
+    return html`<div className="w-full max-w-[1280px] flex flex-col gap-3"><div className="relative w-full aspect-video bg-black rounded-[6px] overflow-hidden">${url&&html`<iframe src=${url} className="absolute inset-0 w-full h-full" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen title=${m.title||'장면'}></iframe>`}</div>
+      <p className="text-white/80 text-[14px] flex gap-3"><span className="num text-red">${fmt(m.t)}</span><span className="truncate">${m.title}</span><span className="text-white/45 truncate">${m.a}</span></p></div>`; }
+  return html`<div className="h-full w-full flex flex-col items-center justify-center gap-3 min-h-0">
+    ${src?html`<img src=${src} alt="" referrerPolicy="no-referrer" className="max-h-[calc(100%-48px)] max-w-full object-contain rounded-[4px]"/>`:html`<p className="text-white/50 k">불러오는 중…</p>`}
+    ${m.pal&&html`<div className="flex h-5 w-[240px] rounded-sm overflow-hidden">${m.pal.map(c=>html`<i key=${c} className="flex-1" style=${{background:c}}></i>`)}</div>`}
+  </div>`;
+}
+const useMoodSrcPlain=m=>{ const [s,setS]=useState(m.src||moodUrls[m.path]||null); useEffect(()=>{ if(!m.src&&m.path&&!s)moodSrc(m.path).then(u=>u&&setS(u)); },[m.path]); return m.src||s; };
+function TreatmentHost(){
+  const [,f]=useState(0); useEffect(()=>{const g=()=>f(x=>x+1); treatBus.ls.add(g); return()=>{treatBus.ls.delete(g)}},[]);
+  const v=treatBus.v; const [i,setI]=useState(0);
+  const items=v?store.get(MOOD_KEY,[]).filter(m=>v.board==='all'||m.b===v.board||(!getBoards().some(b=>b.id===m.b)&&v.board===getBoards()[0].id)).slice().reverse():[];
+  const n=items.length+1;
+  useEffect(()=>{ setI(0); },[v&&v.board]);
+  useEffect(()=>{ if(!v)return; const k=e=>{ if(e.key==='Escape')treatBus.close(); if(e.key==='ArrowRight'||e.key===' ')setI(x=>Math.min(n-1,x+1)); if(e.key==='ArrowLeft')setI(x=>Math.max(0,x-1)); }; addEventListener('keydown',k); return()=>removeEventListener('keydown',k); },[v,n]);
+  if(!v)return null;
+  const m=i>0?items[i-1]:null;
+  return ReactDOM.createPortal(html`<div className="fixed inset-0 z-[120] bg-[#0B0B0C] text-white flex flex-col" role="dialog" aria-modal="true" aria-label="트리트먼트">
+    <div className="h-14 px-4 sm:px-6 flex items-center gap-4 shrink-0"><span className="lbl !text-white/50">SUCK&KEEP · Treatment</span><span className="num text-[12px] text-white/50 ml-auto">${pad(i+1)} / ${pad(n)}</span><button type="button" onClick=${()=>treatBus.close()} aria-label="닫기" className="h-9 w-9 grid place-items-center rounded-full hover:bg-white/10"><${I} n="x"/></button></div>
+    <div className="flex-1 min-h-0 relative px-4 sm:px-16 pb-4 flex items-center justify-center">
+      ${i===0?html`<div className="text-center flex flex-col items-center gap-4"><p className="lbl !text-red">Director’s treatment</p><h2 className="credit text-[48px] sm:text-[88px] leading-none">${v.title}</h2>${v.sub&&html`<p className="num text-[13px] text-white/50">${v.sub}</p>`}<p className="k text-[14px] text-white/45 mt-6">→ 키나 오른쪽을 눌러 넘겨 · ${items.length}장</p></div>`:html`<${TreatSlide} key=${m.id} m=${m}/>`}
+      <button type="button" aria-label="이전" onClick=${()=>setI(Math.max(0,i-1))} className="absolute left-0 top-0 bottom-0 w-[18%] cursor-w-resize"></button>
+      <button type="button" aria-label="다음" onClick=${()=>setI(Math.min(n-1,i+1))} className="absolute right-0 top-0 bottom-0 w-[18%] cursor-e-resize"></button>
+    </div>
+    <div className="h-1 bg-white/10 shrink-0"><i className="block h-full bg-red transition-all" style=${{width:((i+1)/n*100)+'%'}}></i></div>
+  </div>`,document.body);
+}
+
 function Mood(){
   useMoodBus(); const items=store.get(MOOD_KEY,[]); const setItems=()=>moodBus.emit();
-  const [cur,setCurS]=useState(moodCur); const setCur=c=>{setCurS(c);store.set(MCUR_KEY,c)};
+  const cur=moodCur(); const setCur=c=>{store.set(MCUR_KEY,c);moodBus.emit()};
   const b0=getBoards()[0].id, tgt=cur==='all'?b0:cur, bOf=m=>getBoards().some(b=>b.id===m.b)?m.b:b0;
   const shown=items.filter(m=>cur==='all'||bOf(m)===cur);
   const [open,setOpen]=useState(false), [v,setV]=useState(''), [msg,setMsg]=useState(''), [drag,setDrag]=useState(false);
@@ -897,7 +1000,7 @@ function Mood(){
   const addFiles=async fs=>{ const list=[...fs].filter(f=>f.type.startsWith('image/')); if(!list.length)return; setMsg('');
     let acc=items; for(const f of list){ try{ const r=await shrink(f); const n=[{id:Date.now()+Math.random(),b:tgt,...r},...acc]; if(!save(n))return; acc=n; }catch(_){setMsg('이 파일은 못 읽었어')} } };
   useEffect(()=>{ const onPaste=e=>{ const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return; const fs=[...(e.clipboardData?.files||[])]; if(fs.length&&document.getElementById('mood')?.matches(':hover,:focus-within')){e.preventDefault();addFiles(fs)} }; window.addEventListener('paste',onPaste); return()=>window.removeEventListener('paste',onPaste); });
-  return html`<${Sec} id="mood" title="Moodboard" sup=${shown.length||''} right=${html`<${Pill} on=${()=>{setOpen(!open);setMsg('')}}><${I} n="link" s=${14}/>주소로 추가<//><${Pill} on=${()=>fileRef.current?.click()}><${I} n="upload" s=${14}/>업로드<//>`}>
+  return html`<${Sec} id="mood" title="Moodboard" sup=${shown.length||''} right=${html`${shown.length>0&&html`<${Pill} red on=${()=>treatBus.open({board:cur,title:cur==='all'?'Moodboard':(getBoards().find(b=>b.id===cur)||{}).name||'Moodboard',sub:shown.length+' frames'})}><${I} n="play" s=${12}/>트리트먼트<//>`}<${Pill} on=${()=>{setOpen(!open);setMsg('')}}><${I} n="link" s=${14}/>주소로 추가<//><${Pill} on=${()=>fileRef.current?.click()}><${I} n="upload" s=${14}/>업로드<//>`}>
     <${BoardTabs} cur=${cur} setCur=${setCur} items=${items}/>
     <input ref=${fileRef} type="file" accept="image/*" multiple className="hidden" onChange=${e=>{addFiles(e.target.files);e.target.value=''}}/>
     ${open&&html`<form onSubmit=${addUrl} className="flex items-center gap-2 border-b border-ink py-1.5 mb-5">
@@ -951,7 +1054,7 @@ function App({init}){
       <div className="max-w-[1440px] mx-auto h-14 px-3 sm:px-5 grid grid-cols-[1fr_auto] lg:grid-cols-3 items-center">
         <button type="button" onClick=${()=>go('top',set)} className="text-left text-[14px] font-medium tracking-[-0.01em]">SUCK&KEEP<sup className="num text-[9px] text-red ml-0.5">®</sup></button>
         <nav className="hidden lg:flex justify-center gap-8" aria-label="섹션">
-          ${[['refs','Shuffle'],['today','Releases'],['cal','Calendar'],['folders','Saved'],['mood','Moodboard']].map(([id,l])=>html`<button key=${id} type="button" onClick=${()=>{ if(id==='cal')toggleCal(true); setTimeout(()=>go(id,set),30); }} className="text-[14px] hover:text-red transition-colors">${l}</button>`)}
+          ${[['refs','Shuffle'],['projects','Projects'],['today','Releases'],['folders','Saved'],['mood','Moodboard']].map(([id,l])=>html`<button key=${id} type="button" onClick=${()=>{ if(id==='cal')toggleCal(true); setTimeout(()=>go(id,set),30); }} className="text-[14px] hover:text-red transition-colors">${l}</button>`)}
         </nav>
         <div className="flex justify-end items-center gap-3 text-ink"><span className="lbl !text-ink hidden sm:inline">${MONTH_EN[nowD.getMonth()].slice(0,3)} ${pad(nowD.getDate())}, ${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[nowD.getDay()]}</span><${SyncBadge}/><${Clock}/></div>
       </div>
@@ -966,6 +1069,7 @@ function App({init}){
             :html`<button type="button" id="cal" onClick=${()=>toggleCal(true)} className="scroll-mt-16 w-full flex items-center justify-between border-t border-b border-ink py-3 hover:text-red transition-colors"><span className="credit text-[22px]">${MONTH_EN[nowD.getMonth()]}</span><span className="lbl !text-inherit">한 달 보기 ↓</span></button>`}
         </aside>
       </div>
+      <${Projects}/>
       <${Releases} st=${st} set=${set} fd=${fd} openSettings=${()=>setShowSet(true)}/>
       <${Folders} lib=${lib} saveLib=${saveLib} set=${set}/>
       <${Mood}/>
@@ -980,6 +1084,7 @@ function App({init}){
     </footer>
 
     ${showSet&&html`<${FeedSettings} fd=${fd} onClose=${()=>setShowSet(false)}/>`}
+    <${TreatmentHost}/>
     ${saveFor&&html`<${SaveSheet} v=${saveFor} lib=${lib} saveLib=${saveLib} onClose=${()=>setSaveFor(null)}/>`}
     <nav className="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-bg/95 backdrop-blur-md border-t border-ink/15 safe-b" aria-label="탭">
       <div className="grid grid-cols-5 max-w-[560px] mx-auto">
