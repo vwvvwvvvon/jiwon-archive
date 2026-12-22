@@ -413,7 +413,9 @@ const IconBtn=({n,label,on,solid})=>html`<button type="button" aria-label=${labe
 
 /* ── 셔플 플레이어 ── */
 function Shuffle({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
-  const base=useMemo(()=>st.tag==='All'?pool:pool.filter(v=>v.tag===st.tag),[st.tag,pool]);
+  /* 폴더에 저장한 영상은 셔플 후보에서 뺀다 (폴더에선 그대로, 폴더에서 빼면 다시 나옴) */
+  const base0=useMemo(()=>st.tag==='All'?pool:pool.filter(v=>v.tag===st.tag),[st.tag,pool]);
+  const unsaved=base0.filter(v=>!saved(v.u)); const base=unsaved.length?unsaved:base0;
   const fresh=base.filter(v=>!seen.includes(v.u));
   const allSeen=st.unseen&&base.length>0&&!fresh.length;
   const list=st.unseen&&fresh.length?fresh:base;
@@ -470,7 +472,7 @@ function Shuffle({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}
       <div className="flex items-center gap-1 border-t line pt-4 -mb-1">
         <${IconBtn} n="prev" label="이전" on=${()=>step(-1)}/>
         <${IconBtn} n="next" label="다음" on=${()=>step(1)}/>
-        <span className="k text-[13px] text-mute ml-2 hidden sm:inline">Claude 추천 ${pool.length}편 · SUCK ${pool.filter(v=>seen.includes(v.u)).length}편</span>
+        <span className="k text-[13px] text-mute ml-2 hidden sm:inline">Claude 추천 ${pool.length}편 · SUCK ${pool.filter(v=>seen.includes(v.u)).length}편 · 폴더 저장 ${pool.filter(v=>saved(v.u)).length}편은 셔플에서 뺌</span>
         <button type="button" onClick=${shuffle} className="ml-auto h-10 px-4 rounded-lg bg-ink text-bg text-[14px] font-medium inline-flex items-center gap-2 hover:bg-white transition-colors">
           <${I} n="shuffle"/>Shuffle</button>
       </div>

@@ -509,7 +509,9 @@ const Sw=({on,label,children})=>html`<button type="button" onClick=${on.fn} aria
 
 
 function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
-  const base=useMemo(()=>st.tag==='All'?pool:pool.filter(v=>v.tag===st.tag),[st.tag,pool]);
+  /* 폴더에 저장한 영상은 셔플 후보에서 뺀다 (폴더에선 그대로, 폴더에서 빼면 다시 나옴) */
+  const base0=useMemo(()=>st.tag==='All'?pool:pool.filter(v=>v.tag===st.tag),[st.tag,pool]);
+  const unsaved=base0.filter(v=>!saved(v.u)); const base=unsaved.length?unsaved:base0;
   const fresh=base.filter(v=>!seen.includes(v.u));
   const allSeen=st.unseen&&base.length>0&&!fresh.length;
   const list=st.unseen&&fresh.length?fresh:base;
@@ -520,7 +522,7 @@ function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
   const shuffle=()=>set({cur:rnd().u,play:true});
   const step=d=>{const n=list[((idx<0?0:idx)+d+list.length)%list.length]; set({cur:n.u});};
   const ended=()=>st.auto?set({cur:rnd().u,play:true}):set({play:false});
-  const count=t=>t==='All'?pool.length:pool.filter(v=>v.tag===t).length;
+  const count=t=>(t==='All'?pool:pool.filter(v=>v.tag===t)).filter(v=>!saved(v.u)).length;
   const over=html`<span className="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors duration-500"></span>
     <span className="absolute left-4 right-4 top-4 flex justify-between lbl !text-white/90"><span>Now showing ${idx>=0?pad(idx+1)+' / '+pad(list.length):''}</span><span>${cur.tag}</span></span>
     <span className="script absolute left-4 sm:left-6 bottom-2 text-red leading-[0.9] -rotate-[6deg] origin-bottom-left pointer-events-none" style=${{fontSize:'clamp(44px,6.4vw,104px)'}}>SUCK / KEEP</span>
