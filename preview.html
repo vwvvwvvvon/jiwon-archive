@@ -651,8 +651,8 @@ function Folders({lib,saveLib,set}){
       ${adding&&html`<form onSubmit=${add} className="flex gap-2"><input id="folder-add" autoFocus value=${name} onChange=${e=>setName(e.target.value)} placeholder="폴더 이름" className="k w-[160px] h-10 px-4 rounded-full bg-transparent border border-ink/30 focus:border-ink outline-none text-[14px] placeholder:text-mute"/><button type="submit" className="h-10 px-4 rounded-full bg-ink text-bg text-[13px]">추가</button></form>`}
       ${f&&html`<button type="button" onClick=${remove} className=${'ml-auto k text-[13px] hover:text-red '+(del?'text-red':'text-sub')}>${del?'한 번 더 누르면 삭제':'폴더 삭제'}</button>`}
     </div>
-    ${used.length>0&&html`<div className="flex flex-wrap items-center gap-1.5"><span className="k text-[13px] text-sub mr-1">좋았던 부분</span>${['',...used].map(c=>html`<button key=${c||'all'} type="button" aria-pressed=${(fc&&used.includes(fc)?fc:'')===c} onClick=${()=>setFc(c)} className="h-8 px-3 rounded-full border border-ink/25 text-[13px] k aria-pressed:bg-ink aria-pressed:text-bg aria-pressed:border-ink transition-colors">${c||'전체'}</button>`)}</div>`}
-    ${f&&f.items.length?html`<ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-7">
+    ${used.length>0&&html`<div className="flex flex-wrap items-center gap-1.5 mb-7"><span className="k text-[13px] text-sub mr-1">좋았던 부분</span>${['',...used].map(c=>html`<button key=${c||'all'} type="button" aria-pressed=${(fc&&used.includes(fc)?fc:'')===c} onClick=${()=>setFc(c)} className="h-8 px-3 rounded-full border border-ink/25 text-[13px] k aria-pressed:bg-ink aria-pressed:text-bg aria-pressed:border-ink transition-colors">${c||'전체'}</button>`)}</div>`}
+    ${f&&f.items.length?html`<ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10">
       ${items.map(v=>html`<li key=${v.u} className="group relative">
         <button type="button" onClick=${()=>play(set,v.u)} className="zoom w-full text-left">
           <span className="relative block aspect-video rounded-[12px] overflow-hidden"><${Thumb} u=${v.u} th=${v.th} className="absolute inset-0 w-full h-full"/></span>
