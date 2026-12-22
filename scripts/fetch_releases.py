@@ -1,5 +1,5 @@
 """채널 피드를 모아 releases.json을 만든다. GitHub Actions에서 매시간 실행."""
-import json, os, re, sys, time, urllib.request, urllib.error
+import json, os, re, sys, time, urllib.request, urllib.error, urllib.parse
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone, timedelta
@@ -15,7 +15,7 @@ UA = 'Mozilla/5.0 (jiwon-archive release collector)'
 def get(url):
     # 유튜브가 가끔 503을 돌려줘서 몇 번 쉬었다가 다시 시도
     last = None
-    for wait in (0, 4, 12, 30):
+    for wait in (0, 5):
         if wait:
             time.sleep(wait)
         try:
@@ -30,8 +30,32 @@ def get(url):
             last = e
     raise last
 
+def yt_via_proxy(ch):
+    # 유튜브가 GitHub 서버를 막을 때 쓰는 우회 경로 (rss2json, 채널당 최근 10편)
+    feed = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + ch['id']
+    j = json.loads(get('https://api.rss2json.com/v1/api.json?rss_url=' + urllib.parse.quote(feed, safe='')))
+    if j.get('status') != 'ok':
+        raise RuntimeError(j.get('message', 'rss2json'))
+    out = []
+    for it in j.get('items', []):
+        link = it.get('link', '')
+        if '/shorts/' in link:
+            continue
+        m = re.search(r'v=([\w-]{11})', link)
+        if not m:
+            continue
+        vid = m.group(1)
+        pub = datetime.strptime(it['pubDate'], '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc)
+        out.append({'t': it.get('title', ''), 'u': 'https://www.youtube.com/watch?v=' + vid,
+                    'at': int(pub.timestamp() * 1000), 'th': 'https://i.ytimg.com/vi/%s/mqdefault.jpg' % vid})
+    return out
+
 def yt(ch):
-    root = ET.fromstring(get('https://www.youtube.com/feeds/videos.xml?channel_id=' + ch['id']))
+    try:
+        root = ET.fromstring(get('https://www.youtube.com/feeds/videos.xml?channel_id=' + ch['id']))
+    except Exception as e:
+        print('direct failed, trying proxy', ch['name'], e, file=sys.stderr)
+        return yt_via_proxy(ch)
     out = []
     for e in root.findall('a:entry', NS):
         link = e.find('a:link', NS).get('href', '')
