@@ -209,11 +209,12 @@ const jump=(u,t)=>{ if(canMark(u)){try{PLAYER.seek(t)}catch(_){}} else if(JUMP)J
 const markChip=(u,t,n)=>html`<span key=${t} className="inline-flex items-center h-8 rounded-full border border-ink/25 text-[13px]">
   <button type="button" onClick=${()=>jump(u,t)} title="이 장면부터 재생" className="num pl-3 pr-1 h-full inline-flex items-center gap-1 hover:opacity-70"><${I} n="play" s=${11}/>${fmt(t)}</button>
   <button type="button" aria-label=${fmt(t)+' 장면 지우기'} onClick=${()=>rnSet(u,{marks:n.marks.filter(x=>x!==t)})} className="pl-1 pr-2.5 h-full opacity-50 hover:opacity-100"><${I} n="x" s=${12}/></button></span>`;
-function MarkBar({u}){
+function MarkBar({u,v}){
   useRN(); const n=rnGet(u), ok=canMark(u);
   if(!ok&&!n.marks.length&&!n.chips.length&&!n.memo)return null;
   return html`<div className="flex flex-wrap items-center gap-1.5">
     ${ok&&html`<button type="button" onClick=${()=>capture(u)} className="h-8 px-3.5 rounded-full bg-ink text-bg text-[13px] k inline-flex items-center gap-1.5"><${I} n="clock" s=${14}/>지금 장면 찍기</button>`}
+    ${ok&&v&&html`<${PinBtn} v=${v}/>`}
     ${n.marks.map(t=>markChip(u,t,n))}
     ${n.chips.map(c=>html`<span key=${c} className="h-7 px-2.5 rounded-full bg-ink/[0.08] text-[12px] k inline-flex items-center">${c}</span>`)}
     ${n.memo&&html`<p className="k text-[14px] text-sub basis-full mt-0.5">${n.memo}</p>`}
@@ -233,7 +234,7 @@ function NoteLine({u}){
    공개 키라 저장소에 있어도 괜찮음. 데이터는 로그인한 본인만 읽고 쓰게 DB 규칙(RLS)으로 막혀 있음. */
 const SB_URL='https://bhpdoxmgwjpaotdjpeab.supabase.co', SB_KEY='sb_publishable_riefJXg7xNsA-JFd7rD7Yw_4Wep4qi3';
 const SB=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
-const SYNC_KEYS=['jiwon-archive:seen','jiwon-archive:folders','jiwon-archive:ref-notes','jiwon-archive:chips','jiwon-archive:todos','jiwon-archive:notes','jiwon-archive:mood','jiwon-archive:extra-feeds','jiwon-archive:rel-hidden'];
+const SYNC_KEYS=['jiwon-archive:seen','jiwon-archive:folders','jiwon-archive:ref-notes','jiwon-archive:chips','jiwon-archive:todos','jiwon-archive:notes','jiwon-archive:mood','jiwon-archive:extra-feeds','jiwon-archive:rel-hidden','jiwon-archive:mood-boards'];
 const META_KEY='jiwon-archive:sync-meta';
 const rawSet=store.set.bind(store);
 const SYNC={user:null,status:'idle',at:0,meta:store.get(META_KEY,{synced:{},dirty:{}}),ls:new Set(),timer:null,emit(){this.ls.forEach(f=>f())}};
@@ -245,7 +246,7 @@ const uniqBy=(arr,f)=>{const s=new Set(); return arr.filter(x=>{const k=f(x); if
 const mergeKey=(k,a,b)=>{ // a: 이 기기, b: 서버
   if(a==null)return b; if(b==null)return a;
   if(k.endsWith(':seen')||k.endsWith(':chips')||k.endsWith(':rel-hidden'))return [...new Set([...b,...a])];
-  if(k.endsWith(':todos'))return uniqBy([...b,...a],x=>x.id);
+  if(k.endsWith(':todos')||k.endsWith(':mood-boards'))return uniqBy([...b,...a],x=>x.id);
   if(k.endsWith(':extra-feeds'))return uniqBy([...b,...a],x=>x.url);
   if(k.endsWith(':mood')){ const loc=new Map(a.map(x=>[x.id,x])); return uniqBy([...a,...b].map(x=>({...x,...(loc.get(x.id)||{}),path:x.path||loc.get(x.id)?.path})),x=>x.id); }
   if(k.endsWith(':folders')){ const m=new Map(); for(const f of [...b,...a]){ const o=m.get(f.id); m.set(f.id,o?{...o,...f,items:uniqBy([...o.items,...f.items],x=>x.u)}:f); } return [...m.values()]; }
@@ -457,7 +458,7 @@ function Shuffle({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}
               className="chip h-9 px-3.5 inline-flex items-center gap-1.5 text-[13px] k text-sub hover:text-ink transition-colors"><${I} n="bookmark" s=${15}/>${saved(cur.u)?'저장됨':'폴더에 저장'}</button>
             <a href=${cur.u} target="_blank" rel="noopener" title="원본 열기" aria-label="원본 열기" className="ml-auto h-9 w-9 grid place-items-center rounded-lg text-sub hover:text-ink hov shrink-0"><${I} n="out"/></a>
           </div>
-          <${MarkBar} u=${cur.u}/>
+          <${MarkBar} u=${cur.u} v=${cur}/>
         </div>
         <div className="flex flex-col">
           <p className="k text-[13px] text-mute mb-2">다음 영상</p>
@@ -811,6 +812,61 @@ const shrink=(file,max=1400,q=0.82)=>new Promise((ok,no)=>{
   r.readAsDataURL(file);
 });
 const SHAPES=['col-span-2 row-span-2','','row-span-2','','','col-span-2','','row-span-2','',''];
+/* ── 무드보드: 프로젝트별 보드 + 장면 핀 ── */
+const BOARD_KEY='jiwon-archive:mood-boards', MCUR_KEY='jiwon-archive:mood-cur';
+const moodBus={ls:new Set(),emit(){this.ls.forEach(f=>f())}};
+const useMoodBus=()=>{const [,f]=useState(0); useEffect(()=>{const g=()=>f(x=>x+1); moodBus.ls.add(g); return()=>{moodBus.ls.delete(g)}},[]);};
+const getBoards=()=>{const b=store.get(BOARD_KEY,null); return Array.isArray(b)&&b.length?b:[{id:'b0',name:'기본'}];};
+const saveBoards=b=>{store.set(BOARD_KEY,b); moodBus.emit();};
+const moodCur=()=>{const c=store.get(MCUR_KEY,'all'); return c==='all'||getBoards().some(b=>b.id===c)?c:'all';};
+const moodTarget=()=>{const c=moodCur(); return c==='all'?getBoards()[0].id:c;};
+const moodAdd=it=>{ const list=store.get(MOOD_KEY,[]); const ok=store.set(MOOD_KEY,[{id:Date.now()+Math.random(),b:moodTarget(),...it},...list]); moodBus.emit(); return ok; };
+const pinScene=async v=>{ if(!canMark(v.u))return false; let t; try{t=await PLAYER.now()}catch(_){return false} if(typeof t!=='number'||isNaN(t))return false;
+  t=Math.floor(t); rnSet(v.u,{marks:[...new Set([...rnGet(v.u).marks,t])].sort((a,b)=>a-b)});
+  return moodAdd({kind:'scene',u:v.u,t,title:v.t||'',a:v.a||'',th:v.th||''}); };
+function PinBtn({v}){
+  const [done,setDone]=useState('');
+  if(!canMark(v.u))return null;
+  const go=async()=>{ const ok=await pinScene(v); const bn=(getBoards().find(b=>b.id===moodTarget())||{}).name||'무드보드'; setDone(ok?bn+'에 핀했어':'못 핀했어'); setTimeout(()=>setDone(''),2200); };
+  return html`<button type="button" onClick=${go} className="h-8 px-3.5 rounded-full border border-ink/40 text-[13px] k inline-flex items-center gap-1.5 hover:bg-ink hover:text-bg transition-colors"><${I} n="image" s=${14}/>${done||'무드보드에 장면 핀'}</button>`;
+}
+function SceneTile({m,i,onDel,cls=''}){
+  return html`<figure className=${'group relative rounded-[12px] overflow-hidden bg-black '+cls}>
+    <button type="button" onClick=${()=>jump(m.u,m.t)} title="이 장면부터 재생" className="block w-full text-left">
+      <span className="relative block aspect-video"><${Thumb} u=${m.u} th=${m.th} className="absolute inset-0 w-full h-full"/>
+        <span className="absolute left-2 bottom-2 h-7 px-2.5 rounded-full bg-red text-white num text-[12px] inline-flex items-center gap-1"><${I} n="play" s=${10}/>${fmt(m.t)}</span></span>
+      <span className="block px-3 py-2 text-white"><span className="block text-[13px] font-medium truncate">${m.title||'장면'}</span><span className="block text-[11.5px] opacity-60 truncate">${m.a}</span></span>
+    </button>
+    <button type="button" onClick=${onDel} aria-label="장면 핀 삭제" className="absolute right-2 top-2 h-8 w-8 grid place-items-center rounded-full bg-black/60 text-white lg:opacity-0 group-hover:opacity-100 transition-opacity"><${I} n="x" s=${14}/></button>
+  </figure>`;
+}
+function BoardTabs({cur,setCur,items}){
+  useMoodBus(); const boards=getBoards();
+  const [mode,setMode]=useState(''), [name,setName]=useState('');
+  const cnt=id=>id==='all'?items.length:items.filter(m=>(m.b||boards[0].id)===id||(!boards.some(b=>b.id===m.b)&&id===boards[0].id)).length;
+  const submit=e=>{ e.preventDefault(); const n=name.trim(); if(!n)return;
+    if(mode==='new'){ const id='b'+Date.now(); saveBoards([...boards,{id,name:n}]); setCur(id); }
+    else saveBoards(boards.map(b=>b.id===cur?{...b,name:n}:b));
+    setMode(''); setName(''); };
+  const del=()=>{ if(boards.length<2||cur==='all')return; const to=boards.find(b=>b.id!==cur).id;
+    store.set(MOOD_KEY,store.get(MOOD_KEY,[]).map(m=>m.b===cur?{...m,b:to}:m)); saveBoards(boards.filter(b=>b.id!==cur)); setCur('all'); };
+  const tab='shrink-0 h-9 px-3.5 rounded-full border text-[14px] whitespace-nowrap transition-colors border-ink/25 hover:border-ink aria-pressed:bg-ink aria-pressed:border-ink aria-pressed:text-bg';
+  return html`<div className="mb-5 flex flex-col gap-2">
+    <div className="scroll flex items-center gap-2 -mx-3 px-3 sm:mx-0 sm:px-0">
+      ${[{id:'all',name:'전체'},...boards].map(b=>html`<button key=${b.id} type="button" aria-pressed=${cur===b.id} onClick=${()=>{setCur(b.id);setMode('')}} className=${tab}>${b.name}<span className="num text-[11px] ml-1.5 opacity-60">${cnt(b.id)}</span></button>`)}
+      <button type="button" onClick=${()=>{setMode(mode==='new'?'':'new');setName('')}} className="shrink-0 h-9 px-3 rounded-full text-[14px] text-sub hover:text-ink inline-flex items-center gap-1"><${I} n="plus" s=${14}/>보드</button>
+    </div>
+    ${mode&&html`<form onSubmit=${submit} className="flex items-center gap-2 border-b border-current py-1 max-w-[420px]">
+      <input id="board-name" autoFocus value=${name} onChange=${e=>setName(e.target.value)} onKeyDown=${e=>e.key==='Escape'&&setMode('')} placeholder=${mode==='new'?'새 보드 이름 (예: 오마이걸 트레일러)':'보드 이름'} className="k flex-1 min-w-0 h-9 bg-transparent outline-none text-[15px] placeholder:text-mute"/>
+      <button type="submit" className="h-8 px-3.5 rounded-full bg-ink text-bg text-[13px] shrink-0">${mode==='new'?'만들기':'바꾸기'}</button>
+    </form>`}
+    ${!mode&&cur!=='all'&&html`<p className="k text-[13px] text-sub flex gap-3">
+      <button type="button" onClick=${()=>{setMode('rename');setName((boards.find(b=>b.id===cur)||{}).name||'')}} className="hover:text-ink underline underline-offset-2">이름 바꾸기</button>
+      ${boards.length>1&&html`<button type="button" onClick=${del} className="hover:text-ink underline underline-offset-2">보드 지우기 (이미지는 다른 보드로 옮겨져)</button>`}
+      <span className="text-mute">새로 올리는 이미지와 장면 핀은 이 보드에 들어가</span></p>`}
+  </div>`;
+}
+
 function MoodTile({m,i,onDel}){
   const src=useMoodSrc(m);
   const [bad,setBad]=useState(false), [ratio,setRatio]=useState(m.w&&m.h?m.w/m.h:null);
@@ -823,17 +879,21 @@ function MoodTile({m,i,onDel}){
   </figure>`;
 }
 function Mood(){
-  const [items,setItems]=useState(()=>store.get(MOOD_KEY,[]));
+  useMoodBus(); const items=store.get(MOOD_KEY,[]); const setItems=()=>moodBus.emit();
+  const [cur,setCurS]=useState(moodCur); const setCur=c=>{setCurS(c);store.set(MCUR_KEY,c)};
+  const b0=getBoards()[0].id, tgt=cur==='all'?b0:cur, bOf=m=>getBoards().some(b=>b.id===m.b)?m.b:b0;
+  const shown=items.filter(m=>cur==='all'||bOf(m)===cur);
   const [open,setOpen]=useState(false), [v,setV]=useState(''), [msg,setMsg]=useState(''), [drag,setDrag]=useState(false);
   const fileRef=useRef(null);
   const save=n=>{ if(store.set(MOOD_KEY,n)){setItems(n);return true} setMsg('브라우저 저장 공간이 꽉 찼어. 업로드한 이미지를 몇 개 지우거나 이미지 주소로 넣어줘.'); return false; };
-  const addUrl=e=>{e.preventDefault(); const u=v.trim(); if(!/^https?:\/\/\S+$/.test(u)){setMsg('http로 시작하는 이미지 주소를 넣어줘');return} if(save([{id:Date.now(),src:u},...items])){setV('');setMsg('');setOpen(false)}};
+  const addUrl=e=>{e.preventDefault(); const u=v.trim(); if(!/^https?:\/\/\S+$/.test(u)){setMsg('http로 시작하는 이미지 주소를 넣어줘');return} if(save([{id:Date.now(),src:u,b:tgt},...items])){setV('');setMsg('');setOpen(false)}};
   const addFiles=async fs=>{ const list=[...fs].filter(f=>f.type.startsWith('image/')); if(!list.length)return; setMsg('');
-    let cur=items; for(const f of list){ try{ const r=await shrink(f); const n=[{id:Date.now()+Math.random(),...r},...cur]; if(!save(n))return; cur=n; }catch(_){setMsg('이 파일은 못 읽었어')} } };
+    let acc=items; for(const f of list){ try{ const r=await shrink(f); const n=[{id:Date.now()+Math.random(),b:tgt,...r},...acc]; if(!save(n))return; acc=n; }catch(_){setMsg('이 파일은 못 읽었어')} } };
   useEffect(()=>{ const onPaste=e=>{ const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return; const fs=[...(e.clipboardData?.files||[])]; if(fs.length&&document.getElementById('mood')?.matches(':hover,:focus-within')){e.preventDefault();addFiles(fs)} }; window.addEventListener('paste',onPaste); return()=>window.removeEventListener('paste',onPaste); });
   return html`<${Card} id="mood" span="md:col-span-6 lg:col-span-12">
-    <${Head} icon="image" title="Moodboard" meta=${items.length?items.length+'장':''} right=${html`<button type="button" onClick=${()=>{setOpen(!open);setMsg('')}} className="h-9 px-3 rounded-lg inline-flex items-center gap-1.5 text-[13px] text-sub hover:text-ink hov"><${I} n="link" s=${14}/>주소로 추가</button><button type="button" onClick=${()=>fileRef.current?.click()} className="h-9 px-3 rounded-lg inline-flex items-center gap-1.5 text-[13px] text-sub hover:text-ink hov"><${I} n="upload" s=${14}/>업로드</button>`}/>
+    <${Head} icon="image" title="Moodboard" meta=${shown.length?shown.length+'장':''} right=${html`<button type="button" onClick=${()=>{setOpen(!open);setMsg('')}} className="h-9 px-3 rounded-lg inline-flex items-center gap-1.5 text-[13px] text-sub hover:text-ink hov"><${I} n="link" s=${14}/>주소로 추가</button><button type="button" onClick=${()=>fileRef.current?.click()} className="h-9 px-3 rounded-lg inline-flex items-center gap-1.5 text-[13px] text-sub hover:text-ink hov"><${I} n="upload" s=${14}/>업로드</button>`}/>
     <input ref=${fileRef} type="file" accept="image/*" multiple className="hidden" onChange=${e=>{addFiles(e.target.files);e.target.value=''}}/>
+    <div className="px-4 sm:px-5 pt-4 -mb-3"><${BoardTabs} cur=${cur} setCur=${setCur} items=${items}/></div>
     ${(open||msg)&&html`<div className="px-4 sm:px-5 pt-4 flex flex-col gap-2">
       ${open&&html`<form onSubmit=${addUrl} className="flex gap-1.5">
         <input id="mood-url" autoFocus value=${v} onChange=${e=>setV(e.target.value)} onKeyDown=${e=>e.key==='Escape'&&setOpen(false)} placeholder="이미지 주소 붙여넣기 (https://…jpg)" className="k flex-1 min-w-0 h-9 px-3 rounded-lg bg-transparent border line focus:border-white/30 outline-none text-[14px] placeholder:text-mute"/>
@@ -843,8 +903,8 @@ function Mood(){
     </div>`}
     <div onDragOver=${e=>{e.preventDefault();setDrag(true)}} onDragLeave=${()=>setDrag(false)} onDrop=${e=>{e.preventDefault();setDrag(false);addFiles(e.dataTransfer.files)}}
       className=${'p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 grid-flow-dense auto-rows-[110px] sm:auto-rows-[140px] gap-2 rounded-b-[14px] transition-colors '+(drag?'bg-white/[0.04]':'')}>
-      ${items.map((m,i)=>html`<${MoodTile} key=${m.id} m=${m} i=${i} onDel=${()=>{save(items.filter(x=>x.id!==m.id));moodRemove(m)}}/>`)}
-      <button type="button" onClick=${()=>fileRef.current?.click()} className=${(items.length?'col-span-2':'col-span-2 sm:col-span-3 lg:col-span-6 row-span-2')+' rounded-[10px] border border-dashed border-white/15 grid place-items-center text-mute hover:text-ink hover:border-white/30 transition-colors'}>
+      ${shown.map((m,i)=>m.kind==='scene'?html`<${SceneTile} key=${m.id} m=${m} i=${i} cls="col-span-2 row-span-2" onDel=${()=>save(items.filter(x=>x.id!==m.id))}/>`:html`<${MoodTile} key=${m.id} m=${m} i=${i} onDel=${()=>{save(items.filter(x=>x.id!==m.id));moodRemove(m)}}/>`)}
+      <button type="button" onClick=${()=>fileRef.current?.click()} className=${(shown.length?'col-span-2':'col-span-2 sm:col-span-3 lg:col-span-6 row-span-2')+' rounded-[10px] border border-dashed border-white/15 grid place-items-center text-mute hover:text-ink hover:border-white/30 transition-colors'}>
         <span className="flex flex-col items-center gap-1.5 px-4 text-center"><${I} n="plus"/><span className="k text-[13px]">이미지를 끌어다 놓거나 눌러서 업로드</span><span className="k text-[12px] text-mute hidden lg:inline">복사한 이미지는 여기 올려두고 Ctrl+V</span></span>
       </button>
     </div>
@@ -912,7 +972,7 @@ function App({init}){
         <${Folders} lib=${lib} saveLib=${saveLib} set=${set}/>
         <${Mood}/>
       </div>
-      <p className="k text-[13px] text-mute mt-6">할 일·메모·무드보드·폴더·SUCK 표시는 지금 쓰는 브라우저에만 저장돼.</p>
+      <p className="k text-[13px] text-mute mt-6">"폰·컴터 맞추기"로 로그인하면 폰이랑 컴터에 같이 저장돼.</p>
     </main>
 
     ${showSet&&html`<${FeedSettings} fd=${fd} onClose=${()=>setShowSet(false)}/>`}
