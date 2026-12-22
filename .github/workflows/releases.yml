@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: 지난번 결과 받아오기 (이어서 쌓기)
+        run: curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/data/releases.json" -o prev.json || echo '{}' > prev.json
       - run: python scripts/fetch_releases.py
       - name: data 브랜치에 releases.json 올리기
         run: |

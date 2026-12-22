@@ -141,7 +141,8 @@ function Thumb({u,tone='#18181B',big,className='',th}){
 }
 
 /* ── 오늘 릴리즈: RSS 자동 불러오기 (rss2json) ── */
-const FEED_KEY='jiwon-archive:feeds', CACHE_KEY='jiwon-archive:feed-cache';
+const FEED_KEY='jiwon-archive:extra-feeds', CACHE_KEY='jiwon-archive:releases-cache';
+const REL_URL='https://raw.githubusercontent.com/vwvvwvvvon/jiwon-archive/data/releases.json';
 const DEFAULT_FEEDS=[
   {id:'vimeo-staffpicks',name:'Vimeo Staff Picks',url:'https://vimeo.com/channels/staffpicks/videos/rss'},
   {id:'UCuPivVjnfNo4mb3Oog_frZg',name:'A24',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCuPivVjnfNo4mb3Oog_frZg'},
@@ -170,24 +171,24 @@ async function fetchFeed(f){
   return {name:ch,items:(j.items||[]).map(it=>({t:String(it.title||''),a:String(it.author||ch),ch,u:String(it.link||''),at:toDate(it.pubDate).getTime(),th:String(it.thumbnail||(it.enclosure&&it.enclosure.thumbnail)||''),tag:/vimeo/.test(f.url)?'Short film':'Video',d:String(it.author||ch),y:new Date(toDate(it.pubDate)).getFullYear()})).filter(x=>srcOf(x.u))};
 }
 function useFeeds(){
-  const [feeds,setFeeds]=useState(()=>store.get(FEED_KEY,DEFAULT_FEEDS));
-  const cache=store.get(CACHE_KEY,null);
-  const [items,setItems]=useState(cache?cache.items:[]);
-  const [state,setState]=useState({loading:false,error:'',failed:[],at:cache?cache.at:0});
+  const [feeds,setFeeds]=useState(()=>store.get(FEED_KEY,[]));
+  const [base,setBase]=useState(()=>store.get(CACHE_KEY,null));
+  const [extra,setExtra]=useState([]);
+  const [state,setState]=useState({loading:false,error:'',failed:[]});
   const load=async(list=feeds)=>{
     setState(s=>({...s,loading:true,error:''}));
+    let b=null;
+    try{ const r=await fetch(REL_URL+'?t='+Math.floor(Date.now()/3e5)); if(r.ok){ b=await r.json(); setBase(b); store.set(CACHE_KEY,b); } }catch(_){}
     const res=await Promise.allSettled(list.map(fetchFeed));
-    const ok=res.filter(r=>r.status==='fulfilled').map(r=>r.value);
+    const ok=res.filter(r=>r.status==='fulfilled').flatMap(r=>r.value.items.map(x=>({...x,src:/vimeo/.test(x.u)?'vm':'yt',tag:/vimeo/.test(x.u)?'Film':'MV'})));
     const failed=list.filter((f,i)=>res[i].status==='rejected').map(f=>f.name||f.id);
-    if(!ok.length){setState(s=>({...s,loading:false,failed,error:list.length?'영상을 불러오지 못했어. 인터넷 연결이나 RSS 서비스 사용량 제한 때문일 수 있어.':''}));return}
-    const all=ok.flatMap(o=>o.items).sort((a,b)=>b.at-a.at);
-    const seen=new Set(), uniq=all.filter(x=>!seen.has(x.u)&&seen.add(x.u));
-    setItems(uniq); const at=Date.now(); store.set(CACHE_KEY,{at,items:uniq.slice(0,60)});
-    setState({loading:false,error:'',failed,at});
+    setExtra(ok);
+    setState({loading:false,failed:[...((b||base)?.failed||[]),...failed],error:(!b&&!ok.length)?'영상을 불러오지 못했어. 잠깐 뒤에 다시 해줘.':''});
   };
-  useEffect(()=>{ if(!cache||Date.now()-cache.at>30*60000)load(); },[]);
+  useEffect(()=>{load()},[]);
+  const items=useMemo(()=>{const all=[...(base?.items||[]),...extra].filter(x=>x&&x.u&&x.at).sort((a,b)=>b.at-a.at); const s=new Set(); return all.filter(x=>!s.has(x.u)&&s.add(x.u));},[base,extra]);
   const save=list=>{setFeeds(list);store.set(FEED_KEY,list);load(list)};
-  return {feeds,items,state,load,save};
+  return {feeds,items,chCount:38+feeds.length,state:{...state,at:base?.at||0},load,save};
 }
 
 /* ── 좋았던 부분: 칩·한 줄 메모·찍은 장면 (영상 주소별, 이 브라우저에 저장) ── */
@@ -480,7 +481,7 @@ function Shuffle({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}
 /* ── 오늘 릴리즈 ── */
 const play=(set,u)=>{set({cur:u,play:true}); if(window.innerWidth<1024)document.getElementById('refs')?.scrollIntoView({behavior:'smooth',block:'start'});};
 function Releases({st,set,fd,openSettings}){
-  const now=Date.now(), week=7*864e5;
+  const now=Date.now(), week=183*864e5;
   const recent=fd.items.filter(x=>now-x.at<week);
   const shown=(recent.length>=4?recent:fd.items).slice(0,12);
   const {loading,error,failed}=fd.state;
@@ -834,7 +835,7 @@ function App({init}){
     <main className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-28 lg:pb-16">
       <div className="mb-6 sm:mb-8 flex flex-wrap items-end gap-x-6 gap-y-2">
         <h1 className="k text-[32px] sm:text-[40px] leading-[1.05] font-semibold tracking-[-0.03em]">지원의 아카이브</h1>
-        <p className="k text-[14px] text-sub pb-1">${dateStr} · 셔플 ${picks.length}편 · 릴리즈 ${fd.items.filter(x=>Date.now()-x.at<7*864e5).length}편<span className="hidden sm:inline"> · 남은 할 일 ${st.todos.filter(t=>!t.d).length}개</span></p>
+        <p className="k text-[14px] text-sub pb-1">${dateStr} · 셔플 ${picks.length}편 · 릴리즈 ${fd.items.filter(x=>Date.now()-x.at<183*864e5).length}편<span className="hidden sm:inline"> · 남은 할 일 ${st.todos.filter(t=>!t.d).length}개</span></p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-3">
         <${Shuffle} st=${st} set=${set} extra=${[...fd.items,...libItems]} pool=${picks} seen=${seen} toggleSeen=${toggleSeen} openSave=${v=>setSaveFor(v)} saved=${u=>libItems.some(x=>x.u===u)}/>

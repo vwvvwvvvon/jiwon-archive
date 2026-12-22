@@ -572,10 +572,10 @@ function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
 
 /* ── 오늘 릴리즈: 기본 채널 38개(매시간 수집) + 직접 추가한 채널 ── */
 const play=(set,u)=>{set({cur:u,play:true}); document.getElementById('refs')?.scrollIntoView({behavior:'smooth',block:'start'});};
-const WINS=[[1,'24시간'],[2,'48시간'],[7,'7일'],[14,'14일']];
+const WINS=[[1,'24시간'],[7,'7일'],[30,'1개월'],[183,'6개월']];
 const CATS=['All','MV','Fashion film','Trailer','Film'];
 function Releases({st,set,fd,openSettings}){
-  const [win,setWin]=useState(7), [cat,setCat]=useState('All'), [src,setSrc]=useState('all'), [n,setN]=useState(16);
+  const [win,setWin]=useState(183), [cat,setCat]=useState('All'), [src,setSrc]=useState('all'), [n,setN]=useState(16);
   const now=Date.now();
   const inWin=fd.items.filter(x=>now-x.at<win*864e5&&(src==='all'||x.src===src));
   const shown=inWin.filter(x=>cat==='All'||x.tag===cat);
