@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SUCK / KEEP</title>
+<title>SUCK&amp;KEEP</title>
 <meta name="claude:search" content="A personal inspiration archive and dashboard in a dark bento grid. It holds a shuffle player for music videos, trailers and fashion films, a list of today's releases, a monthly calendar with notes, a to-do list, a colour moodboard and quick link chips. It looks like a minimal dark productivity app, similar to a Linear-style or Apple-style dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,7 +50,7 @@ html{scroll-padding-top:64px}
 </style>
 </head>
 <body>
-<div id="root"><p style="padding:24px;color:#8F8A82">SUCK / KEEP 불러오는 중…</p></div>
+<div id="root"><p style="padding:24px;color:#8F8A82">SUCK&amp;KEEP 불러오는 중…</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
@@ -537,7 +537,7 @@ function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
       <div className="flex items-center justify-between h-6 mb-1.5 px-0.5 lbl !text-white/55"><span className="inline-flex items-center gap-2"><i className="h-1.5 w-1.5 rounded-full bg-red"></i>Now showing</span><span className="num">${idx>=0?pad(idx+1)+' / '+pad(list.length):'—'}</span></div>
       <${Screen} v=${cur} start=${st.startFor===cur.u?st.start:0} play=${st.play} auto=${st.auto} onPlay=${()=>set({play:true})} onEnd=${ended} next=${shuffle} over=${over}
         cls="relative aspect-video rounded-[10px] overflow-hidden bg-black"/>
-      <div className="flex items-center justify-between h-6 mt-2 px-0.5 lbl !text-white/40"><span>${cur.tag}</span><span>SUCK / KEEP · Reel</span></div>
+      <div className="flex items-center justify-between h-6 mt-2 px-0.5 lbl !text-white/40"><span>${cur.tag}</span><span>SUCK&KEEP · Reel</span></div>
     </div>
     <div className="mt-5 flex flex-col gap-5">
       <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
@@ -890,7 +890,7 @@ function App({init}){
   return html`<div id="top" className="min-h-screen">
     <header className="sticky top-0 z-20 bg-bg/90 backdrop-blur-md safe-t">
       <div className="max-w-[1440px] mx-auto h-14 px-3 sm:px-5 grid grid-cols-[1fr_auto] lg:grid-cols-3 items-center">
-        <button type="button" onClick=${()=>go('top',set)} className="text-left text-[14px] font-medium tracking-[-0.01em]">SUCK / KEEP<sup className="num text-[9px] text-red ml-0.5">®</sup></button>
+        <button type="button" onClick=${()=>go('top',set)} className="text-left text-[14px] font-medium tracking-[-0.01em]">SUCK&KEEP<sup className="num text-[9px] text-red ml-0.5">®</sup></button>
         <nav className="hidden lg:flex justify-center gap-8" aria-label="섹션">
           ${[['refs','Shuffle'],['today','Releases'],['cal','Calendar'],['folders','Saved'],['mood','Moodboard']].map(([id,l])=>html`<button key=${id} type="button" onClick=${()=>{ if(id==='cal')toggleCal(true); setTimeout(()=>go(id,set),30); }} className="text-[14px] hover:text-red transition-colors">${l}</button>`)}
         </nav>
@@ -914,7 +914,7 @@ function App({init}){
     </main>
 
     <footer className="max-w-[1440px] mx-auto px-3 sm:px-5 pb-28 lg:pb-10 overflow-hidden">
-      <p className="script text-red text-[40px] sm:text-[56px] leading-none -rotate-[4deg] origin-left">SUCK / KEEP</p>
+      <p className="script text-red text-[40px] sm:text-[56px] leading-none -rotate-[4deg] origin-left">SUCK&KEEP</p>
       <div className="flex flex-wrap justify-between gap-2 border-t border-ink mt-4 pt-3">
         <span className="k text-[13px] text-sub">"폰·컴터 맞추기"로 로그인하면 폰이랑 컴터에 같이 저장돼</span><span className="lbl">© ${nowD.getFullYear()} Jiwon</span>
       </div>
@@ -946,7 +946,7 @@ function Gate({children}){
   if(setupMode){
     const make=async e=>{e.preventDefault(); if(v.length<8){setMsg('8자 이상으로 정해줘. 길수록 안전해.');return} if(v!==v2){setMsg('두 번 입력한 게 달라.');return} setHash(await sha(v)); setV(''); setV2(''); setMsg('');};
     return html`<div className="min-h-screen grid place-items-center px-5 bg-bg text-ink"><div className="w-full max-w-[420px]">
-      <p className="num text-[12px] opacity-60 tracking-[0.08em]">SUCK / KEEP · 잠금 설정</p>
+      <p className="num text-[12px] opacity-60 tracking-[0.08em]">SUCK&KEEP · 잠금 설정</p>
       <h1 className="k text-[26px] font-semibold tracking-[-0.02em] mt-3">비밀번호 정하기</h1>
       ${!hash?html`<form onSubmit=${make} className="mt-6 flex flex-col gap-3">
         <input type="password" autoComplete="new-password" value=${v} onChange=${e=>setV(e.target.value)} placeholder="비밀번호 (8자 이상)" className=${inp}/>
@@ -965,7 +965,7 @@ function Gate({children}){
   if(ok)return children;
   const unlock=async e=>{e.preventDefault(); const h=await sha(v); if(h===LOCK_HASH){store.set(LOCK_KEY,h);setOk(true)} else {setMsg('비밀번호가 달라.');setV('')}};
   return html`<div className="min-h-screen grid place-items-center px-5 bg-bg text-ink"><form onSubmit=${unlock} className="w-full max-w-[360px] flex flex-col gap-3">
-    <p className="num text-[12px] opacity-60 tracking-[0.08em]">SUCK / KEEP</p>
+    <p className="num text-[12px] opacity-60 tracking-[0.08em]">SUCK&KEEP</p>
     <h1 className="k text-[26px] font-semibold tracking-[-0.02em] mb-3">잠겨 있어</h1>
     <input type="password" autoComplete="current-password" autoFocus value=${v} onChange=${e=>{setV(e.target.value);setMsg('')}} placeholder="비밀번호" className=${inp}/>
     ${msg&&html`<p className="k text-[14px] text-[#EE1C0E]">${msg}</p>`}
