@@ -241,7 +241,7 @@ function NoteLine({u}){
    공개 키라 저장소에 있어도 괜찮음. 데이터는 로그인한 본인만 읽고 쓰게 DB 규칙(RLS)으로 막혀 있음. */
 const SB_URL='https://bhpdoxmgwjpaotdjpeab.supabase.co', SB_KEY='sb_publishable_riefJXg7xNsA-JFd7rD7Yw_4Wep4qi3';
 const SB=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
-const SYNC_KEYS=['jiwon-archive:seen','jiwon-archive:folders','jiwon-archive:ref-notes','jiwon-archive:chips','jiwon-archive:todos','jiwon-archive:notes','jiwon-archive:mood','jiwon-archive:extra-feeds'];
+const SYNC_KEYS=['jiwon-archive:seen','jiwon-archive:folders','jiwon-archive:ref-notes','jiwon-archive:chips','jiwon-archive:todos','jiwon-archive:notes','jiwon-archive:mood','jiwon-archive:extra-feeds','jiwon-archive:rel-hidden'];
 const META_KEY='jiwon-archive:sync-meta';
 const rawSet=store.set.bind(store);
 const SYNC={user:null,status:'idle',at:0,meta:store.get(META_KEY,{synced:{},dirty:{}}),ls:new Set(),timer:null,emit(){this.ls.forEach(f=>f())}};
@@ -252,7 +252,7 @@ store.set=(k,v)=>{ const ok=rawSet(k,v); if(ok&&SYNC_KEYS.includes(k)){ SYNC.met
 const uniqBy=(arr,f)=>{const s=new Set(); return arr.filter(x=>{const k=f(x); if(s.has(k))return false; s.add(k); return true});};
 const mergeKey=(k,a,b)=>{ // a: 이 기기, b: 서버
   if(a==null)return b; if(b==null)return a;
-  if(k.endsWith(':seen')||k.endsWith(':chips'))return [...new Set([...b,...a])];
+  if(k.endsWith(':seen')||k.endsWith(':chips')||k.endsWith(':rel-hidden'))return [...new Set([...b,...a])];
   if(k.endsWith(':todos'))return uniqBy([...b,...a],x=>x.id);
   if(k.endsWith(':extra-feeds'))return uniqBy([...b,...a],x=>x.url);
   if(k.endsWith(':mood')){ const loc=new Map(a.map(x=>[x.id,x])); return uniqBy([...a,...b].map(x=>({...x,...(loc.get(x.id)||{}),path:x.path||loc.get(x.id)?.path})),x=>x.id); }
@@ -581,16 +581,15 @@ function Hero({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}){
 const play=(set,u)=>{set({cur:u,play:true}); document.getElementById('refs')?.scrollIntoView({behavior:'smooth',block:'start'});};
 const WINS=[[1,'24시간'],[7,'7일'],[30,'1개월'],[183,'6개월']];
 const CATS=['All','MV','Fashion film','Trailer','Film'];
-/* 날짜 묶음: 오늘·어제·이번 주·이번 달·그 전 (지원 시간 기준) */
-const relGroups=list=>{ const d0=new Date(); d0.setHours(0,0,0,0); const t0=d0.getTime(), D=864e5;
-  const G=[['today','Today',t0],['yday','Yesterday',t0-D],['week','This week',t0-6*D],['month','This month',t0-29*D],['older','Earlier',-Infinity]];
-  const out=G.map(([k,l])=>({k,l,items:[]}));
-  for(const r of list){ const i=G.findIndex(g=>r.at>=g[2]); out[i<0?4:i].items.push(r); }
-  return out.filter(g=>g.items.length); };
+/* 릴리즈에서 X로 숨긴 영상 (폰·컴터 같이 맞춰짐) */
+const HID_KEY='jiwon-archive:rel-hidden';
+const useHidden=()=>{ const [h,setH]=useState(()=>store.get(HID_KEY,[])); const save=n=>{setH(n);store.set(HID_KEY,n)};
+  return {h,hide:u=>save([...new Set([...h,u])]),undo:()=>save(h.slice(0,-1)),clear:()=>save([])}; };
 function Releases({st,set,fd,openSettings}){
+  const hd=useHidden();
   const [win,setWin]=useState(183), [cat,setCat]=useState('All'), [src,setSrc]=useState('all'), [n,setN]=useState(36);
   const now=Date.now();
-  const inWin=fd.items.filter(x=>now-x.at<win*864e5&&(src==='all'||x.src===src));
+  const inWin=fd.items.filter(x=>now-x.at<win*864e5&&(src==='all'||x.src===src)&&!hd.h.includes(x.u));
   const shown=inWin.filter(x=>cat==='All'||x.tag===cat);
   const cnt=c=>c==='All'?inWin.length:inWin.filter(x=>x.tag===c).length;
   const {loading,error,failed}=fd.state;
@@ -618,20 +617,20 @@ function Releases({st,set,fd,openSettings}){
       ${!loading&&html`<${Pill} red on=${()=>fd.load()}><${I} n="refresh" s=${14}/>새로고침<//>`}
     </div>`}
     ${fd.items.length>0&&!shown.length&&html`<p className="k text-[16px] text-sub py-6">이 조건엔 올라온 영상이 없어. 기간을 늘려봐.</p>`}
-    ${shown.length>0&&html`<div className="flex flex-col gap-8">${relGroups(shown.slice(0,n)).map(g=>html`<div key=${g.k}>
-      <div className="flex items-baseline gap-3 border-b border-ink pb-1.5 mb-3"><span className="credit text-[18px]">${g.l}</span><span className="num text-[11px] text-mute">${g.items.length}</span></div>
-      <ul className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-x-2.5 gap-y-4">
-      ${g.items.map(r=>html`<li key=${r.u} className="min-w-0">
-        <button type="button" onClick=${()=>play(set,r.u)} className="zoom group w-full text-left">
+    ${shown.length>0&&html`<ul className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-x-2.5 gap-y-5">
+      ${shown.slice(0,n).map(r=>html`<li key=${r.u} className="min-w-0 relative group">
+        <button type="button" onClick=${()=>play(set,r.u)} className="zoom w-full text-left">
           <span className=${'relative block aspect-video rounded-[6px] overflow-hidden bg-ink/10 '+(st.cur===r.u?'ring-2 ring-red ring-offset-2 ring-offset-bg':'')}>
             <${Thumb} u=${r.u} th=${r.th} className="absolute inset-0 w-full h-full"/>
             ${now-r.at<864e5&&html`<i className="absolute left-1.5 top-1.5 h-2 w-2 rounded-full bg-red"></i>`}
           </span>
           <span className="block text-[13px] leading-snug font-medium mt-1.5 truncate group-hover:text-red transition-colors">${r.t}</span>
-          <span className="block lbl !text-[10px] !tracking-[0.04em] mt-0.5 truncate normal-case">${r.ch}</span>
+          <span className="block lbl !text-[10px] !tracking-[0.04em] mt-0.5 truncate normal-case">${r.ch} · ${ago(new Date(r.at))}</span>
         </button>
+        <button type="button" onClick=${()=>hd.hide(r.u)} aria-label="이 영상 숨기기" title="별로야, 숨기기" className="absolute right-1 top-1 h-7 w-7 grid place-items-center rounded-full bg-black/55 text-white hover:bg-red lg:opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"><${I} n="x" s=${13}/></button>
       </li>`)}
-      </ul></div>`)}</div>`}
+    </ul>`}
+    ${hd.h.length>0&&html`<p className="mt-4 k text-[13px] text-sub">숨긴 영상 ${hd.h.length}개 · <button type="button" onClick=${hd.undo} className="underline underline-offset-2 hover:text-ink">방금 숨긴 거 되돌리기</button> · <button type="button" onClick=${hd.clear} className="underline underline-offset-2 hover:text-ink">전부 다시 보기</button></p>`}
     ${shown.length>n&&html`<div className="mt-8 flex justify-center"><${Pill} on=${()=>setN(n+36)}>더 보기 <span className="num text-[12px] text-mute">${shown.length-n}</span><//></div>`}
   <//>`;
 }

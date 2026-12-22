@@ -233,7 +233,7 @@ function NoteLine({u}){
    공개 키라 저장소에 있어도 괜찮음. 데이터는 로그인한 본인만 읽고 쓰게 DB 규칙(RLS)으로 막혀 있음. */
 const SB_URL='https://bhpdoxmgwjpaotdjpeab.supabase.co', SB_KEY='sb_publishable_riefJXg7xNsA-JFd7rD7Yw_4Wep4qi3';
 const SB=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
-const SYNC_KEYS=['jiwon-archive:seen','jiwon-archive:folders','jiwon-archive:ref-notes','jiwon-archive:chips','jiwon-archive:todos','jiwon-archive:notes','jiwon-archive:mood','jiwon-archive:extra-feeds'];
+const SYNC_KEYS=['jiwon-archive:seen','jiwon-archive:folders','jiwon-archive:ref-notes','jiwon-archive:chips','jiwon-archive:todos','jiwon-archive:notes','jiwon-archive:mood','jiwon-archive:extra-feeds','jiwon-archive:rel-hidden'];
 const META_KEY='jiwon-archive:sync-meta';
 const rawSet=store.set.bind(store);
 const SYNC={user:null,status:'idle',at:0,meta:store.get(META_KEY,{synced:{},dirty:{}}),ls:new Set(),timer:null,emit(){this.ls.forEach(f=>f())}};
@@ -244,7 +244,7 @@ store.set=(k,v)=>{ const ok=rawSet(k,v); if(ok&&SYNC_KEYS.includes(k)){ SYNC.met
 const uniqBy=(arr,f)=>{const s=new Set(); return arr.filter(x=>{const k=f(x); if(s.has(k))return false; s.add(k); return true});};
 const mergeKey=(k,a,b)=>{ // a: 이 기기, b: 서버
   if(a==null)return b; if(b==null)return a;
-  if(k.endsWith(':seen')||k.endsWith(':chips'))return [...new Set([...b,...a])];
+  if(k.endsWith(':seen')||k.endsWith(':chips')||k.endsWith(':rel-hidden'))return [...new Set([...b,...a])];
   if(k.endsWith(':todos'))return uniqBy([...b,...a],x=>x.id);
   if(k.endsWith(':extra-feeds'))return uniqBy([...b,...a],x=>x.url);
   if(k.endsWith(':mood')){ const loc=new Map(a.map(x=>[x.id,x])); return uniqBy([...a,...b].map(x=>({...x,...(loc.get(x.id)||{}),path:x.path||loc.get(x.id)?.path})),x=>x.id); }
@@ -482,10 +482,16 @@ function Shuffle({st,set,extra=[],pool=VIDEOS,seen=[],toggleSeen,openSave,saved}
 
 /* ── 오늘 릴리즈 ── */
 const play=(set,u)=>{set({cur:u,play:true}); if(window.innerWidth<1024)document.getElementById('refs')?.scrollIntoView({behavior:'smooth',block:'start'});};
+/* 릴리즈에서 X로 숨긴 영상 (폰·컴터 같이 맞춰짐) */
+const HID_KEY='jiwon-archive:rel-hidden';
+const useHidden=()=>{ const [h,setH]=useState(()=>store.get(HID_KEY,[])); const save=n=>{setH(n);store.set(HID_KEY,n)};
+  return {h,hide:u=>save([...new Set([...h,u])]),undo:()=>save(h.slice(0,-1)),clear:()=>save([])}; };
 function Releases({st,set,fd,openSettings}){
+  const hd=useHidden();
   const now=Date.now(), week=183*864e5;
-  const recent=fd.items.filter(x=>now-x.at<week);
-  const shown=(recent.length>=4?recent:fd.items).slice(0,12);
+  const vis=fd.items.filter(x=>!hd.h.includes(x.u));
+  const recent=vis.filter(x=>now-x.at<week);
+  const shown=(recent.length>=4?recent:vis).slice(0,12);
   const {loading,error,failed}=fd.state;
   return html`<${Card} id="today" span="md:col-span-6 lg:col-span-4" className="lg:max-h-[calc(100%)]">
   <${Head} icon="radio" title="Today's releases" meta=${recent.length?recent.length+'편':''}
@@ -501,8 +507,8 @@ function Releases({st,set,fd,openSettings}){
       <button type="button" onClick=${()=>error?fd.load():openSettings()} className="h-9 px-4 rounded-lg bg-ink text-bg text-[13px] font-medium inline-flex items-center gap-1.5"><${I} n=${error?'refresh':'sliders'} s=${14}/>${error?'새로고침':'채널 추가'}</button>
     </div>`}
     ${shown.length>0&&html`<ul className="p-2 flex flex-col">
-    ${shown.map(r=>html`<li key=${r.u}><button type="button" onClick=${()=>play(set,r.u)}
-      className=${'w-full text-left flex items-center gap-3 p-2.5 rounded-[10px] hov'+(st.cur===r.u?' bg-white/[0.05]':'')}>
+    ${shown.map(r=>html`<li key=${r.u} className="relative group"><button type="button" onClick=${()=>hd.hide(r.u)} aria-label="이 영상 숨기기" title="별로야, 숨기기" className="absolute right-2 top-2 z-10 h-7 w-7 grid place-items-center rounded-md text-mute hover:text-ink hov lg:opacity-0 group-hover:opacity-100 focus:opacity-100"><${I} n="x" s=${13}/></button><button type="button" onClick=${()=>play(set,r.u)}
+      className=${'w-full text-left flex items-center gap-3 p-2.5 pr-10 rounded-[10px] hov'+(st.cur===r.u?' bg-white/[0.05]':'')}>
       <span className="relative w-[96px] aspect-video rounded-md shrink-0 border line overflow-hidden">
         <${Thumb} u=${r.u} th=${r.th} className="absolute inset-0 w-full h-full"/>
         <span className="absolute right-1 bottom-1 h-5 w-5 rounded bg-black/60 grid place-items-center text-white/85"><${I} n=${st.cur===r.u&&st.play?'pause':'play'} s=${11}/></span>
@@ -516,7 +522,7 @@ function Releases({st,set,fd,openSettings}){
    </div>
   </div>
   <div className="px-5 py-3 border-t line text-[13px] text-mute k flex items-center gap-2">
-    <span className="truncate">${error&&shown.length?'새 영상을 못 불러와서 저장된 목록을 보여주는 중':failed.length?failed.length+'개 채널을 못 불러왔어':fd.state.at?'업데이트 '+ago(new Date(fd.state.at)):'누르면 셔플 플레이어에서 바로 재생돼'}</span>
+    ${hd.h.length>0&&html`<button type="button" onClick=${hd.undo} className="shrink-0 underline underline-offset-2 hover:text-ink">숨김 되돌리기</button>`}<span className="truncate">${error&&shown.length?'새 영상을 못 불러와서 저장된 목록을 보여주는 중':failed.length?failed.length+'개 채널을 못 불러왔어':fd.state.at?'업데이트 '+ago(new Date(fd.state.at)):'누르면 셔플 플레이어에서 바로 재생돼'}</span>
     ${error&&shown.length>0&&html`<button type="button" onClick=${()=>fd.load()} className="ml-auto shrink-0 text-ink underline underline-offset-2">새로고침</button>`}
   </div>
 <//>`;
